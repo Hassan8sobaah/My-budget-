@@ -1,0 +1,2049 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Budget — Prices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-gradient-start': '#F1FBF6',
+        'light-gradient-mid': '#F6FAFF',
+        'light-gradient-end': '#FDF4F8',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#2E3B4E',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2E3B4E',
+        'light-on-surface-variant': '#657282',
+        'light-divider': '#E6EDF5',
+        'light-primary': '#2F7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-mint-container': '#DDF3E8',
+        'light-on-mint-container': '#2E7958',
+        'light-sky-container': '#DCEBFA',
+        'light-on-sky-container': '#34699A',
+        'light-pink-container': '#FFE4EC',
+        'light-on-pink-container': '#AE4669',
+        'light-lavender-container': '#EDE4FF',
+        'light-on-lavender-container': '#523A82',
+        'light-progress-fill': '#9ED8BA',
+        'light-progress-track': '#EEF9F3',
+        'light-warning-container': '#FFEFE3',
+        'light-on-warning-container': '#B3521F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-outline': '#7A8899',
+        'light-outline-variant': '#E6EDF5',
+        'dark-background': '#14222B',
+        'dark-on-background': '#E8F1F7',
+        'dark-gradient-end': '#1A2640',
+        'dark-surface': '#1B2A35',
+        'dark-on-surface': '#E8F1F7',
+        'dark-on-surface-variant': '#96AABA',
+        'dark-divider': '#283A47',
+        'dark-primary': '#8FD6B4',
+        'dark-on-primary': '#003824',
+        'dark-mint-container': '#1E3F35',
+        'dark-on-mint-container': '#8FD6B4',
+        'dark-sky-container': '#1E364D',
+        'dark-on-sky-container': '#9CC9F5',
+        'dark-pink-container': '#442634',
+        'dark-on-pink-container': '#F7B2C7',
+        'dark-lavender-container': '#322A4A',
+        'dark-on-lavender-container': '#D3C2FF',
+        'dark-progress-fill': '#8FD6B4',
+        'dark-progress-track': '#233742',
+        'dark-warning-container': '#452A1D',
+        'dark-on-warning-container': '#FFB68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-outline': '#96AABA',
+        'dark-outline-variant': '#283A47',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'nav-clearance': '112px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'icon-select': '200ms',
+        'nav-indicator': '280ms',
+        'screen-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'icon-select': '0ms',
+        'nav-indicator': '0ms',
+        'screen-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'icon-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'nav-indicator': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'screen-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="c942de87746b23ab===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 85vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 751px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+</style>
+</head>
+<body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Extra Top Bar -->
+    <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
+      <span id="status-bar-time" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">10:54</span>
+      <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">Price Tracker</h1>
+      </div>
+      <button id="open-add-price-btn" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-sm">Add Price</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-nav-clearance flex flex-col gap-gutter-lg">
+
+      <!-- Soft-Mint Gradient Hero Card -->
+      <section aria-label="Price comparison overview" class="w-full rounded-2xl bg-gradient-to-br from-light-mint-container/90 via-light-surface/90 to-light-sky-container/50 backdrop-blur-md border border-light-primary/15 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="price-hero-kicker" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container">Best Overall Store</span>
+          <h2 id="price-hero-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">—</h2>
+        </div>
+
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="price-hero-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            <span id="price-hero-index-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Tracked Staple Index</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span id="price-hero-count" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0 Items</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unit &amp; History Synced</span>
+          </div>
+        </div>
+
+        <!-- Compact Category Pill Tabs -->
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+          <button type="button" data-cat-filter="all" class="price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" data-cat-filter="dairy" class="price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95">
+            <span data-design-text-token="label-sm">Dairy</span>
+          </button>
+          <button type="button" data-cat-filter="pantry" class="price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95">
+            <span data-design-text-token="label-sm">Pantry</span>
+          </button>
+          <button type="button" data-cat-filter="bakery" class="price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95">
+            <span data-design-text-token="label-sm">Bakery</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search & Tracked Staples Card -->
+      <section aria-label="Tracked item prices" class="w-full rounded-2xl bg-light-surface/75 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label class="flex-1 relative">
+            <span class="sr-only">Search tracked items</span>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="price-search-input" type="search" placeholder="Search milk, rice, tuna..." class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+
+        <ul id="tracked-prices-list" class="divide-y divide-light-divider"></ul>
+        <p id="prices-empty-state" hidden class="py-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">No tracked items match your search.</p>
+      </section>
+
+    </main>
+
+    <!-- Center FAB Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
+      <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
+        <!-- 1. Home -->
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Shopping -->
+        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+        </a>
+
+        <!-- 3. Center + FAB (Add Spend) -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Prices (Current) -->
+        <a href="../prices/Prices.html" aria-current="page" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
+        </a>
+
+        <!-- 5. Setting -->
+        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Add / Update Price Modal -->
+    <div id="price-modal" role="dialog" aria-modal="true" aria-labelledby="price-modal-title" hidden class="overflow-y-auto fixed inset-0 z-40 bg-light-on-background/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-page-margin">
+      <div class="modal-panel-responsive modal-animate w-full max-w-[358px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-xl flex flex-col gap-gutter-md overflow-y-auto">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="price-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Add Product Price</h2>
+          <button id="close-price-modal-btn" type="button" aria-label="Close" class="w-9 h-9 rounded-full bg-light-background border border-light-divider flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="price-form" class="flex flex-col gap-gutter-sm">
+          <input type="hidden" id="price-edit-id" value>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Product Name</span>
+            <input id="price-name-input" type="text" required placeholder="Product name" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+          </label>
+
+          <div id="price-shop-select-wrap" hidden class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Select Shop to Update</span>
+            <select id="price-shop-select" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface"></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+              <select id="price-cat-input" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+                <option value="dairy">Dairy</option>
+                <option value="pantry">Pantry</option>
+                <option value="bakery">Bakery</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shop</span>
+              <input id="price-shop-input" type="text" required placeholder="Shop name" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unit</span>
+              <select id="price-unit-input" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+                <option value="piece">piece</option>
+                <option value="tray">tray</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="L">litre (L)</option>
+                <option value="ml">ml</option>
+                <option value="packet">packet</option>
+                <option value="box">box</option>
+                <option value="case">case</option>
+                <option value="bottle">bottle</option>
+                <option value="dozen">dozen</option>
+                <option value="bag">bag</option>
+                <option value="pack">pack</option>
+                <option value="custom">Custom unit...</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Package Size (opt.)</span>
+              <input id="price-pkg-input" type="text" placeholder="e.g. 1L, 500g, 30s" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+          <label id="price-custom-unit-wrap" hidden class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Custom Unit Name</span>
+            <input id="price-custom-unit-input" type="text" placeholder="e.g. jar, tin, bunch" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unit Price (MVR)</span>
+            <input id="price-val-input" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+
+          <div id="price-pkg-confirm-wrap" hidden class="rounded-lg border border-light-divider bg-light-background p-gutter-sm font-body text-body-sm text-light-on-surface">
+            <p id="price-pkg-confirm-text">Changing unit or package size will archive old shop prices to history and start fresh for this package. Tap Save Price again to confirm.</p>
+          </div>
+
+          <p id="price-form-error" hidden class="font-body text-body-sm text-light-error"></p>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-price-modal-btn" type="button" class="min-h-[44px] px-gutter-lg rounded-full bg-light-background border border-light-divider font-label text-label-sm text-light-on-surface">Cancel</button>
+            <button id="save-price-btn" type="submit" class="min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm disabled:opacity-60">Save Price</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const PRICES_KEY = 'mybudget_prices_v1';
+      const STANDARD_UNITS = ['piece', 'tray', 'kg', 'g', 'L', 'ml', 'packet', 'box', 'case', 'bottle', 'dozen', 'bag', 'pack'];
+      const listEl = document.getElementById('tracked-prices-list');
+      const emptyEl = document.getElementById('prices-empty-state');
+      const catBtns = document.querySelectorAll('.price-cat-btn');
+      const searchInput = document.getElementById('price-search-input');
+      const countEl = document.getElementById('price-hero-count');
+      const heroTotalEl = document.getElementById('price-hero-total');
+      const heroTitleEl = document.getElementById('price-hero-title');
+
+      const modal = document.getElementById('price-modal');
+      const modalTitle = document.getElementById('price-modal-title');
+      const form = document.getElementById('price-form');
+      const editIdInput = document.getElementById('price-edit-id');
+      const nameInput = document.getElementById('price-name-input');
+      const catInput = document.getElementById('price-cat-input');
+      const shopInput = document.getElementById('price-shop-input');
+      const unitInput = document.getElementById('price-unit-input');
+      const customUnitWrap = document.getElementById('price-custom-unit-wrap');
+      const customUnitInput = document.getElementById('price-custom-unit-input');
+      const pkgInput = document.getElementById('price-pkg-input');
+      const valInput = document.getElementById('price-val-input');
+      const formErr = document.getElementById('price-form-error');
+
+      let activeCat = 'all';
+      const expandedHistory = new Set();
+
+      const DEFAULT_PRICES = [];
+
+      function getLocalDateString() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      const heroIndexLabelEl = document.getElementById('price-hero-index-label');
+
+      function parsePackageQuantity(unit, packageSize) {
+        const u = String(unit || '').trim().toLowerCase();
+        const pkg = String(packageSize || '').trim().toLowerCase();
+        const isMassUnit = u === 'kg' || u === 'g';
+        const isVolUnit = u === 'l' || u === 'ml' || u === 'litre' || u === 'liter' || u === 'litres' || u === 'liters';
+        let pkgMatch = pkg.match(/^(\d+(?:\.\d+)?)\s*(kg|g|l|ml|liter|litre|liters|litres)\b/);
+        if (!pkgMatch && (isMassUnit || isVolUnit) && /^\d+(?:\.\d+)?$/.test(pkg)) {
+          pkgMatch = [pkg, pkg, u];
+        }
+
+        if (pkgMatch) {
+          const rawNumStr = String(pkgMatch[1] || '').trim();
+          const num = /^\d+(?:\.\d{1,3})?$/.test(rawNumStr) ? Number(rawNumStr) : NaN;
+          const tok = pkgMatch[2];
+          if (Number.isFinite(num) && num > 0) {
+            if (tok === 'kg') return { comparable: true, kind: 'mass', base: num * 1000, canonicalUnit: 'kg', canonicalFactor: 1000, key: `mass:${num * 1000}` };
+            if (tok === 'g') return { comparable: true, kind: 'mass', base: num, canonicalUnit: 'kg', canonicalFactor: 1000, key: `mass:${num}` };
+            if (tok === 'l' || tok === 'liter' || tok === 'litre' || tok === 'liters' || tok === 'litres') {
+              return { comparable: true, kind: 'volume', base: num * 1000, canonicalUnit: 'L', canonicalFactor: 1000, key: `vol:${num * 1000}` };
+            }
+            if (tok === 'ml') return { comparable: true, kind: 'volume', base: num, canonicalUnit: 'L', canonicalFactor: 1000, key: `vol:${num}` };
+          }
+        } else if (!pkg && isMassUnit) {
+          const base = u === 'kg' ? 1000 : 1;
+          return { comparable: true, kind: 'mass', base, canonicalUnit: 'kg', canonicalFactor: 1000, key: `mass:${base}` };
+        } else if (!pkg && isVolUnit) {
+          const base = u === 'ml' ? 1 : 1000;
+          return { comparable: true, kind: 'volume', base, canonicalUnit: 'L', canonicalFactor: 1000, key: `vol:${base}` };
+        }
+
+        return { comparable: false, kind: 'opaque', base: null, canonicalUnit: null, canonicalFactor: null, key: `${u}|${pkg.replace(/\s+/g, ' ')}` };
+      }
+
+      function getNormalizedPriceInfo(priceLaari, unit, packageSize) {
+        const parsed = parsePackageQuantity(unit, packageSize);
+        if (!parsed.comparable || !Number.isFinite(parsed.base) || parsed.base <= 0) {
+          return { comparable: false, kind: parsed.kind, normalizedLaari: null, canonicalUnit: null };
+        }
+        const normalizedLaari = Math.round((Number(priceLaari) * parsed.canonicalFactor) / parsed.base);
+        if (!Number.isFinite(normalizedLaari)) {
+          return { comparable: false, kind: parsed.kind, normalizedLaari: null, canonicalUnit: null };
+        }
+        return { comparable: true, kind: parsed.kind, normalizedLaari, canonicalUnit: parsed.canonicalUnit };
+      }
+
+      function compareOffers(offerA, offerB) {
+        const pA = parsePackageQuantity(offerA.unit, offerA.packageSize);
+        const pB = parsePackageQuantity(offerB.unit, offerB.packageSize);
+        if (pA.comparable && pB.comparable && pA.kind === pB.kind && pA.base > 0 && pB.base > 0) {
+          const normA = Math.round((offerA.priceLaari * pA.canonicalFactor) / pA.base);
+          const normB = Math.round((offerB.priceLaari * pB.canonicalFactor) / pB.base);
+          if (!Number.isFinite(normA) || !Number.isFinite(normB)) {
+            return { comparable: false, reason: 'Invalid unit comparison values' };
+          }
+          return {
+            comparable: true,
+            cheaper: normA <= normB ? 'A' : 'B',
+            normALaari: normA,
+            normBLaari: normB,
+            canonicalUnit: pA.canonicalUnit
+          };
+        }
+        if (pA.key === pB.key) {
+          return {
+            comparable: true,
+            cheaper: offerA.priceLaari <= offerB.priceLaari ? 'A' : 'B',
+            normALaari: offerA.priceLaari,
+            normBLaari: offerB.priceLaari,
+            canonicalUnit: offerA.unit || ''
+          };
+        }
+        return { comparable: false, reason: 'Incompatible or unknown package quantities' };
+      }
+
+      function arePackagesEquivalent(unitA, pkgA, unitB, pkgB) {
+        return parsePackageQuantity(unitA, pkgA).key === parsePackageQuantity(unitB, pkgB).key;
+      }
+
+      function sortHistoryNewestFirst(history) {
+        if (!Array.isArray(history)) return [];
+        return history
+          .filter(Boolean)
+          .map((h, idx) => ({ ...h, _idx: idx }))
+          .sort((a, b) => {
+            const da = String(a.updatedAt || '');
+            const db = String(b.updatedAt || '');
+            if (da !== db) return db.localeCompare(da);
+            return a._idx - b._idx;
+          })
+          .map(({ _idx, ...rest }) => rest);
+      }
+
+      function recomputeBestShop(shops, fallbackShop, fallbackLaari, itemUnit, itemPackageSize, fallbackUpdatedAt) {
+        const validShops = Array.isArray(shops)
+          ? shops
+              .filter((s) => s && String(s.name || '').trim() && Number.isFinite(Number(s.priceLaari)) && Number(s.priceLaari) > 0)
+              .map((s) => ({
+                name: String(s.name).trim(),
+                priceLaari: Math.round(Number(s.priceLaari)),
+                unit: s.unit !== undefined ? String(s.unit || '').trim() : undefined,
+                packageSize: s.packageSize !== undefined ? String(s.packageSize || '').trim() : undefined,
+                updatedAt: s.updatedAt || fallbackUpdatedAt || getLocalDateString(),
+                best: false
+              }))
+          : [];
+
+        if (validShops.length === 0) {
+          const safeLaari = Math.max(0, Math.round(Number(fallbackLaari) || 0));
+          return {
+            shops: [],
+            bestShop: String(fallbackShop || 'Tracked').trim() || 'Tracked',
+            priceLaari: safeLaari,
+            comparable: true
+          };
+        }
+
+        const itemParsed = parsePackageQuantity(itemUnit, itemPackageSize);
+        let hasIncompatibleShop = false;
+        const scoredShops = validShops.map((s) => {
+          const sUnit = s.unit || itemUnit;
+          const sPkg = s.packageSize !== undefined ? s.packageSize : itemPackageSize;
+          const sParsed = parsePackageQuantity(sUnit, sPkg);
+          let compareKeyVal = null;
+          if (itemParsed.comparable && sParsed.comparable && itemParsed.kind === sParsed.kind) {
+            compareKeyVal = Math.round((s.priceLaari * sParsed.canonicalFactor) / sParsed.base);
+          } else if (sParsed.key === itemParsed.key) {
+            compareKeyVal = s.priceLaari;
+          } else {
+            hasIncompatibleShop = true;
+          }
+          return { shop: s, compareVal: compareKeyVal };
+        });
+
+        if (hasIncompatibleShop) {
+          const safeLaari = Math.max(0, Math.round(Number(fallbackLaari) || validShops[0].priceLaari));
+          return {
+            shops: validShops,
+            bestShop: 'Not directly comparable',
+            priceLaari: safeLaari,
+            comparable: false
+          };
+        }
+
+        let minEntry = scoredShops[0];
+        for (let i = 1; i < scoredShops.length; i++) {
+          if (scoredShops[i].compareVal < minEntry.compareVal) {
+            minEntry = scoredShops[i];
+          }
+        }
+        let markedBest = false;
+        scoredShops.forEach((entry) => {
+          if (!markedBest && entry.compareVal === minEntry.compareVal) {
+            entry.shop.best = true;
+            markedBest = true;
+          } else {
+            entry.shop.best = false;
+          }
+        });
+
+        return {
+          shops: validShops,
+          bestShop: minEntry.shop.name,
+          priceLaari: minEntry.shop.priceLaari,
+          comparable: true
+        };
+      }
+
+      function normalizeEntry(e, idx) {
+        const rawLaari = typeof e.priceLaari === 'number'
+          ? Math.round(e.priceLaari)
+          : Math.round((Number(e.price) || 0) * 100);
+        const baseLaari = Math.max(0, Number.isFinite(rawLaari) ? rawLaari : 0);
+        const unit = String(e.unit || 'piece').trim() || 'piece';
+        const packageSize = String(e.packageSize || '').trim();
+        const updatedAt = e.updatedAt || getLocalDateString();
+        const computed = recomputeBestShop(e.shops, e.bestShop, baseLaari, unit, packageSize, updatedAt);
+        return {
+          ...e,
+          id: e.id || ('p_' + idx + '_' + Date.now()),
+          name: String(e.name || 'Item').trim(),
+          cat: e.cat || 'pantry',
+          bestShop: computed.bestShop,
+          comparable: computed.comparable,
+          unit,
+          packageSize,
+          priceLaari: computed.priceLaari,
+          price: Number((computed.priceLaari / 100).toFixed(2)),
+          updatedAt,
+          shops: computed.shops,
+          history: sortHistoryNewestFirst(e.history)
+        };
+      }
+
+      function loadPricesState() {
+        try {
+          if (typeof localStorage === 'undefined' || localStorage === null) {
+            return { items: [], error: 'Device storage is unavailable.' };
+          }
+          const stored = localStorage.getItem(PRICES_KEY);
+          if (stored === null) {
+            return { items: [], error: null };
+          }
+          const raw = JSON.parse(stored);
+          if (!Array.isArray(raw)) {
+            return { items: [], error: 'Saved price data is invalid. Existing data was not overwritten.' };
+          }
+          return {
+            items: raw.filter((e) => e && e.name).map(normalizeEntry),
+            error: null
+          };
+        } catch (e) {
+          return { items: [], error: 'Unable to read saved prices (corrupted storage data).' };
+        }
+      }
+
+      function loadPrices() {
+        return loadPricesState().items;
+      }
+
+      function savePrices(items) {
+        try {
+          if (typeof localStorage === 'undefined' || localStorage === null) {
+            return { ok: false, error: 'Unable to save price. Device storage is unavailable.' };
+          }
+          localStorage.setItem(PRICES_KEY, JSON.stringify(items));
+          return { ok: true, error: null };
+        } catch (e) {
+          return { ok: false, error: 'Unable to save price. Device storage may be full or unavailable.' };
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function computeBestOverallStore(allItems) {
+        const trackableItems = allItems.filter((item) =>
+          item && item.comparable !== false && Number.isFinite(item.priceLaari) && item.priceLaari > 0
+        );
+        if (trackableItems.length === 0) {
+          return {
+            winner: null,
+            totalLaari: null,
+            mixedTotalLaari: null,
+            mixedCount: 0,
+            mixedPicks: [],
+            savingsLaari: 0,
+            basketCount: 0,
+            totalComparable: 0,
+            isComplete: false,
+            completeStores: [],
+            shopCoverage: []
+          };
+        }
+
+        // Mixed-store basket: select cheapest valid normalized price & shop for each trackable product
+        let mixedTotalLaari = 0;
+        let mixedCount = 0;
+        const mixedPicks = [];
+        trackableItems.forEach((item) => {
+          if (Array.isArray(item.shops) && item.shops.length > 0) {
+            const itemParsed = parsePackageQuantity(item.unit, item.packageSize);
+            let minNormScore = Infinity;
+            let minBasketLaari = Infinity;
+            let minShopName = null;
+            item.shops.forEach((s) => {
+              if (!s || !s.name || !Number.isFinite(s.priceLaari) || s.priceLaari <= 0) return;
+              const sUnit = s.unit || item.unit;
+              const sPkg = s.packageSize !== undefined ? s.packageSize : item.packageSize;
+              const sParsed = parsePackageQuantity(sUnit, sPkg);
+              let normScore = s.priceLaari;
+              let effLaari = s.priceLaari;
+              if (itemParsed.comparable && sParsed.comparable && itemParsed.kind === sParsed.kind) {
+                normScore = Math.round((s.priceLaari * sParsed.canonicalFactor) / sParsed.base);
+                effLaari = Math.round((s.priceLaari * itemParsed.base) / sParsed.base);
+              } else if (sParsed.key !== itemParsed.key) {
+                return;
+              }
+              if (normScore < minNormScore) {
+                minNormScore = normScore;
+                minBasketLaari = effLaari;
+                minShopName = s.name.trim();
+              }
+            });
+            if (Number.isFinite(minBasketLaari) && minShopName) {
+              mixedTotalLaari += minBasketLaari;
+              mixedCount++;
+              mixedPicks.push({
+                itemId: item.id,
+                name: item.name,
+                shop: minShopName,
+                priceLaari: minBasketLaari
+              });
+            }
+          } else if (Number.isFinite(item.priceLaari) && item.priceLaari > 0) {
+            mixedTotalLaari += item.priceLaari;
+            mixedCount++;
+            mixedPicks.push({
+              itemId: item.id,
+              name: item.name,
+              shop: item.bestShop || 'Tracked',
+              priceLaari: item.priceLaari
+            });
+          }
+        });
+
+        // Map each store's prices across all trackable items (missing prices never treated as 0)
+        const shopMap = new Map();
+        trackableItems.forEach((item, itemIdx) => {
+          const itemParsed = parsePackageQuantity(item.unit, item.packageSize);
+          const shops = Array.isArray(item.shops) ? item.shops : [];
+          shops.forEach((s) => {
+            if (!s || !s.name || !Number.isFinite(s.priceLaari) || s.priceLaari <= 0) return;
+            const sUnit = s.unit || item.unit;
+            const sPkg = s.packageSize !== undefined ? s.packageSize : item.packageSize;
+            const sParsed = parsePackageQuantity(sUnit, sPkg);
+            let basketPriceLaari = s.priceLaari;
+            if (itemParsed.comparable && sParsed.comparable && itemParsed.kind === sParsed.kind) {
+              basketPriceLaari = Math.round((s.priceLaari * itemParsed.base) / sParsed.base);
+            } else if (sParsed.key !== itemParsed.key) {
+              return;
+            }
+            const key = s.name.trim().toLowerCase();
+            if (!shopMap.has(key)) {
+              shopMap.set(key, { name: s.name.trim(), prices: new Map() });
+            }
+            const entry = shopMap.get(key);
+            if (!entry.prices.has(itemIdx)) {
+              entry.prices.set(itemIdx, basketPriceLaari);
+            }
+          });
+        });
+
+        const shopEntries = Array.from(shopMap.values());
+        const shopCoverage = shopEntries
+          .map((s) => {
+            let total = 0;
+            s.prices.forEach((p) => { total += p; });
+            const missingItems = [];
+            trackableItems.forEach((it, idx) => {
+              if (!s.prices.has(idx)) missingItems.push(it.name);
+            });
+            return {
+              name: s.name,
+              count: s.prices.size,
+              missingCount: missingItems.length,
+              missingItems,
+              totalLaari: total,
+              totalComparable: trackableItems.length
+            };
+          })
+          .sort((a, b) => (b.count !== a.count ? b.count - a.count : a.totalLaari - b.totalLaari));
+
+        // 1. Complete individual store baskets (stores covering ALL trackable products)
+        const completeStores = shopCoverage.filter((s) => s.count === trackableItems.length);
+        if (completeStores.length >= 2 || (completeStores.length === 1 && shopEntries.length >= 2)) {
+          completeStores.sort((a, b) => a.totalLaari - b.totalLaari);
+          const bestComplete = completeStores[0];
+          const savingsLaari = mixedCount === trackableItems.length && bestComplete.totalLaari > mixedTotalLaari
+            ? bestComplete.totalLaari - mixedTotalLaari
+            : 0;
+          return {
+            winner: bestComplete.name,
+            totalLaari: bestComplete.totalLaari,
+            mixedTotalLaari,
+            mixedCount,
+            mixedPicks,
+            savingsLaari,
+            basketCount: trackableItems.length,
+            totalComparable: trackableItems.length,
+            isComplete: true,
+            completeStores,
+            shopCoverage
+          };
+        }
+
+        // 2. Partial basket comparison (no single store covers all products)
+        const multiShopCount = trackableItems.filter((i) => Array.isArray(i.shops) && i.shops.length >= 2).length;
+        const partialLeader = shopCoverage.length > 0 ? shopCoverage[0] : null;
+        return {
+          winner: null,
+          partialLeader: partialLeader ? partialLeader.name : null,
+          partialCount: partialLeader ? partialLeader.count : 0,
+          partialMissingCount: partialLeader ? partialLeader.missingCount : trackableItems.length,
+          partialTotalLaari: partialLeader ? partialLeader.totalLaari : null,
+          totalLaari: mixedCount > 0 ? mixedTotalLaari : null,
+          mixedTotalLaari: mixedCount > 0 ? mixedTotalLaari : null,
+          mixedCount,
+          mixedPicks,
+          savingsLaari: 0,
+          basketCount: partialLeader ? partialLeader.count : 0,
+          totalComparable: trackableItems.length,
+          multiShopCount,
+          isComplete: false,
+          completeStores: [],
+          shopCoverage
+        };
+      }
+
+      function renderList() {
+        const state = loadPricesState();
+        const items = state.items;
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const catMatch = activeCat === 'all' || item.cat === activeCat;
+          const shopMatch = item.bestShop.toLowerCase().includes(q) ||
+            (Array.isArray(item.shops) && item.shops.some((s) => s.name.toLowerCase().includes(q)));
+          const pkgMatch = (item.packageSize || '').toLowerCase().includes(q);
+          const searchMatch = !q || item.name.toLowerCase().includes(q) || shopMatch || item.unit.toLowerCase().includes(q) || pkgMatch;
+          return catMatch && searchMatch;
+        });
+
+        listEl.innerHTML = '';
+        if (state.error) {
+          emptyEl.textContent = state.error;
+          emptyEl.hidden = false;
+        } else if (filtered.length === 0) {
+          emptyEl.textContent = items.length === 0
+            ? 'No tracked items yet. Tap Add Price to start.'
+            : 'No tracked items match your search.';
+          emptyEl.hidden = false;
+        } else {
+          emptyEl.hidden = true;
+        }
+
+        let totalLaari = 0;
+        items.forEach((item) => {
+          totalLaari += item.priceLaari;
+        });
+
+        // Always compute best overall store from the full tracked basket (never distorted by search filters)
+        const basket = computeBestOverallStore(items);
+        if (basket.isComplete && basket.winner !== null && basket.totalLaari !== null) {
+          heroTitleEl.textContent = basket.winner;
+          heroTotalEl.textContent = (basket.totalLaari / 100).toFixed(2) + ' MVR';
+          if (heroIndexLabelEl) {
+            let mixedNote = '';
+            if (basket.mixedTotalLaari !== null && basket.savingsLaari > 0) {
+              mixedNote = ` · Mixed: ${(basket.mixedTotalLaari / 100).toFixed(2)} (Save ${(basket.savingsLaari / 100).toFixed(2)})`;
+            } else if (basket.mixedTotalLaari !== null && basket.mixedTotalLaari < basket.totalLaari) {
+              mixedNote = ` · Mixed: ${(basket.mixedTotalLaari / 100).toFixed(2)}`;
+            }
+            heroIndexLabelEl.textContent = `Complete Basket (${basket.basketCount}/${basket.totalComparable})${mixedNote}`;
+          }
+        } else if (!basket.isComplete && basket.mixedTotalLaari !== null && basket.partialLeader) {
+          heroTitleEl.textContent = 'Incomplete';
+          heroTotalEl.textContent = (basket.mixedTotalLaari / 100).toFixed(2) + ' MVR';
+          if (heroIndexLabelEl) {
+            const missingNote = basket.partialMissingCount > 0 ? `, ${basket.partialMissingCount} missing` : '';
+            heroIndexLabelEl.textContent = `Mixed (${basket.mixedCount}) · ${basket.partialLeader} (${basket.partialCount}/${basket.totalComparable}${missingNote})`;
+          }
+        } else {
+          heroTitleEl.textContent = items.length === 0 ? '—' : 'Not enough data';
+          heroTotalEl.textContent = (totalLaari / 100).toFixed(2) + ' MVR';
+          if (heroIndexLabelEl) {
+            heroIndexLabelEl.textContent = items.length === 0 ? 'Tracked Staple Index' : 'Need 2+ shops per item';
+          }
+        }
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`;
+
+        filtered.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-md first:pt-0 last:pb-0 flex flex-col gap-gutter-sm';
+
+          const unitLabel = item.packageSize ? `${item.unit} (${item.packageSize})` : item.unit;
+          const bestShopObj = Array.isArray(item.shops) ? item.shops.find((s) => s && s.best) : null;
+          const displayUnit = bestShopObj && bestShopObj.unit ? bestShopObj.unit : item.unit;
+          const displayPkg = bestShopObj && bestShopObj.packageSize !== undefined ? bestShopObj.packageSize : item.packageSize;
+          const pkgLabel = displayPkg
+            ? (/^\d+(?:\.\d+)?$/.test(String(displayPkg).trim()) ? `${String(displayPkg).trim()} ${displayUnit}` : displayPkg)
+            : displayUnit;
+          const itemNorm = getNormalizedPriceInfo(item.priceLaari, displayUnit, displayPkg);
+          const showItemNorm = itemNorm.comparable && itemNorm.normalizedLaari !== null && itemNorm.normalizedLaari !== item.priceLaari;
+          const itemNormHtml = showItemNorm
+            ? `<span data-design-text-token="body-sm" class="font-body text-[11px] text-light-on-surface-variant tabular-nums">MVR ${(itemNorm.normalizedLaari / 100).toFixed(2)} / ${escapeHtml(itemNorm.canonicalUnit)}</span>`
+            : '';
+
+          const sortedHist = sortHistoryNewestFirst(item.history);
+          const prev = sortedHist.find((h) =>
+            h &&
+            typeof h.priceLaari === 'number' &&
+            arePackagesEquivalent(item.unit, item.packageSize, h.unit || item.unit, h.packageSize !== undefined ? h.packageSize : item.packageSize)
+          ) || null;
+          let deltaText = `Updated ${item.updatedAt}`;
+          let deltaColor = 'text-light-on-surface-variant';
+          if (item.comparable !== false && prev) {
+            const diff = item.priceLaari - prev.priceLaari;
+            if (diff < 0) {
+              deltaText = `${(diff / 100).toFixed(2)} MVR drop`;
+              deltaColor = 'text-light-primary';
+            } else if (diff > 0) {
+              deltaText = `+${(diff / 100).toFixed(2)} MVR up`;
+              deltaColor = 'text-light-on-warning-container';
+            } else {
+              deltaText = 'Steady';
+            }
+          }
+
+          const shopsHtml = item.shops && item.shops.length > 0
+            ? `<div class="grid grid-cols-3 gap-gutter-xs rounded-xl bg-light-background border border-light-divider p-gutter-sm">
+                ${item.shops.map((s) => {
+                  const sUnit = s.unit || item.unit;
+                  const sPkg = s.packageSize !== undefined ? s.packageSize : item.packageSize;
+                  const norm = getNormalizedPriceInfo(s.priceLaari, sUnit, sPkg);
+                  const sPkgLabel = sPkg
+                    ? (/^\d+(?:\.\d+)?$/.test(String(sPkg).trim()) ? `${String(sPkg).trim()} ${sUnit}` : sPkg)
+                    : sUnit;
+                  const pkgDiffers = sPkgLabel !== pkgLabel;
+                  const normTag = norm.comparable && norm.normalizedLaari !== null && norm.normalizedLaari !== s.priceLaari
+                    ? `<span class="font-body text-[11px] text-light-on-surface-variant tabular-nums">MVR ${(norm.normalizedLaari / 100).toFixed(2)}/${escapeHtml(norm.canonicalUnit)}</span>`
+                    : (pkgDiffers ? `<span class="font-body text-[11px] text-light-on-surface-variant tabular-nums">/ ${escapeHtml(sPkgLabel)}</span>` : '');
+                  return `
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm ${s.best ? 'text-light-primary' : 'text-light-on-surface-variant'}">${escapeHtml(s.name)}</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface tabular-nums">${(s.priceLaari / 100).toFixed(2)}</span>
+                    ${normTag}
+                  </div>
+                `;
+                }).join('')}
+              </div>`
+            : '';
+
+          const isExpanded = expandedHistory.has(item.id);
+          const historyHtml = sortedHist.length > 0 && isExpanded
+            ? `<div class="rounded-xl bg-light-background border border-light-divider p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Previous Prices</span>
+                ${sortedHist.map((h) => `
+                  <div class="flex items-center justify-between gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                    <span>${escapeHtml(h.shop || item.bestShop)} · ${escapeHtml(h.packageSize ? `${h.unit} (${h.packageSize})` : (h.unit || item.unit))}</span>
+                    <span class="tabular-nums">${(Number(h.priceLaari || 0) / 100).toFixed(2)} MVR <span class="text-light-on-surface-variant">(${escapeHtml(h.updatedAt || '')})</span></span>
+                  </div>
+                `).join('')}
+              </div>`
+            : '';
+
+          li.innerHTML = `
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${escapeHtml(item.name)}</span>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-sky-container text-light-on-sky-container font-label text-label-sm">${escapeHtml(unitLabel)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm">${escapeHtml(item.bestShop)}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm ${deltaColor} tabular-nums">${escapeHtml(deltaText)}</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">MVR ${(item.priceLaari / 100).toFixed(2)}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ ${escapeHtml(pkgLabel)}</span>
+                ${itemNormHtml}
+              </div>
+            </div>
+            ${shopsHtml}
+            <div class="flex items-center justify-end gap-gutter-xs">
+              ${sortedHist.length > 0 ? `
+                <button type="button" data-action="toggle-history" data-id="${escapeHtml(item.id)}" class="min-h-[32px] px-gutter-sm rounded-full bg-light-background border border-light-divider font-label text-label-sm text-light-on-surface-variant">
+                  ${isExpanded ? 'Hide' : 'History'} (${sortedHist.length})
+                </button>
+              ` : ''}
+              <button type="button" data-action="edit-price" data-id="${escapeHtml(item.id)}" class="min-h-[32px] px-gutter-sm rounded-full bg-light-mint-container/70 text-light-on-mint-container font-label text-label-sm">
+                Update Price
+              </button>
+            </div>
+            ${historyHtml}
+          `;
+
+          listEl.appendChild(li);
+        });
+      }
+
+      let lastTriggerEl = null;
+      let modalPushedState = false;
+      let ignoringNextPopstate = false;
+      let isSavingPrice = false;
+      let pkgChangeConfirmed = false;
+      let editingItemSnapshot = null;
+      const savePriceBtn = document.getElementById('save-price-btn');
+      const shopSelectWrap = document.getElementById('price-shop-select-wrap');
+      const shopSelect = document.getElementById('price-shop-select');
+      const pkgConfirmWrap = document.getElementById('price-pkg-confirm-wrap');
+
+      function populateShopSelector(item) {
+        if (!shopSelectWrap || !shopSelect) return;
+        if (!item || !Array.isArray(item.shops) || item.shops.length === 0) {
+          shopSelectWrap.hidden = true;
+          shopSelect.innerHTML = '';
+          return;
+        }
+        shopSelectWrap.hidden = false;
+        shopSelect.innerHTML = '';
+        item.shops.forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = s.name;
+          opt.textContent = `${s.name} (${(s.priceLaari / 100).toFixed(2)} MVR)`;
+          shopSelect.appendChild(opt);
+        });
+        const newOpt = document.createElement('option');
+        newOpt.value = '__new__';
+        newOpt.textContent = '+ Add new shop...';
+        shopSelect.appendChild(newOpt);
+        shopSelect.value = item.shops[0].name;
+        shopInput.value = item.shops[0].name;
+        valInput.value = (item.shops[0].priceLaari / 100).toFixed(2);
+      }
+
+      if (shopSelect) {
+        shopSelect.addEventListener('change', () => {
+          const selected = shopSelect.value;
+          if (selected === '__new__') {
+            shopInput.value = '';
+            valInput.value = '';
+            shopInput.focus();
+            return;
+          }
+          shopInput.value = selected;
+          if (editingItemSnapshot && Array.isArray(editingItemSnapshot.shops)) {
+            const match = editingItemSnapshot.shops.find((s) => s.name === selected);
+            if (match) {
+              valInput.value = (match.priceLaari / 100).toFixed(2);
+            }
+          }
+        });
+      }
+
+      function resetPkgConfirm() {
+        pkgChangeConfirmed = false;
+        if (pkgConfirmWrap) pkgConfirmWrap.hidden = true;
+      }
+
+      [unitInput, customUnitInput, pkgInput].forEach((el) => {
+        if (el) el.addEventListener('input', resetPkgConfirm);
+        if (el) el.addEventListener('change', resetPkgConfirm);
+      });
+
+      function openModal(item) {
+        lastTriggerEl = document.activeElement;
+        formErr.hidden = true;
+        resetPkgConfirm();
+        editingItemSnapshot = item ? { ...item, shops: Array.isArray(item.shops) ? item.shops.map((s) => ({ ...s })) : [] } : null;
+
+        if (item) {
+          modalTitle.textContent = 'Update Product Price';
+          editIdInput.value = item.id;
+          nameInput.value = item.name;
+          catInput.value = item.cat || 'pantry';
+          if (STANDARD_UNITS.includes(item.unit)) {
+            unitInput.value = item.unit;
+            customUnitWrap.hidden = true;
+            customUnitInput.value = '';
+          } else {
+            unitInput.value = 'custom';
+            customUnitWrap.hidden = false;
+            customUnitInput.value = item.unit || '';
+          }
+          pkgInput.value = item.packageSize || '';
+          if (Array.isArray(item.shops) && item.shops.length > 0) {
+            populateShopSelector(item);
+          } else {
+            if (shopSelectWrap) shopSelectWrap.hidden = true;
+            shopInput.value = item.bestShop || '';
+            valInput.value = (item.priceLaari / 100).toFixed(2);
+          }
+        } else {
+          modalTitle.textContent = 'Add Product Price';
+          editIdInput.value = '';
+          form.reset();
+          if (shopSelectWrap) shopSelectWrap.hidden = true;
+          unitInput.value = 'piece';
+          customUnitWrap.hidden = true;
+        }
+        modal.hidden = false;
+        if (!modalPushedState && window.history && typeof window.history.pushState === 'function') {
+          try {
+            window.history.pushState({ modal: 'price-modal' }, '');
+            modalPushedState = true;
+          } catch (e) {}
+        }
+        setTimeout(() => { nameInput.focus(); }, 20);
+      }
+
+      function closeModal(fromPopstate) {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        resetPkgConfirm();
+        editingItemSnapshot = null;
+        if (modalPushedState && !fromPopstate && window.history && typeof window.history.back === 'function') {
+          modalPushedState = false;
+          ignoringNextPopstate = true;
+          setTimeout(() => { ignoringNextPopstate = false; }, 150);
+          try { window.history.back(); } catch (e) { ignoringNextPopstate = false; }
+        } else {
+          modalPushedState = false;
+        }
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          try { lastTriggerEl.focus(); } catch (e) {}
+        }
+        lastTriggerEl = null;
+      }
+
+      unitInput.addEventListener('change', () => {
+        customUnitWrap.hidden = unitInput.value !== 'custom';
+      });
+
+      document.getElementById('open-add-price-btn').addEventListener('click', () => openModal(null));
+      document.getElementById('close-price-modal-btn').addEventListener('click', () => closeModal(false));
+      document.getElementById('cancel-price-modal-btn').addEventListener('click', () => closeModal(false));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) {
+          closeModal(false);
+        }
+      });
+      window.addEventListener('popstate', () => {
+        if (ignoringNextPopstate) {
+          ignoringNextPopstate = false;
+          return;
+        }
+        if (!modal.hidden) {
+          closeModal(true);
+        }
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (action === 'toggle-history') {
+          if (expandedHistory.has(id)) expandedHistory.delete(id);
+          else expandedHistory.add(id);
+          renderList();
+        } else if (action === 'edit-price') {
+          const item = loadPrices().find((p) => p.id === id);
+          if (item) openModal(item);
+        }
+      });
+
+      form.noValidate = true;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isSavingPrice || modal.hidden) return;
+        formErr.hidden = true;
+        const name = nameInput.value.trim();
+        const cat = catInput.value || 'pantry';
+        const shop = shopInput.value.trim();
+        const unit = unitInput.value === 'custom' ? customUnitInput.value.trim() : unitInput.value;
+        const packageSize = pkgInput.value.trim();
+        const rawPriceStr = valInput.value.trim();
+        const priceNum = rawPriceStr ? Number(rawPriceStr) : NaN;
+        const priceLaari = Number.isFinite(priceNum) ? Math.round(priceNum * 100) : 0;
+
+        if (!name || !shop || !unit || !Number.isFinite(priceNum) || priceLaari <= 0) {
+          formErr.textContent = 'Please enter a valid product name, shop, unit, and price greater than 0.00 MVR.';
+          formErr.hidden = false;
+          return;
+        }
+
+        isSavingPrice = true;
+        if (savePriceBtn) {
+          savePriceBtn.disabled = true;
+          savePriceBtn.textContent = 'Saving...';
+        }
+
+        try {
+          const state = loadPricesState();
+          if (state.error) {
+            formErr.textContent = state.error;
+            formErr.hidden = false;
+            return;
+          }
+
+          const today = getLocalDateString();
+          const items = state.items;
+          const editId = editIdInput.value;
+          let idx = editId ? items.findIndex((p) => p.id === editId) : -1;
+          if (idx === -1) {
+            idx = items.findIndex((p) =>
+              p.name.toLowerCase() === name.toLowerCase() &&
+              arePackagesEquivalent(p.unit, p.packageSize, unit, packageSize)
+            );
+          }
+
+          if (idx >= 0) {
+            const prev = items[idx];
+            const history = Array.isArray(prev.history) ? prev.history.map((h) => ({ ...h })) : [];
+            const prevShops = Array.isArray(prev.shops) ? prev.shops.map((s) => ({ ...s })) : [];
+            const pkgChanged = !arePackagesEquivalent(prev.unit, prev.packageSize, unit, packageSize) ||
+              prev.unit !== unit ||
+              (prev.packageSize || '') !== packageSize;
+
+            if (pkgChanged && editId && !pkgChangeConfirmed) {
+              pkgChangeConfirmed = true;
+              if (pkgConfirmWrap) pkgConfirmWrap.hidden = false;
+              return;
+            }
+
+            const pushHistoryUnique = (rec) => {
+              const dup = history.some((h) =>
+                h &&
+                String(h.shop || '').trim().toLowerCase() === String(rec.shop || '').trim().toLowerCase() &&
+                Number(h.priceLaari) === Number(rec.priceLaari) &&
+                String(h.unit || '') === String(rec.unit || '') &&
+                String(h.packageSize || '') === String(rec.packageSize || '') &&
+                String(h.updatedAt || '') === String(rec.updatedAt || '')
+              );
+              if (!dup) history.unshift(rec);
+            };
+
+            let shops;
+            if (pkgChanged) {
+              // Archive all old-package shop prices so they are never carried into the new package
+              if (prevShops.length > 0) {
+                prevShops.forEach((s) => {
+                  pushHistoryUnique({
+                    productId: prev.id,
+                    productName: prev.name,
+                    priceLaari: s.priceLaari,
+                    shop: s.name,
+                    unit: s.unit || prev.unit,
+                    packageSize: s.packageSize !== undefined ? s.packageSize : (prev.packageSize || ''),
+                    updatedAt: s.updatedAt || prev.updatedAt || today
+                  });
+                });
+              } else {
+                pushHistoryUnique({
+                  productId: prev.id,
+                  productName: prev.name,
+                  priceLaari: prev.priceLaari,
+                  shop: prev.bestShop,
+                  unit: prev.unit,
+                  packageSize: prev.packageSize || '',
+                  updatedAt: prev.updatedAt || today
+                });
+              }
+              shops = [{ name: shop, priceLaari, unit, packageSize, updatedAt: today, best: true }];
+            } else {
+              shops = prevShops;
+              const shopKey = shop.toLowerCase();
+              const shopIdx = shops.findIndex((s) => String(s.name || '').trim().toLowerCase() === shopKey);
+
+              if (shopIdx >= 0) {
+                const oldShop = shops[shopIdx];
+                const oldShopPrice = oldShop.priceLaari;
+                const oldShopDate = oldShop.updatedAt || prev.updatedAt || today;
+                if (oldShopPrice !== priceLaari) {
+                  pushHistoryUnique({
+                    productId: prev.id,
+                    productName: prev.name,
+                    priceLaari: oldShopPrice,
+                    shop: oldShop.name,
+                    unit: oldShop.unit || prev.unit,
+                    packageSize: oldShop.packageSize !== undefined ? oldShop.packageSize : (prev.packageSize || ''),
+                    updatedAt: oldShopDate
+                  });
+                }
+                shops[shopIdx] = { name: shop, priceLaari, unit, packageSize, updatedAt: today, best: false };
+              } else {
+                shops.push({ name: shop, priceLaari, unit, packageSize, updatedAt: today, best: false });
+              }
+            }
+
+            const computed = recomputeBestShop(shops, shop, priceLaari, unit, packageSize, today);
+            items[idx] = {
+              ...prev,
+              name,
+              cat,
+              bestShop: computed.bestShop,
+              comparable: computed.comparable,
+              unit,
+              packageSize,
+              priceLaari: computed.priceLaari,
+              price: Number((computed.priceLaari / 100).toFixed(2)),
+              updatedAt: today,
+              shops: computed.shops,
+              history: sortHistoryNewestFirst(history)
+            };
+          } else {
+            items.unshift({
+              id: 'p_' + Date.now(),
+              name,
+              cat,
+              bestShop: shop,
+              comparable: true,
+              unit,
+              packageSize,
+              priceLaari,
+              price: Number((priceLaari / 100).toFixed(2)),
+              updatedAt: today,
+              shops: [{ name: shop, priceLaari, unit, packageSize, updatedAt: today, best: true }],
+              history: []
+            });
+          }
+
+          const saveRes = savePrices(items);
+          if (!saveRes.ok) {
+            formErr.textContent = saveRes.error;
+            formErr.hidden = false;
+            return;
+          }
+
+          closeModal(false);
+          renderList();
+        } finally {
+          isSavingPrice = false;
+          if (savePriceBtn) {
+            savePriceBtn.disabled = false;
+            savePriceBtn.textContent = 'Save Price';
+          }
+        }
+      });
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-cat-filter');
+          catBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.className = isSelected
+              ? 'price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95'
+              : 'price-cat-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm transition-transform duration-button-press ease-button-press active:scale-95';
+          });
+          renderList();
+        });
+      });
+
+      searchInput.addEventListener('input', renderList);
+      window.addEventListener('focus', renderList);
+      window.addEventListener('storage', renderList);
+      renderList();
+    })();
+  </script>
+  <script>(function () {
+  const SETTINGS_KEY = 'mybudget_settings_v1';
+  const LEGACY_KEY = 'my_budget_app_settings_v1';
+
+  const DICT = {
+    // Navigation & App Shell
+    'Home': 'ހޯމް',
+    'Shopping': 'ޝޮޕިންގ',
+    'Prices': 'އަގުތައް',
+    'Setting': 'ސެޓިންގ',
+    'Settings': 'ސެޓިންގްސް',
+    'My Budget': 'މައި ބަޖެޓް',
+    'My Budget · Offline-First Edition': 'މައި ބަޖެޓް · އޮފްލައިން އެޑިޝަން',
+    'My Budget · Preferences & Controls': 'މައި ބަޖެޓް · ސެޓިންގްސް',
+    'Back': 'ފަހަތަށް',
+    'Close': 'ލައްޕާ',
+    'Cancel': 'ކެންސަލް',
+    'Confirm': 'ޔަޤީންކުރޭ',
+    'Save': 'ސޭވްކުރޭ',
+    'Delete': 'ޑިލީޓްކުރޭ',
+    'Edit': 'އެޑިޓްކުރޭ',
+    'Done': 'ނިމިއްޖެ',
+    'Add': 'އިތުރުކުރޭ',
+    'Open': 'ހުޅުވާ',
+    'Refresh': 'ރިފްރެޝް',
+    'Reset': 'ރީސެޓް',
+    'Check': 'ޗެކްކުރޭ',
+    'Restore': 'ރީސްޓޯރ',
+    'Back Up': 'ބެކަޕް',
+    'Copy Token': 'ޓޯކަން ކޮޕީ',
+
+    // Modes & Badges
+    'Personal': 'ޕާސަނަލް',
+    'Family': 'ފެމިލީ',
+    'PERSONAL': 'ޕާސަނަލް',
+    'FAMILY': 'ފެމިލީ',
+    'PERSONAL BUDGET': 'ޕާސަނަލް ބަޖެޓް',
+    'FAMILY BUDGET': 'ފެމިލީ ބަޖެޓް',
+    'Personal Budget': 'ޕާސަނަލް ބަޖެޓް',
+    'Family Budget': 'ފެމިލީ ބަޖެޓް',
+    'Shared Budget': 'ޝެއަރޑް ބަޖެޓް',
+    'Switch Mode': 'މޯޑް ބަދަލުކުރޭ',
+    'Active workspace: Personal': 'މިހާރު ބޭނުންކުރާ މޯޑް: ޕާސަނަލް',
+    'One Household, Separate Phones': 'އެއް ގެއެއް، ވަކި ފޯނުތަކެއް',
+    'This Phone\'s Active Mode': 'މި ފޯނުގެ އެކްޓިވް މޯޑް',
+
+    // Home Dashboard
+    'Remaining Monthly Budget': 'މަހު ބަޖެޓުން ބާކީ',
+    'Left of 1,000.00 Budget': '1,000.00 ބަޖެޓުން ބާކީ',
+    '20% of monthly cap used': 'މަހު ލިމިޓުގެ 20% ބޭނުންކުރެވިއްޖެ',
+    '14 days left': '14 ދުވަސް ބާކީ',
+    'Budget': 'ބަޖެޓް',
+    'Spent': 'ޚަރަދުވި',
+    'Daily Avg': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Average': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Recommended': 'ދުވާލަކަށް ލަފާދޭ',
+    'Quick Actions': 'އަވަސް ޚިދުމަތްތައް',
+    'Add Spend': 'ޚަރަދު އިތުރުކުރޭ',
+    'Scan Receipt': 'ރަސީދު ސްކޭން',
+    'Shopping List': 'ޝޮޕިންގ ލިސްޓް',
+    'Report': 'ރިޕޯޓް',
+    'Bills & Rent': 'ބިލްތަކާއި ކުލި',
+    'Plan to Do': 'ކުރަން ހުރި ކަންކަން',
+    'Bank & Savings': 'ބޭންކާއި ސޭވިންގްސް',
+    'Spending by Category': 'ކެޓަގަރީން ޚަރަދު',
+    'Recent Spending': 'ފަހުގެ ޚަރަދުތައް',
+    'Latest 8': 'ފަހު 8',
+    'All Months': 'ހުރިހާ މަހެއް',
+    'This Month': 'މި މަސް',
+    'Last Month': 'ދިޔަ މަސް',
+    'Next Month': 'އަންނަ މަސް',
+    'Today': 'މިއަދު',
+    'SMS Detection': 'އެސްއެމްއެސް ޑިޓެކްޝަން',
+    'Auto-track bank & utility SMS alerts': 'ބޭންކާއި ބިލް އެސްއެމްއެސް އޮޓޯއިން ޓްރެކްކުރޭ',
+
+    // Categories
+    'Food': 'ކާބޯތަކެތި',
+    'Transport': 'ދަތުރުފަތުރު',
+    'Bills': 'ބިލްތައް',
+    'Health': 'ޞިއްޙަތު',
+    'Pantry': 'ޕޭންޓްރީ',
+    'Dairy': 'ޑެއިރީ',
+    'Bakery': 'ބޭކަރީ',
+    'Others': 'އެހެނިހެން',
+    'Other': 'އެހެނިހެން',
+    'Electricity': 'ކަރަންޓު',
+    'Water': 'ފެން',
+    'Internet': 'އިންޓަނެޓް',
+    'Phone Bill': 'ފޯނު ބިލް',
+    'Rent': 'ކުލި',
+    'Home Repair': 'ގޭގެ މަރާމާތު',
+    'Category': 'ކެޓަގަރީ',
+
+    // Budget Modal & Budget Settings
+    'Monthly Budget': 'މަހު ބަޖެޓް',
+    'Monthly Limit': 'މަހު ލިމިޓް',
+    'Monthly Budget (MVR)': 'މަހު ބަޖެޓް (MVR)',
+    'Budget Amount (MVR)': 'ބަޖެޓް އަދަދު (MVR)',
+    'Budget Month': 'ބަޖެޓް މަސް',
+    'Start Date': 'ފެށޭ ތާރީޚު',
+    'End Date': 'ނިމޭ ތާރީޚު',
+    'Take Money From (Account)': 'ފައިސާ ނަގާ އެކައުންޓް',
+    'Manual / Cash (No bank deduction)': 'މެނުއަލް / ކޭޝް (ބޭންކުން ނުކެނޑޭ)',
+    'No bank deduction — sets budget limit only': 'ބޭންކުން ނުކެނޑޭ — ހަމައެކަނި ބަޖެޓް ލިމިޓް',
+    'Update Budget': 'ބަޖެޓް އަޕްޑޭޓްކުރޭ',
+    'Save Budget': 'ބަޖެޓް ސޭވްކުރޭ',
+    'Budget Settings': 'ބަޖެޓް ސެޓިންގްސް',
+    'Monthly': 'މަހުން މަހަށް',
+    'Bi-Weekly': 'ދެ ހަފްތާއިން',
+    'Weekly': 'ހަފްތާއިން',
+    'Category Limits': 'ކެޓަގަރީ ލިމިޓްތައް',
+    'Soft caps for each spending group': 'ކޮންމެ ބަޔަކަށް ކަނޑައެޅޭ ލިމިޓް',
+    'Alerts & Tracking': 'އެލާޓްތަކާއި ޓްރެކިންގ',
+    '80% Budget Alert': '80% ބަޖެޓް އެލާޓް',
+    'Daily Pace Warning': 'ދުވާލު ޚަރަދު އިންޒާރު',
+    'Rollover Unspent Balance': 'ބާކީ ފައިސާ އަންނަ މަހަށް',
+    'Bank SMS Auto-Track': 'ބޭންކް އެސްއެމްއެސް އޮޓޯ-ޓްރެކް',
+    'Bills & Rent SMS': 'ބިލްތަކާއި ކުލި އެސްއެމްއެސް',
+    'Android SMS Permissions': 'އެންޑްރޮއިޑް އެސްއެމްއެސް ހުއްދަތައް',
+    'Reset Month': 'މަސް ރީސެޓްކުރޭ',
+    'Clear December 2026 entries': 'ޑިސެމްބަރު 2026 ގެ ޚަރަދުތައް ފޮހެލާ',
+    'Total spending cap for December': 'ޑިސެމްބަރު މަހުގެ ޖުމްލަ ލިމިޓް',
+
+    // Add Spend Modal
+    'Amount (MVR)': 'އަދަދު (MVR)',
+    'Shop Name': 'ފިހާރައިގެ ނަން',
+    'Shop': 'ފިހާރަ',
+    'Date': 'ތާރީޚު',
+    'Note': 'ނޯޓް',
+    'Description': 'ތަފްޞީލު',
+    'Description (optional)': 'ތަފްޞީލު (އިޚްތިޔާރީ)',
+    'Save Spend': 'ޚަރަދު ސޭވްކުރޭ',
+    'Items & Units (Optional)': 'ތަކެއްޗާއި ޔުނިޓް (އިޚްތިޔާރީ)',
+    'Add Item': 'އައިޓަމް އިތުރުކުރޭ',
+    'Product Name': 'ޕްރޮޑަކްޓް ނަން',
+    'Product name': 'ޕްރޮޑަކްޓް ނަން',
+    'Qty': 'އަދަދު',
+    'Unit': 'ޔުނިޓް',
+    'Unit Price (MVR)': 'ޔުނިޓް އަގު (MVR)',
+    'Items Subtotal': 'އައިޓަމްތަކުގެ ޖުމްލަ',
+    'Auto-summed from items': 'އައިޓަމްތަކުން އޮޓޯއިން ޖުމްލަ',
+
+    // Bank & Savings
+    'All Accounts': 'ހުރިހާ އެކައުންޓެއް',
+    'Your Accounts': 'ތިބާގެ އެކައުންޓްތައް',
+    'Total Across All Accounts': 'ހުރިހާ އެކައުންޓެއްގެ ޖުމްލަ',
+    'Bank': 'ބޭންކް',
+    'Saving': 'ސޭވިންގ',
+    'Debit': 'ޑެބިޓް',
+    'Bank · Saving · Debit': 'ބޭންކް · ސޭވިންގ · ޑެބިޓް',
+    'Add Account': 'އެކައުންޓް އިތުރުކުރޭ',
+    'Add Income': 'އާމްދަނީ އިތުރުކުރޭ',
+    'Add Income to Account': 'އެކައުންޓަށް އާމްދަނީ އިތުރުކުރޭ',
+    'Bank Name (Manual)': 'ބޭންކުގެ ނަން (މެނުއަލް)',
+    'Account Type': 'އެކައުންޓްގެ ބާވަތް',
+    'Account Name': 'އެކައުންޓްގެ ނަން',
+    'Account Number': 'އެކައުންޓް ނަންބަރު',
+    'Starting Balance (MVR)': 'ފެށޭ ބެލެންސް (MVR)',
+    'Create Account': 'އެކައުންޓް ހަދާ',
+    'Current Account': 'ކަރަންޓް އެކައުންޓް',
+    'Current Account (Business)': 'ކަރަންޓް އެކައުންޓް (ބިޒްނަސް)',
+    'Wadiah Retail Current Account': 'ވަދީޢާ ރީޓެއިލް ކަރަންޓް އެކައުންޓް',
+    'Saving Account': 'ސޭވިންގ އެކައުންޓް',
+    'BML (Bank of Maldives)': 'ބީއެމްއެލް (ބޭންކް އޮފް މޯލްޑިވްސް)',
+    'MIB (Maldives Islamic Bank)': 'އެމްއައިބީ (މޯލްޑިވްސް އިސްލާމިކް ބޭންކް)',
+    'Manual': 'މެނުއަލް',
+    'Open Vault': 'ވޯލްޓް ހުޅުވާ',
+    'Current Balance': 'މިހާރުގެ ބެލެންސް',
+    'Untouched Savings': 'ނުނަގާ ހުރި ސޭވިންގްސް',
+    'Untouched Account Savings': 'އެކައުންޓުގައި ހުރި ސޭވިންގްސް',
+    'Vault': 'ވޯލްޓް',
+    'Income': 'އާމްދަނީ',
+    'To Budget': 'ބަޖެޓަށް',
+    'Withdraw': 'ފައިސާ ނަގާ',
+    'Withdrawn': 'ނެގުނު',
+    'Funded': 'ފަންޑުކުރެވުނު',
+    'Unspent': 'ޚަރަދުނުވެ ބާކީ',
+    'Move to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Move to Budget': 'ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Return to Bank': 'ބޭންކަށް އަނބުރާ',
+    'Return to Account': 'އެކައުންޓަށް އަނބުރާ',
+    'Return Unspent to Account': 'ބާކީ ފައިސާ އެކައުންޓަށް',
+    'Vanishing-Cent Check': 'ބެލެންސް ޗެކް',
+    'Compare calculated balance with real bank app': 'ބޭންކް އެޕާ ބެލެންސް އަޅާކިޔާ',
+    'Actual Account Balance (MVR)': 'އަސްލު ބޭންކް ބެލެންސް (MVR)',
+    'Financial Overview': 'މާލީ ޚުލާޞާ',
+    'Transaction History': 'ޓްރާންސެކްޝަން ތާރީޚު',
+    'Total Income': 'ޖުމްލަ އާމްދަނީ',
+    'Total Budget Funded': 'ބަޖެޓަށް ލެވުނު ޖުމްލަ',
+    'Total Direct Withdrawals': 'ސީދާ ނެގުނު ޖުމްލަ',
+    'Total Returned Savings': 'އަނބުރާ ލެވުނު ޖުމްލަ',
+    'Delete Account?': 'އެކައުންޓް ފޮހެލަންވީތަ؟',
+    'Delete Transaction?': 'ޓްރާންސެކްޝަން ފޮހެލަންވީތަ؟',
+    'Edit Transaction': 'ޓްރާންސެކްޝަން އެޑިޓް',
+    'Record Withdrawal': 'ފައިސާ ނެގުން ރެކޯޑްކުރޭ',
+    'Record Balance Adjustment': 'ބެލެންސް އެޖަސްޓްމަންޓް',
+    'Edit Account': 'އެކައުންޓް އެޑިޓްކުރޭ',
+    'Save Changes': 'ބަދަލުތައް ސޭވްކުރޭ',
+    'No accounts yet. Tap Add Account to create one.': 'އަދި އެކައުންޓެއް ނެތް. އެކައުންޓް އިތުރުކުރޭ އަށް ފިތާލާ.',
+    'Funded once from account · Spending stays in budget': 'އެކައުންޓުން އެއްފަހަރު ފަންޑުކުރެވޭ · ޚަރަދުތައް ބަޖެޓުގައި',
+    'Not Funded': 'ފަންޑުނުކުރެވޭ',
+    'Total Budget Funded (All Accounts)': 'ޖުމްލަ ބަޖެޓް ފަންޑު (ހުރިހާ އެކައުންޓް)',
+    'Funded from This Account': 'މި އެކައުންޓުން ފަންޑުކުރެވުނު',
+    'Total Actual Spending': 'ޖުމްލަ ޚަރަދު',
+    'Exact Match · No missing cents': 'ބަރާބަރު · އެއްވެސް ފައިސާއެއް މަދެއްނޫން',
+    'Investigate & Record Adjustment': 'ބަލައި އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'No matching transactions for this account.': 'މި އެކައުންޓާ ގުޅޭ ޓްރާންސެކްޝަނެއް ނެތް.',
+    'Search income, withdrawal, adjustment...': 'އާމްދަނީ، ނެގުން، އެޖަސްޓްމަންޓް ހޯދާ...',
+    'e.g. SBI, MCB, Cash Wallet': 'މިސާލު: އެސްބީއައި، އެމްސީބީ، ކޭޝް',
+    'e.g. HASN.SOBAAH': 'މިސާލު: HASN.SOBAAH',
+    'e.g. 7720475828001': 'މިސާލު: 7720475828001',
+    'e.g. December salary deposit': 'މިސާލު: މަހު މުސާރަ ޖަމާ',
+    'e.g. Clinic emergency bill': 'މިސާލު: ކުލިނިކް އެމަޖެންސީ ބިލް',
+    'e.g. Monthly SMS alert fee': 'މިސާލު: މަހު އެސްއެމްއެސް ފީ',
+    'Income Type': 'އާމްދަނީގެ ބާވަތް',
+    'Monthly Salary': 'މަހު މުސާރަ',
+    'Overtime': 'އޯވަޓައިމް',
+    'Bonus': 'ބޯނަސް',
+    'Allowance': 'އެލަވަންސް',
+    'Freelance Income': 'ފްރީލާންސް އާމްދަނީ',
+    'Other Income': 'އެހެނިހެން އާމްދަނީ',
+    'Withdrawal Reason': 'ފައިސާ ނެގި ސަބަބު',
+    'Emergency payment': 'އެމަޖެންސީ ޚަރަދު',
+    'Bank transfer': 'ބޭންކް ޓްރާންސްފަރ',
+    'ATM withdrawal': 'އޭޓީއެމް އިން ނެގުން',
+    'Personal purchase': 'އަމިއްލަ ގަތުމެއް',
+    'Likely Cause': 'ސަބަބުކަމަށް ލަފާކުރެވޭ',
+    'Unrecorded bank charge (SMS / card fee)': 'ރެކޯޑްނުވާ ބޭންކް ފީ (އެސްއެމްއެސް / ކާޑު)',
+    'Unaccounted / missing money': 'ހިސާބުނުވާ / މަދުވާ ފައިސާ',
+    'Forgotten withdrawal': 'ހަނދާންނެތިފައިވާ ނެގުމެއް',
+    'Correction for manual entry': 'މެނުއަލް އެންޓްރީ އިޞްލާޙު',
+    'Record Adjustment': 'އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'Save & Recalculate': 'ސޭވްކޮށް އަލުން ހިސާބުކުރޭ',
+    'Amount to Return (MVR)': 'އަނބުރާ ލާ އަދަދު (MVR)',
+    'Budget Synced': 'ބަޖެޓާ ގުޅިފައި',
+    'Budget Fund': 'ބަޖެޓް ފަންޑު',
+    'Budget Return': 'ބަޖެޓް އަނބުރާ',
+    'Withdrawal': 'ފައިސާ ނެގުން',
+    'Adjustment': 'އެޖަސްޓްމަންޓް',
+    'Saved': 'ސޭވްވެއްޖެ',
+    'Are you sure you want to delete this account? The account will be removed, while its transaction history will be kept.': 'މި އެކައުންޓް ފޮހެލަން ޔަޤީންތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.',
+    'Are you sure you want to delete this transaction?': 'މި ޓްރާންސެކްޝަން ފޮހެލަން ޔަޤީންތަ؟',
+    // Bank & Savings Errors & Toasts
+    'Device storage is unavailable. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖް ލިބެން ނެތް. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to access device storage. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖަށް ނުވަދެވުނު. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to read saved accounts (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ އެކައުންޓްތައް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to read saved monthly budget (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ މަހު ބަޖެޓް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to save. Check device storage.': 'ސޭވް ނުކުރެވުނު. ޑިވައިސް ސްޓޯރޭޖް ޗެކްކުރޭ.',
+    'Unable to archive transactions (corrupted archive). Account was not deleted.': 'ޓްރާންސެކްޝަންތައް އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Unable to archive transaction history. Account was not deleted.': 'ޓްރާންސެކްޝަން ތާރީޚު އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Account removed (transaction history kept)': 'އެކައުންޓް ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)',
+    'Deleting this transaction would make the account balance negative.': 'މި ޓްރާންސެކްޝަން ފޮހެލައިފިނަމަ ބެލެންސް މައިނަސްވާނެ.',
+    'Cannot make account balance negative': 'އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ',
+    'Transaction deleted & balances recalculated': 'ޓްރާންސެކްޝަން ފޮހެލައި ބެލެންސް އަލުން ހިސާބުކުރެވިއްޖެ',
+    'Enter bank name for Manual option.': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ.',
+    'Enter bank name for Manual option': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ',
+    'Enter an account name.': 'އެކައުންޓްގެ ނަން ޖަހާ.',
+    'Enter an account number.': 'އެކައުންޓް ނަންބަރު ޖަހާ.',
+    'Enter a valid starting balance (0 or more).': 'ޞައްޙަ ފެށޭ ބެލެންސެއް (0 ނުވަތަ އެއަށްވުރެ މަތި) ޖަހާ.',
+    'Enter account name, account number, and balance': 'އެކައުންޓްގެ ނަން، ނަންބަރު އަދި ބެލެންސް ޖަހާ',
+    'Balance is too large.': 'ބެލެންސް މާ ބޮޑު.',
+    'Balance is too large': 'ބެލެންސް މާ ބޮޑު',
+    'Starting balance is too low for existing transactions (would make balance negative).': 'ފެށޭ ބެލެންސް މާ ކުޑަ (މިހާރުގެ ޓްރާންސެކްޝަންތަކާއެކު ބެލެންސް މައިނަސްވާނެ).',
+    'No unspent budget left to return': 'އަނބުރާ ލާނެ ބާކީ ބަޖެޓެއް ނެތް',
+    'This account has no funded budget to return': 'މި އެކައުންޓުން ފަންޑުކޮށްފައިވާ ބަޖެޓެއް ނެތް',
+    'Enter a valid amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ އަދަދެއް ޖަހާ.',
+    'Enter a valid amount': 'ޞައްޙަ އަދަދެއް ޖަހާ',
+    'Income added': 'އާމްދަނީ އިތުރުކުރެވިއްޖެ',
+    'Enter a valid budget amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ބަޖެޓް އަދަދެއް ޖަހާ.',
+    'Insufficient account balance for this transfer.': 'މި ޓްރާންސްފަރަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Insufficient account balance': 'އެކައުންޓުގައި ފައިސާ މަދު',
+    'Moved to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރެވިއްޖެ',
+    'Amount exceeds unspent monthly budget.': 'މަހު ބަޖެޓުގައި ބާކީ ހުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds unspent budget': 'ބާކީ ބަޖެޓަށްވުރެ ބޮޑު',
+    'Amount exceeds budget funded from this account.': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds amount funded from this account': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު',
+    'Returned to account': 'އެކައުންޓަށް އަނބުރާ ލެވިއްޖެ',
+    'Enter a valid withdrawal amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ނެގޭ އަދަދެއް ޖަހާ.',
+    'Enter a withdrawal note.': 'ފައިސާ ނެގި ސަބަބު ޖަހާ.',
+    'Enter a valid amount and note': 'ޞައްޙަ އަދަދަކާއި ނޯޓެއް ޖަހާ',
+    'Insufficient account balance for this withdrawal.': 'މި ނެގުމަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Direct withdrawal recorded': 'ސީދާ ފައިސާ ނެގުން ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid non-negative bank balance.': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ.',
+    'Enter a valid bank balance': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ',
+    'Bank balance check saved': 'ބޭންކް ބެލެންސް ޗެކް ސޭވްވެއްޖެ',
+    'Enter the actual bank balance first': 'ފުރަތަމަ އަސްލު ބޭންކް ބެލެންސް ޖަހާ',
+    'Adjustment cannot make the account balance negative.': 'އެޖަސްޓްމަންޓުން އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ.',
+    'Please enter a reconciliation note.': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ.',
+    'Enter a reconciliation note': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ',
+    'Balance adjustment recorded': 'ބެލެންސް އެޖަސްޓްމަންޓް ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid description.': 'ޞައްޙަ ތަފްޞީލެއް ޖަހާ.',
+    'Enter a valid description and amount': 'ޞައްޙަ ތަފްޞީލަކާއި އަދަދެއް ޖަހާ',
+    'This edit would make the account balance negative.': 'މި ބަދަލުން އެކައުންޓް ބެލެންސް މައިނަސްވާނެ.',
+    'Transaction updated & recalculated': 'ޓްރާންސެކްޝަން އަޕްޑޭޓްކޮށް އަލުން ހިސާބުކުރެވިއްޖެ',
+
+    // Shopping List, Prices, Scan Receipt, Report, Bills & Rent, Plan to Do, Family Budget
+    'Add, link or mark paid': 'އިތުރުކުރޭ، ލިންކުކުރޭ ނުވަތަ ދެއްކި',
+    'Purchased': 'ގަނެވުނު',
+    'Pending': 'ބާކީ',
+    'Buy Later': 'ފަހުން ގަންނަން',
+    'Clear Picked': 'ނެގި ތަކެތި ސާފުކުރޭ',
+    'Confirm Purchase': 'ގަތުން ޔަޤީންކުރޭ',
+    'Items Picked': 'ނެގުނު ތަކެތި',
+    'Purchase Total': 'ޖުމްލަ އަގު',
+    'Price Tracker': 'އަގު ޓްރެކަރ',
+    'Price Search': 'އަގު ހޯދާ',
+    'Add Price': 'އަގު އިތުރުކުރޭ',
+    'Add Product Price': 'ޕްރޮޑަކްޓް އަގު އިތުރުކުރޭ',
+    'Save Price': 'އަގު ސޭވްކުރޭ',
+    'Best Overall Store': 'އެންމެ އަގުހެޔޮ ފިހާރަ',
+    'Cheapest Shop for List': 'ލިސްޓަށް އެންމެ ހެޔޮ ފިހާރަ',
+    'Scan Bill': 'ބިލް ސްކޭންކުރޭ',
+    'Recent Scanned Bills': 'ފަހުން ސްކޭންކުރި ބިލްތައް',
+    'Verify & Edit Bill': 'ބިލް ޗެކްކޮށް އެޑިޓްކުރޭ',
+    'Confirm Receipt Spend': 'ރަސީދު ޚަރަދު ޔަޤީންކުރޭ',
+    'Spending Report': 'ޚަރަދު ރިޕޯޓް',
+    'By Category': 'ކެޓަގަރީން',
+    'Trend': 'ޓްރެންޑް',
+    'Budget History': 'ބަޖެޓް ތާރީޚު',
+    'Export Data': 'ޑޭޓާ އެކްސްޕޯޓް',
+    'This Month Bills & Rent': 'މި މަހުގެ ބިލްތަކާއި ކުލި',
+    'Recurring Bills': 'މަހުން މަހަށް އަންނަ ބިލްތައް',
+    'Mark Paid': 'ދެއްކުނުކަމަށް',
+    'Paid': 'ދެއްކިއްޖެ',
+    'Bill Ready': 'ބިލް ތައްޔާރު',
+    'Waiting': 'އިންތިޒާރުގައި',
+    'Pend': 'ފަހަށް',
+    'Pended': 'ފަހަށް ޖެއްސުނު',
+    'Add Plan': 'ޕްލޭން އިތުރުކުރޭ',
+    'Save Plan': 'ޕްލޭން ސޭވްކުރޭ',
+    'Plan Name': 'ޕްލޭންގެ ނަން',
+    'All Plans': 'ހުރިހާ ޕްލޭންތައް',
+    'Next Month (Pended)': 'އަންނަ މަސް (ފަހަށް)',
+    'Create Family Budget': 'ފެމިލީ ބަޖެޓް ހަދާ',
+    'Join Family Budget': 'ފެމިލީ ބަޖެޓާ ގުޅޭ',
+    'Family Members': 'ފެމިލީ މެންބަރުން',
+    'Invite Member': 'މެންބަރަކަށް ދަޢުވަތުދޭ',
+    'Generate QR': 'ކިއުއާރް ހަދާ',
+    'Leave Family Budget': 'ފެމިލީ ބަޖެޓުން ވަކިވޭ',
+    'Delete Family Budget': 'ފެމިލީ ބަޖެޓް ފޮހެލާ',
+
+    // Settings Screen
+    'General': 'ޢާންމު',
+    'Currency': 'ފައިސާ',
+    'Language': 'ބަސް',
+    'App display language': 'އެޕްގައި ބޭނުންކުރާ ބަސް',
+    'English': 'އިނގިރޭސި',
+    'Dhivehi': 'ދިވެހި',
+    'Date Format': 'ތާރީޚު ފޯމެޓް',
+    'Used in receipts and reports': 'ރަސީދާއި ރިޕޯޓްތަކުގައި',
+    'Start of Financial Month': 'މާލީ މަސް ފެށޭ ދުވަސް',
+    'Aligns monthly budget cycle with salary day': 'މުސާރަ ލިބޭ ދުވަހާ ގުޅުވައި',
+    'Dark / Light Mode': 'ޑާކް / ލައިޓް މޯޑް',
+    'Monthly Budget Preferences': 'މަހު ބަޖެޓް ސެޓިންގްސް',
+    'Spending Alerts': 'ޚަރަދު އެލާޓްތައް',
+    'Manage Bank Accounts': 'ބޭންކް އެކައުންޓްތައް',
+    'Savings Goals': 'ސޭވިންގްސް ލަނޑުދަނޑި',
+    'Account Preferences': 'އެކައުންޓް ސެޓިންގްސް',
+    'Bank Transaction History': 'ބޭންކް ޓްރާންސެކްޝަން',
+    'Bills & Payments': 'ބިލްތަކާއި ފައިސާ',
+    'Manage Bill Categories': 'ބިލް ކެޓަގަރީތައް',
+    'Bill Reminders': 'ބިލް ހަނދާންކޮށްދިނުން',
+    'Payment Notifications': 'ފައިސާ ދެއްކުމުގެ ނޯޓިފިކޭޝަން',
+    'Family Sharing': 'ފެމިލީ ޝެއަރިންގ',
+    'Privacy & Security': 'ޕްރައިވެސީއާއި ސެކިއުރިޓީ',
+    'App Lock': 'އެޕް ލޮކް',
+    'Biometric Authentication': 'ބަޔޯމެޓްރިކް ލޮކް',
+    'Privacy Settings': 'ޕްރައިވެސީ ސެޓިންގްސް',
+    'Data Management': 'ޑޭޓާ މެނޭޖްމަންޓް',
+    'Backup Data': 'ޑޭޓާ ބެކަޕް',
+    'Restore Data': 'ޑޭޓާ ރީސްޓޯރ',
+    'Notifications': 'ނޯޓިފިކޭޝަން',
+    'Budget Alerts': 'ބަޖެޓް އެލާޓް',
+    'Payment Reminders': 'ފައިސާ ދެއްކުމުގެ ހަނދާން',
+    'Family Budget Updates': 'ފެމިލީ ބަޖެޓް އަޕްޑޭޓް',
+    'Manage Permissions': 'ހުއްދަތައް ބަލަހައްޓާ',
+    'SMS Settings': 'އެސްއެމްއެސް ސެޓިންގްސް',
+    'Reset Budget': 'ބަޖެޓް ރީސެޓްކުރޭ',
+    'About': 'އެޕާ ބެހޭ',
+    'App Version': 'އެޕް ވާޝަން',
+    'Storage Information': 'ސްޓޯރޭޖް މަޢުލޫމާތު',
+    'Privacy Policy': 'ޕްރައިވެސީ ޕޮލިސީ',
+    'Terms & Conditions': 'ޝަރުޠުތައް',
+    'Help & Support': 'އެހީއާއި ސަޕޯޓް',
+    'Setting saved': 'ސެޓިންގ ސޭވްވެއްޖެ'
+  };
+
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let isApplying = false;
+
+  const getLanguage = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.language === 'dv' || parsed.language === 'en')) {
+          return parsed.language;
+        }
+      }
+    } catch (_) {}
+    return 'en';
+  };
+
+  const translateDynamic = (text) => {
+    if (DICT[text]) return DICT[text];
+
+    let m;
+    if ((m = text.match(/^(\d+)\s+Accounts?$/i))) {
+      return `${m[1]} އެކައުންޓް`;
+    }
+    if ((m = text.match(/^(\d+)\s+accounts?\s*·\s*tap one to manage$/i))) {
+      return `${m[1]} އެކައުންޓް · ބެލުމަށް ފިތާލާ`;
+    }
+    if ((m = text.match(/^Daily Target \((\d+)d\)$/i))) {
+      return `ދުވާލު ޓާގެޓް (${m[1]} ދުވަސް)`;
+    }
+    if ((m = text.match(/^(\d+)% used · ([\d,.]+) MVR remaining$/i))) {
+      return `${m[1]}% ބޭނުންކުރެވިއްޖެ · ${m[2]} MVR ބާކީ`;
+    }
+    if ((m = text.match(/^([\d,.]+) MVR spent$/i))) {
+      return `${m[1]} MVR ޚަރަދުވި`;
+    }
+    if ((m = text.match(/^Deducts from (.+)$/i))) {
+      return `ފައިސާ ކެނޑޭނީ: ${m[1]}`;
+    }
+    if ((m = text.match(/^(.+) Balance$/i))) {
+      return `${m[1]} ބެލެންސް`;
+    }
+    if ((m = text.match(/^(\d+) Items?$/i))) {
+      return `${m[1]} އައިޓަމް`;
+    }
+    if ((m = text.match(/^(\d+) days? left$/i))) {
+      return `${m[1]} ދުވަސް ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+) Categories$/i))) {
+      return `${m[1]} ކެޓަގަރީ`;
+    }
+    if ((m = text.match(/^Left of ([\d,.]+) Budget$/i))) {
+      return `${m[1]} ބަޖެޓުން ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap used$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% ބޭނުންކުރެވިއްޖެ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap projected$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% އަންދާޒާކުރެވޭ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% Remaining$/i))) {
+      return `${m[1]}% ބާކީ`;
+    }
+    if ((m = text.match(/^Latest (\d+)$/i))) {
+      return `ފަހު ${m[1]}`;
+    }
+    if ((m = text.match(/^(\d+)\s+Transactions?$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^Warn when spending reaches ([\d,.]+) MVR$/i))) {
+      return `ޚަރަދު ${m[1]} MVR އަށް އެރުމުން އިންޒާރުދޭ`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*vault & cent check$/i))) {
+      return `${m[1]} · ވޯލްޓް އަދި ބެލެންސް ޗެކް`;
+    }
+    if ((m = text.match(/^(\d+)\s+tx$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^(.+)\s+Budget$/i))) {
+      return `${m[1]} ބަޖެޓް`;
+    }
+    if ((m = text.match(/^Allocating a budget transfers money from this account once for (.+)\.$/i))) {
+      return `${m[1]} އަށް ބަޖެޓް ކަނޑައެޅުމުން މި އެކައުންޓުން އެއްފަހަރު ފައިސާ ބަދަލުކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Available (?:unspent budget|to return to this account):\s*MVR\s*([\d,.-]+)$/i))) {
+      return `މި އެކައުންޓަށް އަނބުރާ ލެވޭނެ ބާކީ: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Bank Balance Mismatch:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބޭންކް ބެލެންސް ތަފާތު: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^App:\s*MVR\s*([\d,.-]+)\s*·\s*Bank:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `އެޕް: MVR ${m[1]} · ބޭންކް: MVR ${m[2]}`;
+    }
+    if ((m = text.match(/^Bal:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބެލެންސް: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Difference:\s*([+-]?MVR\s*[\d,.-]+)\s*\(App:\s*MVR\s*([\d,.-]+)\s*vs\s*Bank:\s*MVR\s*([\d,.-]+)\)$/i))) {
+      return `ތަފާތު: ${m[1]} (އެޕް: MVR ${m[2]} · ބޭންކް: MVR ${m[3]})`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*(.+)\s+(added|updated)$/i))) {
+      return `${m[1]} · ${m[2]} ${m[3] === 'added' ? 'އިތުރުކުރެވިއްޖެ' : 'އަޕްޑޭޓްކުރެވިއްޖެ'}`;
+    }
+    if ((m = text.match(/^(.+)\s+removed \(transaction history kept\)$/i))) {
+      return `${m[1]} ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \((.+), MVR ([\d,.-]+)\)\? The account will be removed, while its transaction history will be kept\.$/i))) {
+      return `"${m[1]}" (${m[2]}, MVR ${m[3]}) ފޮހެލަންވީތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \(([+-]?MVR [\d,.-]+)\)\? Your vault balance will be recalculated\.$/i))) {
+      return `"${m[1]}" (${m[2]}) ފޮހެލަންވީތަ؟ ވޯލްޓް ބެލެންސް އަލުން ހިސާބުކުރެވޭނެ.`;
+    }
+    return null;
+  };
+
+  const shouldSkipElement = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
+    if (el.classList && (
+      el.classList.contains('material-symbols-outlined') ||
+      el.classList.contains('material-symbols-rounded') ||
+      el.classList.contains('material-symbols-sharp') ||
+      el.classList.contains('material-icons')
+    )) {
+      return true;
+    }
+    return false;
+  };
+
+  const applyToSubtree = (root, lang) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement || shouldSkipElement(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const orig = originalTextMap.get(node);
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      } else {
+        const match = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!match) continue;
+        const core = match[2].replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const translated = translateDynamic(core);
+        if (translated) {
+          const nextVal = `${match[1]}${translated}${match[3]}`;
+          if (node.nodeValue !== nextVal) {
+            node.nodeValue = nextVal;
+          }
+        }
+      }
+    }
+
+    if (root.querySelectorAll) {
+      const inputs = root.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (const input of inputs) {
+        if (!originalPlaceholderMap.has(input)) {
+          originalPlaceholderMap.set(input, input.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholderMap.get(input);
+        if (lang === 'en') {
+          input.setAttribute('placeholder', origPh);
+        } else {
+          const tPh = translateDynamic(origPh.trim());
+          if (tPh) input.setAttribute('placeholder', tPh);
+        }
+      }
+    }
+  };
+
+  let bc = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel('mybudget_i18n');
+      bc.onmessage = (ev) => {
+        if (ev && ev.data && (ev.data.lang === 'dv' || ev.data.lang === 'en')) {
+          applyLanguage(ev.data.lang, true);
+        }
+      };
+    }
+  } catch (_) {}
+
+  const applyLanguage = (explicitLang, fromBroadcast) => {
+    if (isApplying) return;
+    const lang = explicitLang === 'dv' || explicitLang === 'en' ? explicitLang : getLanguage();
+    isApplying = true;
+    try {
+      document.documentElement.lang = lang === 'dv' ? 'dv' : 'en';
+      // Keep layout direction unchanged as requested
+      applyToSubtree(document.body, lang);
+      if (!fromBroadcast && explicitLang && bc) {
+        try { bc.postMessage({ lang }); } catch (_) {}
+      }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  window.myBudgetApplyLanguage = applyLanguage;
+
+  const observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    const lang = getLanguage();
+    if (lang !== 'dv') return;
+    isApplying = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.parentElement && !shouldSkipElement(m.target.parentElement)) {
+          applyToSubtree(m.target.parentElement, lang);
+          continue;
+        }
+        for (const added of m.addedNodes) {
+          if (added.nodeType === 1 && !shouldSkipElement(added)) {
+            applyToSubtree(added, lang);
+          } else if (added.nodeType === 3 && added.parentElement && !shouldSkipElement(added.parentElement)) {
+            applyToSubtree(added.parentElement, lang);
+          }
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  });
+
+  const init = () => {
+    applyLanguage();
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === SETTINGS_KEY || e.key === LEGACY_KEY) {
+      applyLanguage();
+    }
+  });
+  window.addEventListener('pageshow', () => applyLanguage());
+  window.addEventListener('focus', () => applyLanguage());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyLanguage();
+  });
+})();
+</script>
+  <script>
+    if (!window.__mbFocusinBound) {
+      window.__mbFocusinBound = true;
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        const dialog = t.closest('[role="dialog"]');
+        if (dialog && !dialog.hidden && typeof t.scrollIntoView === 'function') {
+          setTimeout(() => {
+            try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) {}
+          }, 120);
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
