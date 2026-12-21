@@ -1,0 +1,2251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Budget — Shopping List</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-gradient-start': '#F1FBF6',
+        'light-gradient-mid': '#F6FAFF',
+        'light-gradient-end': '#FDF4F8',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#2E3B4E',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2E3B4E',
+        'light-on-surface-variant': '#657282',
+        'light-divider': '#E6EDF5',
+        'light-primary': '#2F7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-mint-container': '#DDF3E8',
+        'light-on-mint-container': '#2E7958',
+        'light-sky-container': '#DCEBFA',
+        'light-on-sky-container': '#34699A',
+        'light-pink-container': '#FFE4EC',
+        'light-on-pink-container': '#AE4669',
+        'light-lavender-container': '#EDE4FF',
+        'light-on-lavender-container': '#523A82',
+        'light-progress-fill': '#9ED8BA',
+        'light-progress-track': '#EEF9F3',
+        'light-warning-container': '#FFEFE3',
+        'light-on-warning-container': '#B3521F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-outline': '#7A8899',
+        'light-outline-variant': '#E6EDF5',
+        'dark-background': '#14222B',
+        'dark-on-background': '#E8F1F7',
+        'dark-gradient-end': '#1A2640',
+        'dark-surface': '#1B2A35',
+        'dark-on-surface': '#E8F1F7',
+        'dark-on-surface-variant': '#96AABA',
+        'dark-divider': '#283A47',
+        'dark-primary': '#8FD6B4',
+        'dark-on-primary': '#003824',
+        'dark-mint-container': '#1E3F35',
+        'dark-on-mint-container': '#8FD6B4',
+        'dark-sky-container': '#1E364D',
+        'dark-on-sky-container': '#9CC9F5',
+        'dark-pink-container': '#442634',
+        'dark-on-pink-container': '#F7B2C7',
+        'dark-lavender-container': '#322A4A',
+        'dark-on-lavender-container': '#D3C2FF',
+        'dark-progress-fill': '#8FD6B4',
+        'dark-progress-track': '#233742',
+        'dark-warning-container': '#452A1D',
+        'dark-on-warning-container': '#FFB68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-outline': '#96AABA',
+        'dark-outline-variant': '#283A47',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'nav-clearance': '112px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'icon-select': '200ms',
+        'nav-indicator': '280ms',
+        'screen-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'icon-select': '0ms',
+        'nav-indicator': '0ms',
+        'screen-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'icon-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'nav-indicator': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'screen-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="7cc940735d4ea15f===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 85vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 751px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+</style>
+</head>
+<body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Extra Top Bar -->
+    <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
+      <span id="status-bar-time" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">10:54</span>
+      <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">Shopping List</h1>
+      </div>
+      <a id="shopping-mode-pill" href="../family-budget/FamilyBudget.html" class="px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0">
+        <span id="shopping-mode-label" data-design-text-token="label-sm">PERSONAL</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-nav-clearance flex flex-col gap-gutter-lg">
+
+      <!-- Split Savings Hero + Pill Tabs -->
+      <section aria-label="Cheapest shop recommendation" class="w-full rounded-2xl bg-gradient-to-br from-light-mint-container/90 via-light-surface/90 to-light-sky-container/50 backdrop-blur-md border border-light-primary/15 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="active-shop-kicker" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container">Cheapest Shop for List</span>
+          <h2 id="active-shop-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">—</h2>
+        </div>
+
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" id="basket-total-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estimated Pending</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span data-design-text-token="title-md" id="checked-progress-val" class="font-title text-title-md text-light-on-surface tabular-nums">0 of 0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Items Picked</span>
+          </div>
+        </div>
+
+        <!-- Pill Tabs -->
+        <div id="shop-filter-pills" class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+          <button type="button" data-shop-filter="all" class="shop-filter-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+            <span data-design-text-token="label-sm">All</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">(0 Items)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Final List / Editable List View Switcher -->
+      <div class="w-full rounded-full bg-light-surface/85 backdrop-blur-md border border-light-divider p-1 shadow-sm grid grid-cols-2 gap-1" role="tablist" aria-label="Shopping list view mode">
+        <button type="button" data-list-view="final" role="tab" aria-selected="true" class="list-view-btn min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">checklist</span>
+          <span>Final List</span>
+        </button>
+        <button type="button" data-list-view="editable" role="tab" aria-selected="false" class="list-view-btn min-h-10 px-gutter-md rounded-full text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+          <span>Editable List</span>
+        </button>
+      </div>
+
+      <!-- Add Item + Checklist Card -->
+      <section aria-label="Shopping checklist" class="w-full rounded-2xl bg-light-surface/75 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <form id="add-item-form" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex-1 min-w-0">
+              <label class="block w-full">
+                <span class="sr-only">Product name</span>
+                <input id="new-item-input" type="text" autocomplete="off" placeholder="Product (e.g. Eggs, Rice, Fish)" required class="w-full min-h-[44px] rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <datalist id="saved-price-products"></datalist>
+              </label>
+              <div id="product-match-dropdown" role="listbox" aria-label="Matching products" class="absolute left-0 right-0 top-full mt-1 z-30 rounded-xl bg-light-surface border border-light-divider shadow-lg max-h-60 overflow-y-auto divide-y divide-light-divider" hidden></div>
+            </div>
+            <button type="submit" class="min-h-[44px] px-gutter-lg rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-button-press ease-button-press active:scale-95 shrink-0">
+              <span data-design-text-token="label-lg">Add</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xs items-end">
+            <label class="col-span-4 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Qty</span>
+              <input id="new-item-qty" type="number" step="any" min="0.001" value="1" required class="w-full min-h-[40px] rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <label class="col-span-4 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unit</span>
+              <select id="new-item-unit" class="w-full min-h-[40px] rounded-lg border border-light-divider bg-light-background px-gutter-xs py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="piece">piece</option>
+                <option value="tray">tray</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="L">litre (L)</option>
+                <option value="ml">ml</option>
+                <option value="packet">packet</option>
+                <option value="box">box</option>
+                <option value="case">case</option>
+                <option value="bottle">bottle</option>
+                <option value="dozen">dozen</option>
+                <option value="bag">bag</option>
+                <option value="pack">pack</option>
+                <option value="custom">Custom...</option>
+              </select>
+            </label>
+            <label class="col-span-4 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Est. Price</span>
+              <input id="new-item-price" type="number" step="0.01" min="0" placeholder="0.00" class="w-full min-h-[40px] rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xs items-center">
+            <label id="custom-unit-wrap" class="col-span-5 flex flex-col gap-0.5" hidden>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Custom Unit</span>
+              <input id="new-item-custom-unit" type="text" placeholder="e.g. bundle, tin" class="w-full min-h-10 rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <label id="package-size-wrap" class="col-span-7 flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Package Size (Optional)</span>
+              <input id="new-item-pkg" type="text" placeholder="e.g. 30 pcs, 24 x 500ml" class="w-full min-h-10 rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <div id="new-item-est-wrap" class="col-span-5 flex flex-col items-end justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Est. Total</span>
+              <span id="new-item-est-total" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">0.00 MVR</span>
+            </div>
+          </div>
+        </form>
+
+        <!-- Pending / Purchased Status Filter -->
+        <div id="status-filter-row" class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-divider">
+          <div class="inline-flex rounded-full bg-light-background border border-light-divider p-0.5" role="tablist" aria-label="Shopping status filter">
+            <button type="button" data-status-tab="pending" role="tab" aria-selected="true" class="status-tab-btn px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Pending</button>
+            <button type="button" data-status-tab="purchased" role="tab" aria-selected="false" class="status-tab-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant font-label text-label-sm">Purchased</button>
+          </div>
+        </div>
+
+        <ul id="shopping-items-list" class="divide-y divide-light-divider"></ul>
+
+        <div id="shopping-empty-state" class="py-gutter-lg text-center flex flex-col items-center gap-gutter-xs" hidden>
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">shopping_basket</span>
+          <span id="shopping-empty-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No items in this view.</span>
+        </div>
+
+        <!-- List Actions: Clear Picked & Log to Spend -->
+        <div id="list-actions-row" class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-light-divider">
+          <button type="button" id="clear-picked-btn" class="min-h-[44px] px-gutter-md rounded-xl bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">cleaning_services</span>
+            <span data-design-text-token="label-sm">Clear Picked</span>
+          </button>
+          <button type="button" id="checkout-spend-btn" class="min-h-[44px] px-gutter-md rounded-xl bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm">Log to Spend</span>
+          </button>
+        </div>
+
+        <div id="checkout-feedback" role="status" class="hidden rounded-xl bg-light-mint-container border border-light-primary/20 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span id="checkout-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container"></span>
+          <a href="../home-dashboard/HomeDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">View Home</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Confirm Purchase Bottom Sheet (Hidden by default) -->
+    <div id="confirm-purchase-modal" class="overflow-y-auto fixed inset-0 z-40 flex items-end justify-center bg-light-on-background/30 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-purchase-title" hidden>
+      <div class="modal-panel-responsive w-full max-w-[390px] overflow-y-auto overscroll-contain rounded-t-2xl bg-light-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 id="confirm-purchase-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Confirm Purchase</h2>
+            <span id="confirm-purchase-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Creates 1 expense transaction</span>
+          </div>
+          <button id="close-confirm-purchase-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="confirm-purchase-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shop</span>
+              <input id="cp-shop-input" type="text" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+              <select id="cp-category-input" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="cp-items-list" class="flex flex-col gap-gutter-sm"></div>
+
+          <div class="rounded-xl bg-light-mint-container/70 border border-light-primary/20 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-mint-container">Purchase Total</span>
+            <span id="cp-total-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">0.00 MVR</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="cancel-confirm-purchase-btn" type="button" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg">Cancel</button>
+            <button id="submit-confirm-purchase-btn" type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">Confirm &amp; Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Center FAB Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
+      <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
+        <!-- 1. Home -->
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Shopping (Current) -->
+        <a href="../shopping-list/ShoppingList.html" aria-current="page" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+        </a>
+
+        <!-- 3. Center + FAB (Add Spend) -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Prices -->
+        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
+        </a>
+
+        <!-- 5. Setting -->
+        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const SHOPPING_KEY = 'mybudget_shopping_v1';
+      const TX_KEY = 'mybudget_transactions_v1';
+      const MB_KEY = 'mybudget_monthly_budget_v1';
+      const PRICES_KEY = 'mybudget_prices_v1';
+      const FAMILY_KEY = 'mybudget_family_state_v1';
+      const MODE_KEY = 'mybudget_active_mode_v1';
+      const DEVICE_KEY = 'mybudget_device_id_v1';
+
+      const STANDARD_UNITS = ['piece', 'tray', 'kg', 'g', 'L', 'ml', 'packet', 'box', 'case', 'bottle', 'dozen', 'bag', 'pack'];
+
+      const DEFAULT_ITEMS = [];
+
+      const listEl = document.getElementById('shopping-items-list');
+      const emptyEl = document.getElementById('shopping-empty-state');
+      const emptyTextEl = document.getElementById('shopping-empty-text');
+      const formEl = document.getElementById('add-item-form');
+      const inputEl = document.getElementById('new-item-input');
+      const qtyInputEl = document.getElementById('new-item-qty');
+      const unitSelectEl = document.getElementById('new-item-unit');
+      const customUnitWrapEl = document.getElementById('custom-unit-wrap');
+      const customUnitInputEl = document.getElementById('new-item-custom-unit');
+      const pkgInputEl = document.getElementById('new-item-pkg');
+      const priceInputEl = document.getElementById('new-item-price');
+      const estTotalEl = document.getElementById('new-item-est-total');
+      const datalistEl = document.getElementById('saved-price-products');
+
+      const pickedVal = document.getElementById('checked-progress-val');
+      const totalVal = document.getElementById('basket-total-val');
+      const filterBtns = document.querySelectorAll('.shop-filter-btn');
+      const statusTabBtns = document.querySelectorAll('.status-tab-btn');
+      const listViewBtns = document.querySelectorAll('.list-view-btn');
+      const statusFilterRowEl = document.getElementById('status-filter-row');
+      const listActionsRowEl = document.getElementById('list-actions-row');
+      const statusNoteEl = document.getElementById('status-count-note');
+      const allCountEl = document.querySelector('[data-shop-filter="all"] [data-design-text-token="body-sm"]');
+      const activeKickerEl = document.getElementById('active-shop-kicker');
+      const activeTitleEl = document.getElementById('active-shop-title');
+      const clearPickedBtn = document.getElementById('clear-picked-btn');
+      const checkoutBtn = document.getElementById('checkout-spend-btn');
+      const feedbackEl = document.getElementById('checkout-feedback');
+      const feedbackTextEl = document.getElementById('checkout-feedback-text');
+      const modePillEl = document.getElementById('shopping-mode-pill');
+      const modeLabelEl = document.getElementById('shopping-mode-label');
+
+      const cpModal = document.getElementById('confirm-purchase-modal');
+      const cpForm = document.getElementById('confirm-purchase-form');
+      const cpShopInput = document.getElementById('cp-shop-input');
+      const cpCatInput = document.getElementById('cp-category-input');
+      const syncShoppingCategories = () => {
+        if (!cpCatInput) return;
+        const defaults = ['Food', 'Transport', 'Bills', 'Health', 'Shopping', 'Other'];
+        let names = defaults;
+        try {
+          const saved = JSON.parse(localStorage.getItem('mybudget_categories_v1') || 'null');
+          if (Array.isArray(saved) && saved.length > 0) {
+            names = saved.map((c) => (c && c.name ? String(c.name).trim() : '')).filter(Boolean);
+          }
+        } catch (e) {}
+        if (names.length === 0) names = defaults;
+        const defaultLowers = new Set(defaults.map((d) => d.toLowerCase()));
+        const byLower = new Map(names.map((n) => [n.toLowerCase(), n]));
+        const merged = defaults.map((d) => byLower.get(d.toLowerCase()) || d);
+        names.forEach((n) => {
+          if (!defaultLowers.has(n.toLowerCase())) merged.push(n);
+        });
+        names = merged;
+        const prev = cpCatInput.value;
+        cpCatInput.innerHTML = '';
+        names.forEach((n) => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = n;
+          cpCatInput.appendChild(opt);
+        });
+        if (prev && names.includes(prev)) cpCatInput.value = prev;
+      };
+      syncShoppingCategories();
+      window.addEventListener('focus', syncShoppingCategories);
+      window.addEventListener('storage', (e) => {
+        if (!e.key || e.key === 'mybudget_categories_v1') syncShoppingCategories();
+      });
+      const cpItemsList = document.getElementById('cp-items-list');
+      const cpTotalVal = document.getElementById('cp-total-val');
+      const cpCloseBtn = document.getElementById('close-confirm-purchase-btn');
+      const cpCancelBtn = document.getElementById('cancel-confirm-purchase-btn');
+      const cpSubmitBtn = document.getElementById('submit-confirm-purchase-btn');
+
+      let activeShop = 'all';
+      let activeStatus = 'pending';
+      let listViewMode = 'final';
+      let activeMode = 'personal';
+      let familyState = null;
+      let shoppingItems = [];
+      let pendingPurchaseDraft = [];
+      let isConfirmingPurchase = false;
+
+      const formatLaari = (laari) => {
+        const val = (Number(laari) || 0) / 100;
+        return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MVR';
+      };
+
+      const formatQty = (q) => {
+        const num = Number(q);
+        if (!Number.isFinite(num) || num <= 0) return '1';
+        return Number.isInteger(num) ? String(num) : String(parseFloat(num.toFixed(3)));
+      };
+
+      const calcLineLaari = (qty, unitPriceLaari) => {
+        const q = Number(qty);
+        const p = Number(unitPriceLaari);
+        if (!Number.isFinite(q) || q <= 0 || !Number.isFinite(p) || p < 0) return 0;
+        return Math.round(q * p);
+      };
+
+      const getCurrentActorLabel = () => {
+        if (activeMode !== 'family' || !familyState) return 'Me';
+        try {
+          const devId = localStorage.getItem(DEVICE_KEY) || '';
+          const me = (familyState.members || []).find((m) => m.deviceId === devId) || (familyState.members || [])[0];
+          return me ? me.label : 'Member';
+        } catch (e) {
+          return 'Member';
+        }
+      };
+
+      const loadSavedPrices = () => {
+        try {
+          const raw = JSON.parse(localStorage.getItem(PRICES_KEY) || 'null');
+          return Array.isArray(raw) ? raw : [];
+        } catch (e) {
+          return [];
+        }
+      };
+
+      const populatePriceDatalist = () => {
+        if (!datalistEl) return;
+        const prices = loadSavedPrices();
+        datalistEl.innerHTML = '';
+        prices.forEach((p) => {
+          if (!p || !p.name) return;
+          const opt = document.createElement('option');
+          opt.value = p.name;
+          datalistEl.appendChild(opt);
+        });
+      };
+
+      const findSavedPriceByName = (name) => {
+        const q = String(name || '').trim().toLowerCase();
+        if (!q) return null;
+        const prices = loadSavedPrices();
+        return prices.find((p) => String(p.name || '').trim().toLowerCase() === q) || null;
+      };
+
+      const upsertPriceHistory = (name, shop, unit, packageSize, unitPriceLaari) => {
+        const cleanName = String(name || '').trim();
+        if (!cleanName || unitPriceLaari < 0) return;
+        const nowIso = new Date().toISOString();
+        const prices = loadSavedPrices();
+        const idx = prices.findIndex((p) => String(p.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+        const unitPriceMvr = Number((unitPriceLaari / 100).toFixed(2));
+        if (idx >= 0) {
+          const existing = prices[idx];
+          const prevLaari = Number.isFinite(existing.priceLaari) ? existing.priceLaari : Math.round((Number(existing.price) || 0) * 100);
+          const history = Array.isArray(existing.history) ? existing.history.slice() : [];
+          if (prevLaari > 0 && prevLaari !== unitPriceLaari) {
+            history.unshift({
+              priceLaari: prevLaari,
+              shop: existing.bestShop || shop,
+              unit: existing.unit || unit,
+              packageSize: existing.packageSize || '',
+              updatedAt: existing.updatedAt || nowIso,
+            });
+          }
+          prices[idx] = {
+            ...existing,
+            name: cleanName,
+            bestShop: shop || existing.bestShop || '',
+            unit: unit || existing.unit || 'piece',
+            packageSize: packageSize || existing.packageSize || '',
+            priceLaari: unitPriceLaari,
+            price: unitPriceMvr,
+            updatedAt: nowIso,
+            history: history.slice(0, 12),
+          };
+        } else {
+          prices.unshift({
+            id: 'price_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: cleanName,
+            cat: 'pantry',
+            bestShop: shop || '',
+            unit: unit || 'piece',
+            packageSize: packageSize || '',
+            priceLaari: unitPriceLaari,
+            price: unitPriceMvr,
+            updatedAt: nowIso,
+            history: [],
+          });
+        }
+        try {
+          localStorage.setItem(PRICES_KEY, JSON.stringify(prices));
+        } catch (e) {}
+      };
+
+      const loadModeAndList = () => {
+        try {
+          const savedFam = JSON.parse(localStorage.getItem(FAMILY_KEY) || 'null');
+          familyState = savedFam && typeof savedFam === 'object' && savedFam.familyId ? savedFam : null;
+          const savedMode = localStorage.getItem(MODE_KEY);
+          activeMode = savedMode === 'family' && familyState ? 'family' : 'personal';
+        } catch (e) {
+          familyState = null;
+          activeMode = 'personal';
+        }
+
+        if (modePillEl && modeLabelEl) {
+          const isFam = activeMode === 'family' && familyState;
+          modeLabelEl.textContent = isFam ? 'FAMILY' : 'PERSONAL';
+          modePillEl.className = isFam
+            ? 'px-gutter-sm py-1 rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm shrink-0'
+            : 'px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0';
+        }
+
+        if (activeMode === 'family' && familyState) {
+          const rawFamList = Array.isArray(familyState.sharedShoppingList) ? familyState.sharedShoppingList : [];
+          shoppingItems = rawFamList.map(normalizeItem);
+        } else {
+          try {
+            const raw = JSON.parse(localStorage.getItem(SHOPPING_KEY) || 'null');
+            if (Array.isArray(raw)) {
+              const LEGACY_SEEDS = new Set(['seed-egg', 'seed-rice', 'seed-fish', 'seed-milk', 'seed-water']);
+              const cleaned = raw.filter((it) => it && !LEGACY_SEEDS.has(it.id));
+              shoppingItems = cleaned.map(normalizeItem);
+              if (cleaned.length !== raw.length) {
+                saveActiveList();
+              }
+            } else {
+              shoppingItems = [];
+              saveActiveList();
+            }
+          } catch (e) {
+            shoppingItems = [];
+          }
+        }
+      };
+
+      const normalizeItem = (item, idx) => {
+        const qty = Number(item.qty);
+        const safeQty = Number.isFinite(qty) && qty > 0 ? qty : 1;
+        const unitPriceLaari = Number.isFinite(item.unitPriceLaari)
+          ? Math.round(item.unitPriceLaari)
+          : Math.round((Number(item.unitPrice) || 0) * 100);
+        const unit = String(item.unit || 'piece').trim() || 'piece';
+        return {
+          id: item.id || `shop-${Date.now()}-${idx || 0}`,
+          name: String(item.name || 'Item').trim(),
+          qty: safeQty,
+          unit,
+          packageSize: String(item.packageSize || '').trim(),
+          unitPriceLaari,
+          estimatedTotalLaari: calcLineLaari(safeQty, unitPriceLaari),
+          shop: String(item.shop || '').trim(),
+          status: item.status === 'purchased' ? 'purchased' : 'pending',
+          checked: Boolean(item.checked),
+          addedBy: item.addedBy || 'Owner',
+          purchasedBy: item.purchasedBy || null,
+          purchasedAt: item.purchasedAt || null,
+          purchaseTxId: item.purchaseTxId || null,
+        };
+      };
+
+      const saveActiveList = () => {
+        try {
+          if (activeMode === 'family' && familyState) {
+            familyState.sharedShoppingList = shoppingItems;
+            localStorage.setItem(FAMILY_KEY, JSON.stringify(familyState));
+          } else {
+            localStorage.setItem(SHOPPING_KEY, JSON.stringify(shoppingItems));
+          }
+        } catch (e) {}
+      };
+
+      const updateNewItemPreview = () => {
+        const q = parseFloat(qtyInputEl.value) || 0;
+        const p = parseFloat(priceInputEl.value) || 0;
+        const laari = calcLineLaari(q, Math.round(p * 100));
+        if (estTotalEl) estTotalEl.textContent = formatLaari(laari);
+      };
+
+      unitSelectEl.addEventListener('change', () => {
+        const isCustom = unitSelectEl.value === 'custom';
+        customUnitWrapEl.hidden = !isCustom;
+        if (isCustom) customUnitInputEl.focus();
+      });
+
+      const matchDropdownEl = document.getElementById('product-match-dropdown');
+
+      const getAllProductCandidates = () => {
+        const map = new Map();
+        const addCandidate = (c) => {
+          const key = String(c.name || '').trim().toLowerCase();
+          if (!key || map.has(key)) return;
+          map.set(key, c);
+        };
+        loadSavedPrices().forEach((p) => {
+          if (!p || !p.name) return;
+          const laari = Number.isFinite(p.priceLaari) ? p.priceLaari : Math.round((Number(p.price) || 0) * 100);
+          addCandidate({
+            name: String(p.name).trim(),
+            unit: p.unit || 'piece',
+            packageSize: p.packageSize || '',
+            unitPriceLaari: laari,
+            shop: p.bestShop || '',
+          });
+        });
+        shoppingItems.forEach((it) => {
+          if (!it || !it.name) return;
+          addCandidate({
+            name: String(it.name).trim(),
+            unit: it.unit || 'piece',
+            packageSize: it.packageSize || '',
+            unitPriceLaari: Number(it.unitPriceLaari) || 0,
+            shop: it.shop || '',
+          });
+        });
+        DEFAULT_ITEMS.forEach((it) => {
+          if (!it || !it.name) return;
+          addCandidate({
+            name: String(it.name).trim(),
+            unit: it.unit || 'piece',
+            packageSize: it.packageSize || '',
+            unitPriceLaari: Number(it.unitPriceLaari) || 0,
+            shop: it.shop || '',
+          });
+        });
+        return Array.from(map.values());
+      };
+
+      const applyMatchedProduct = (match) => {
+        if (!match) return;
+        inputEl.value = match.name;
+        const laari = Number(match.unitPriceLaari) || 0;
+        if (laari > 0) {
+          priceInputEl.value = (laari / 100).toFixed(2);
+        }
+        if (match.unit) {
+          if (STANDARD_UNITS.includes(match.unit)) {
+            unitSelectEl.value = match.unit;
+            customUnitWrapEl.hidden = true;
+          } else {
+            unitSelectEl.value = 'custom';
+            customUnitWrapEl.hidden = false;
+            customUnitInputEl.value = match.unit;
+          }
+        }
+        if (match.packageSize) {
+          pkgInputEl.value = match.packageSize;
+        }
+        updateNewItemPreview();
+        if (matchDropdownEl) matchDropdownEl.hidden = true;
+      };
+
+      const renderProductMatches = (rawQuery) => {
+        if (!matchDropdownEl) return;
+        const q = String(rawQuery || '').trim().toLowerCase();
+        if (!q) {
+          matchDropdownEl.hidden = true;
+          matchDropdownEl.innerHTML = '';
+          return;
+        }
+        const candidates = getAllProductCandidates();
+        const starts = [];
+        const contains = [];
+        candidates.forEach((c) => {
+          const lower = c.name.toLowerCase();
+          if (lower.startsWith(q)) starts.push(c);
+          else if (lower.includes(q)) contains.push(c);
+        });
+        const matches = [...starts, ...contains].slice(0, 6);
+        if (matches.length === 0) {
+          matchDropdownEl.hidden = true;
+          matchDropdownEl.innerHTML = '';
+          return;
+        }
+
+        matchDropdownEl.innerHTML = '';
+        matches.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          btn.className = 'w-full px-gutter-md py-gutter-sm text-left flex items-center justify-between gap-gutter-sm hover:bg-light-mint-container/40 transition-colors';
+          const unitMeta = `${m.unit}${m.packageSize ? ` (${m.packageSize})` : ''} · ${m.shop}`;
+          const priceTxt = m.unitPriceLaari > 0 ? `${(m.unitPriceLaari / 100).toFixed(2)}/${m.unit}` : m.unit;
+          btn.innerHTML = `
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium truncate match-name"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate match-meta"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums shrink-0 match-price"></span>
+          `;
+          btn.querySelector('.match-name').textContent = m.name;
+          btn.querySelector('.match-meta').textContent = unitMeta;
+          btn.querySelector('.match-price').textContent = priceTxt;
+          btn.addEventListener('mousedown', (ev) => {
+            ev.preventDefault();
+            applyMatchedProduct(m);
+          });
+          btn.addEventListener('click', () => {
+            applyMatchedProduct(m);
+          });
+          matchDropdownEl.appendChild(btn);
+        });
+        matchDropdownEl.hidden = false;
+      };
+
+      inputEl.addEventListener('input', () => {
+        renderProductMatches(inputEl.value);
+        const exact = findSavedPriceByName(inputEl.value);
+        if (exact) {
+          const laari = Number.isFinite(exact.priceLaari) ? exact.priceLaari : Math.round((Number(exact.price) || 0) * 100);
+          if (laari > 0 && !priceInputEl.value) {
+            priceInputEl.value = (laari / 100).toFixed(2);
+          }
+          if (exact.unit) {
+            if (STANDARD_UNITS.includes(exact.unit)) {
+              unitSelectEl.value = exact.unit;
+              customUnitWrapEl.hidden = true;
+            } else {
+              unitSelectEl.value = 'custom';
+              customUnitWrapEl.hidden = false;
+              customUnitInputEl.value = exact.unit;
+            }
+          }
+          if (exact.packageSize && !pkgInputEl.value) {
+            pkgInputEl.value = exact.packageSize;
+          }
+          updateNewItemPreview();
+        }
+      });
+
+      inputEl.addEventListener('focus', () => {
+        if (inputEl.value.trim().length > 0) {
+          renderProductMatches(inputEl.value);
+        }
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && matchDropdownEl) {
+          matchDropdownEl.hidden = true;
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (matchDropdownEl && !matchDropdownEl.hidden && e.target !== inputEl && !matchDropdownEl.contains(e.target)) {
+          matchDropdownEl.hidden = true;
+        }
+      });
+
+      qtyInputEl.addEventListener('input', updateNewItemPreview);
+      priceInputEl.addEventListener('input', updateNewItemPreview);
+
+      const renderList = () => {
+        listEl.innerHTML = '';
+        const pendingAll = shoppingItems.filter((it) => it.status === 'pending');
+        if (allCountEl) allCountEl.textContent = `(${pendingAll.length} Items)`;
+
+        const isFinalView = listViewMode === 'final';
+        const filtered = shoppingItems.filter((it) => {
+          const statusMatch = isFinalView ? it.status === 'pending' : it.status === activeStatus;
+          const shopMatch = activeShop === 'all' || it.shop === activeShop;
+          return statusMatch && shopMatch;
+        });
+
+        emptyEl.hidden = filtered.length > 0;
+        if (filtered.length === 0) {
+          emptyTextEl.textContent = (isFinalView || activeStatus === 'pending')
+            ? 'No pending items. Add products above.'
+            : 'No purchased items yet.';
+        }
+
+        let checkedCount = 0;
+        let pendingSumLaari = 0;
+        pendingAll.forEach((it) => {
+          if (activeShop === 'all' || it.shop === activeShop) {
+            if (it.checked) checkedCount += 1;
+            pendingSumLaari += calcLineLaari(it.qty, it.unitPriceLaari);
+          }
+        });
+        const visiblePendingCount = pendingAll.filter((it) => activeShop === 'all' || it.shop === activeShop).length;
+        pickedVal.textContent = `${checkedCount} of ${visiblePendingCount}`;
+        totalVal.textContent = formatLaari(pendingSumLaari);
+
+        // Update shop filter pills dynamically from pending items
+        const shopSums = {};
+        pendingAll.forEach((it) => {
+          const s = (it.shop || '').trim();
+          if (s) {
+            shopSums[s] = (shopSums[s] || 0) + calcLineLaari(it.qty, it.unitPriceLaari);
+          }
+        });
+        const shopNames = Object.keys(shopSums);
+        if (activeShop !== 'all' && !shopSums.hasOwnProperty(activeShop)) {
+          activeShop = 'all';
+        }
+        const pillsContainer = document.getElementById('shop-filter-pills');
+        if (pillsContainer) {
+          pillsContainer.innerHTML = '';
+          const mkPill = (filterKey, labelText, subText) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-shop-filter', filterKey);
+            const isActive = activeShop === filterKey;
+            btn.className = isActive
+              ? 'shop-filter-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95'
+              : 'shop-filter-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95';
+            const sp1 = document.createElement('span');
+            sp1.setAttribute('data-design-text-token', 'label-sm');
+            sp1.textContent = labelText;
+            const sp2 = document.createElement('span');
+            sp2.setAttribute('data-design-text-token', 'body-sm');
+            sp2.className = isActive
+              ? 'font-body text-body-sm text-light-on-primary tabular-nums'
+              : 'font-body text-body-sm text-light-on-surface-variant tabular-nums';
+            sp2.textContent = subText;
+            btn.appendChild(sp1);
+            btn.appendChild(sp2);
+            return btn;
+          };
+          pillsContainer.appendChild(mkPill('all', 'All', `(${pendingAll.length} Items)`));
+          shopNames.forEach((s) => {
+            pillsContainer.appendChild(mkPill(s, s, (shopSums[s] / 100).toFixed(2)));
+          });
+        }
+
+        if (activeKickerEl && activeTitleEl) {
+          let cheapestShop = '—';
+          if (shopNames.length > 0) {
+            cheapestShop = shopNames.reduce((best, s) => (shopSums[s] < shopSums[best] ? s : best), shopNames[0]);
+          }
+          activeKickerEl.textContent = activeShop === 'all' ? 'Cheapest Shop for List' : 'Selected Shop';
+          activeTitleEl.textContent = activeShop === 'all' ? cheapestShop : activeShop;
+        }
+
+        filtered.forEach((item, idx) => {
+          const li = document.createElement('li');
+          const isPurchased = item.status === 'purchased';
+          const isChecked = isPurchased || Boolean(item.checked);
+          const lineTotalLaari = calcLineLaari(item.qty, item.unitPriceLaari);
+          const unitPriceMvr = (item.unitPriceLaari / 100).toFixed(2);
+          const unitLabelText = `${item.unit}${item.packageSize ? ` (${item.packageSize})` : ''}`;
+
+          if (isFinalView) {
+            li.className = `py-gutter-sm ${idx === 0 ? 'first:pt-0' : ''} ${idx === filtered.length - 1 ? 'last:pb-0' : ''}`;
+            li.innerHTML = `
+              <button type="button" data-item-toggle="${item.id}" data-checked="${isChecked}" class="w-full flex items-center justify-between gap-gutter-sm text-left py-1">
+                <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+                  <span class="${isChecked ? 'w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0' : 'w-6 h-6 rounded-full border-2 border-light-outline bg-light-background flex items-center justify-center shrink-0'}">${isChecked ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>' : ''}</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md ${isChecked ? 'text-light-on-surface-variant line-through' : 'text-light-on-surface'} final-item-name"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant final-item-qty"></span>
+                  </div>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md ${isChecked ? 'text-light-on-surface-variant' : 'text-light-on-surface'} tabular-nums shrink-0">${formatLaari(lineTotalLaari)}</span>
+              </button>
+            `;
+            li.querySelector('.final-item-name').textContent = item.name;
+            li.querySelector('.final-item-qty').textContent = `${formatQty(item.qty)} ${unitLabelText}`;
+            listEl.appendChild(li);
+            return;
+          }
+
+          li.className = `py-gutter-md ${idx === 0 ? 'first:pt-0' : ''} ${idx === filtered.length - 1 ? 'last:pb-0' : ''} flex flex-col gap-gutter-xs`;
+
+          li.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <button type="button" data-item-toggle="${item.id}" ${isPurchased ? 'disabled' : ''} data-checked="${isChecked}" class="flex items-center gap-gutter-md text-left min-w-0 flex-1">
+                <span class="${isChecked ? 'w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0' : 'w-6 h-6 rounded-full border-2 border-light-outline bg-light-background flex items-center justify-center shrink-0'}">${isChecked ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>' : ''}</span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md ${isChecked ? 'text-light-on-surface-variant line-through' : 'text-light-on-surface'} item-name-span"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant item-meta-span"></span>
+                </div>
+              </button>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md ${isChecked ? 'text-light-on-surface-variant' : 'text-light-on-surface'} tabular-nums item-line-total">${formatLaari(lineTotalLaari)}</span>
+                <button type="button" data-item-delete="${item.id}" aria-label="Delete item" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-error hover:bg-light-pink-container/50 transition-colors">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+            </div>
+            <div class="pl-9 flex items-center justify-between gap-gutter-sm flex-wrap">
+              ${isPurchased
+                ? `<span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm item-qty-badge"></span>`
+                : `<div class="inline-flex items-center gap-1 rounded-full bg-light-background border border-light-divider px-gutter-xs py-0.5 focus-within:border-light-primary flex-wrap">
+                    <button type="button" data-qty-dec="${item.id}" aria-label="Decrease quantity" class="w-6 h-6 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-divider/60 shrink-0">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                    </button>
+                    <input type="number" step="0.01" min="0.01" data-qty-input="${item.id}" value="${formatQty(item.qty)}" aria-label="Quantity" class="w-12 bg-transparent border-0 p-0 text-center font-label text-label-sm text-light-on-surface tabular-nums focus:ring-0 focus:outline-none" />
+                    <select data-unit-select="${item.id}" aria-label="Unit" class="bg-transparent border-0 p-0 pr-1 font-label text-label-sm text-light-on-surface-variant focus:ring-0 focus:outline-none cursor-pointer">
+                      ${STANDARD_UNITS.map((u) => `<option value="${u}" ${item.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
+                      ${!STANDARD_UNITS.includes(item.unit) ? `<option value="${item.unit}" selected>${item.unit}</option>` : ''}
+                      <option value="__custom__">custom...</option>
+                    </select>
+                    <input type="text" data-custom-unit-input="${item.id}" placeholder="unit" aria-label="Custom unit" class="w-14 bg-transparent border-b border-light-primary p-0 text-center font-label text-label-sm text-light-on-surface focus:ring-0 focus:outline-none" hidden />
+                    ${item.packageSize ? `<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant pr-1 item-pkg-label"></span>` : ''}
+                    <button type="button" data-qty-inc="${item.id}" aria-label="Increase quantity" class="w-6 h-6 rounded-full flex items-center justify-center text-light-primary hover:bg-light-mint-container/60 shrink-0">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    </button>
+                  </div>`
+              }
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${unitPriceMvr} / ${item.unit}</span>
+            </div>
+          `;
+
+          li.querySelector('.item-name-span').textContent = item.name;
+          if (isPurchased) {
+            li.querySelector('.item-qty-badge').textContent = `${formatQty(item.qty)} ${unitLabelText}`;
+          } else if (item.packageSize) {
+            const pkgEl = li.querySelector('.item-pkg-label');
+            if (pkgEl) pkgEl.textContent = `(${item.packageSize})`;
+          }
+          const metaParts = item.shop ? [item.shop] : [];
+          if (activeMode === 'family') {
+            if (item.addedBy) metaParts.push(`Added: ${item.addedBy}`);
+            if (isPurchased && item.purchasedBy) metaParts.push(`Bought: ${item.purchasedBy}`);
+          } else if (isPurchased) {
+            metaParts.push('Purchased');
+          }
+          li.querySelector('.item-meta-span').textContent = metaParts.join(' · ');
+          listEl.appendChild(li);
+        });
+      };
+
+      const applyShopFilterStyles = () => {
+        document.querySelectorAll('.shop-filter-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-shop-filter') === activeShop;
+          btn.className = isActive
+            ? 'shop-filter-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95'
+            : 'shop-filter-btn min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95';
+          const spans = btn.querySelectorAll('span');
+          if (spans[1]) {
+            spans[1].className = isActive
+              ? 'font-body text-body-sm text-light-on-primary tabular-nums'
+              : 'font-body text-body-sm text-light-on-surface-variant tabular-nums';
+          }
+        });
+      };
+
+      const shopFilterPillsEl = document.getElementById('shop-filter-pills');
+      if (shopFilterPillsEl) {
+        shopFilterPillsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.shop-filter-btn');
+          if (!btn) return;
+          activeShop = btn.getAttribute('data-shop-filter') || 'all';
+          applyShopFilterStyles();
+          renderList();
+        });
+      }
+
+      const setListViewMode = (mode) => {
+        listViewMode = mode === 'editable' ? 'editable' : 'final';
+        const isFinal = listViewMode === 'final';
+        listViewBtns.forEach((b) => {
+          const sel = b.getAttribute('data-list-view') === listViewMode;
+          b.setAttribute('aria-selected', String(sel));
+          b.className = sel
+            ? 'list-view-btn min-h-10 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors'
+            : 'list-view-btn min-h-10 px-gutter-md rounded-full text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs transition-colors';
+        });
+        if (formEl) formEl.hidden = isFinal;
+        if (statusFilterRowEl) statusFilterRowEl.hidden = isFinal;
+        if (listActionsRowEl) listActionsRowEl.hidden = isFinal;
+        renderList();
+      };
+
+      listViewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setListViewMode(btn.getAttribute('data-list-view'));
+        });
+      });
+
+      statusTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.getAttribute('data-status-tab') || 'pending';
+          statusTabBtns.forEach((b) => {
+            const sel = b === btn;
+            b.setAttribute('aria-selected', String(sel));
+            b.className = sel
+              ? 'status-tab-btn px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'status-tab-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant font-label text-label-sm';
+          });
+          renderList();
+        });
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-item-delete]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-item-delete');
+          shoppingItems = shoppingItems.filter((it) => it.id !== id);
+          saveActiveList();
+          renderList();
+          return;
+        }
+
+        const incBtn = e.target.closest('[data-qty-inc]');
+        const decBtn = e.target.closest('[data-qty-dec]');
+        if (incBtn || decBtn) {
+          const id = (incBtn || decBtn).getAttribute(incBtn ? 'data-qty-inc' : 'data-qty-dec');
+          const target = shoppingItems.find((it) => it.id === id);
+          if (!target || target.status === 'purchased') return;
+          const step = Number.isInteger(target.qty) ? 1 : 0.5;
+          const next = incBtn ? target.qty + step : Math.max(0.1, target.qty - step);
+          target.qty = parseFloat(next.toFixed(3));
+          target.estimatedTotalLaari = calcLineLaari(target.qty, target.unitPriceLaari);
+          saveActiveList();
+          renderList();
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-item-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.getAttribute('data-item-toggle');
+          const target = shoppingItems.find((it) => it.id === id);
+          if (!target || target.status === 'purchased') return;
+          target.checked = !target.checked;
+          saveActiveList();
+          renderList();
+        }
+      });
+
+      listEl.addEventListener('input', (e) => {
+        const qtyIn = e.target.closest('[data-qty-input]');
+        if (!qtyIn) return;
+        const id = qtyIn.getAttribute('data-qty-input');
+        const target = shoppingItems.find((it) => it.id === id);
+        if (!target || target.status === 'purchased') return;
+        const parsed = parseFloat(qtyIn.value);
+        if (!Number.isFinite(parsed) || parsed <= 0) return;
+        target.qty = parseFloat(parsed.toFixed(3));
+        target.estimatedTotalLaari = calcLineLaari(target.qty, target.unitPriceLaari);
+        saveActiveList();
+
+        const li = qtyIn.closest('li');
+        const lineEl = li ? li.querySelector('.item-line-total') : null;
+        if (lineEl) lineEl.textContent = formatLaari(target.estimatedTotalLaari);
+
+        const pendingAll = shoppingItems.filter((it) => it.status === 'pending');
+        let pendingSumLaari = 0;
+        pendingAll.forEach((it) => {
+          if (activeShop === 'all' || it.shop === activeShop) {
+            pendingSumLaari += calcLineLaari(it.qty, it.unitPriceLaari);
+          }
+        });
+        totalVal.textContent = formatLaari(pendingSumLaari);
+      });
+
+      listEl.addEventListener('change', (e) => {
+        const qtyIn = e.target.closest('[data-qty-input]');
+        if (qtyIn) {
+          const id = qtyIn.getAttribute('data-qty-input');
+          const target = shoppingItems.find((it) => it.id === id);
+          if (!target || target.status === 'purchased') return;
+          const parsed = parseFloat(qtyIn.value);
+          target.qty = Number.isFinite(parsed) && parsed > 0 ? parseFloat(parsed.toFixed(3)) : 0.1;
+          target.estimatedTotalLaari = calcLineLaari(target.qty, target.unitPriceLaari);
+          saveActiveList();
+          renderList();
+          return;
+        }
+
+        const unitSel = e.target.closest('[data-unit-select]');
+        if (unitSel) {
+          const id = unitSel.getAttribute('data-unit-select');
+          const target = shoppingItems.find((it) => it.id === id);
+          if (!target || target.status === 'purchased') return;
+          if (unitSel.value === '__custom__') {
+            const li = unitSel.closest('li');
+            const customIn = li ? li.querySelector(`[data-custom-unit-input="${id}"]`) : null;
+            if (customIn) {
+              customIn.hidden = false;
+              customIn.value = STANDARD_UNITS.includes(target.unit) ? '' : target.unit;
+              customIn.focus();
+            }
+            return;
+          }
+          target.unit = unitSel.value || 'piece';
+          saveActiveList();
+          renderList();
+          return;
+        }
+
+        const customUnitIn = e.target.closest('[data-custom-unit-input]');
+        if (customUnitIn) {
+          const id = customUnitIn.getAttribute('data-custom-unit-input');
+          const target = shoppingItems.find((it) => it.id === id);
+          if (!target || target.status === 'purchased') return;
+          const val = customUnitIn.value.trim();
+          target.unit = val || target.unit || 'piece';
+          saveActiveList();
+          renderList();
+        }
+      });
+
+      const ARCHIVE_KEY = 'mybudget_shopping_archive_v1';
+
+      if (clearPickedBtn) {
+        clearPickedBtn.addEventListener('click', () => {
+          const toClear = shoppingItems.filter((it) => {
+            const matchesView = it.status === activeStatus && (activeShop === 'all' || it.shop === activeShop);
+            if (!matchesView) return false;
+            return activeStatus === 'pending' ? it.checked : true;
+          });
+          if (toClear.length === 0) return;
+
+          if (activeStatus === 'pending') {
+            const ok = window.confirm(`Archive ${toClear.length} checked item(s) without logging an expense? They will be saved to shopping history.`);
+            if (!ok) return;
+          }
+
+          try {
+            const existingArchive = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]');
+            const archiveArr = Array.isArray(existingArchive) ? existingArchive : [];
+            const archivedAt = new Date().toISOString();
+            toClear.forEach((it) => {
+              archiveArr.unshift({ ...it, archivedAt });
+            });
+            localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archiveArr.slice(0, 200)));
+          } catch (err) {}
+
+          const clearIds = new Set(toClear.map((it) => it.id));
+          shoppingItems = shoppingItems.filter((it) => !clearIds.has(it.id));
+          saveActiveList();
+          renderList();
+          if (feedbackEl && feedbackTextEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackTextEl.textContent = `Archived ${toClear.length} item${toClear.length === 1 ? '' : 's'} to shopping history.`;
+          }
+        });
+      }
+
+      // Confirm Purchase Modal
+      let cpLastTriggerEl = null;
+      let cpPushedState = false;
+
+      const closeConfirmModal = (fromPopstate = false) => {
+        if (cpModal.hidden) return;
+        cpModal.hidden = true;
+        pendingPurchaseDraft = [];
+        if (cpPushedState && fromPopstate !== true && window.history && typeof window.history.back === 'function') {
+          cpPushedState = false;
+          try { window.history.back(); } catch (e) {}
+        } else {
+          cpPushedState = false;
+        }
+        if (cpLastTriggerEl && typeof cpLastTriggerEl.focus === 'function') {
+          try { cpLastTriggerEl.focus(); } catch (e) {}
+        }
+        cpLastTriggerEl = null;
+      };
+
+      const updateCpTotal = () => {
+        let sum = 0;
+        pendingPurchaseDraft.forEach((d) => {
+          sum += calcLineLaari(d.actualQty, d.actualUnitPriceLaari);
+        });
+        cpTotalVal.textContent = formatLaari(sum);
+      };
+
+      const openConfirmPurchaseModal = (pickedItems) => {
+        cpLastTriggerEl = document.activeElement;
+        pendingPurchaseDraft = pickedItems.map((it) => ({
+          id: it.id,
+          name: it.name,
+          unit: it.unit,
+          packageSize: it.packageSize,
+          actualQty: it.qty,
+          actualUnitPriceLaari: it.unitPriceLaari,
+        }));
+
+        cpShopInput.value = activeShop === 'all' ? (pickedItems[0]?.shop || '') : activeShop;
+        if (typeof syncShoppingCategories === 'function') syncShoppingCategories();
+        cpCatInput.value = 'Food';
+        cpItemsList.innerHTML = '';
+
+        pendingPurchaseDraft.forEach((draft) => {
+          const row = document.createElement('div');
+          row.className = 'rounded-xl bg-light-background border border-light-divider p-gutter-sm flex flex-col gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium cp-name"></span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums cp-line-total">${formatLaari(calcLineLaari(draft.actualQty, draft.actualUnitPriceLaari))}</span>
+            </div>
+            <div class="grid grid-cols-12 gap-gutter-xs items-end">
+              <label class="col-span-4 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Qty (${draft.unit})</span>
+                <input type="number" step="any" min="0.001" value="${draft.actualQty}" class="cp-qty-input w-full rounded-lg border border-light-divider bg-light-surface px-gutter-xs py-1 font-body text-body-sm tabular-nums" />
+              </label>
+              <label class="col-span-5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Actual Price</span>
+                <input type="number" step="0.01" min="0" value="${(draft.actualUnitPriceLaari / 100).toFixed(2)}" class="cp-price-input w-full rounded-lg border border-light-divider bg-light-surface px-gutter-xs py-1 font-body text-body-sm tabular-nums" />
+              </label>
+              <div class="col-span-3 text-right pb-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">${draft.packageSize || draft.unit}</span>
+              </div>
+            </div>
+          `;
+          row.querySelector('.cp-name').textContent = draft.name;
+          const qIn = row.querySelector('.cp-qty-input');
+          const pIn = row.querySelector('.cp-price-input');
+          const lineEl = row.querySelector('.cp-line-total');
+
+          const syncRow = () => {
+            const q = parseFloat(qIn.value);
+            const p = parseFloat(pIn.value);
+            draft.actualQty = Number.isFinite(q) && q > 0 ? q : 1;
+            draft.actualUnitPriceLaari = Number.isFinite(p) && p >= 0 ? Math.round(p * 100) : 0;
+            lineEl.textContent = formatLaari(calcLineLaari(draft.actualQty, draft.actualUnitPriceLaari));
+            updateCpTotal();
+          };
+          qIn.addEventListener('input', syncRow);
+          pIn.addEventListener('input', syncRow);
+          cpItemsList.appendChild(row);
+        });
+
+        updateCpTotal();
+        cpModal.hidden = false;
+        if (!cpPushedState && window.history && typeof window.history.pushState === 'function') {
+          try {
+            window.history.pushState({ cpModalOpen: true }, '');
+            cpPushedState = true;
+          } catch (e) {}
+        }
+        if (cpShopInput) setTimeout(() => { try { cpShopInput.focus(); } catch (e) {} }, 25);
+      };
+
+      if (cpCloseBtn) cpCloseBtn.addEventListener('click', () => closeConfirmModal(false));
+      if (cpCancelBtn) cpCancelBtn.addEventListener('click', () => closeConfirmModal(false));
+      if (cpModal) {
+        cpModal.addEventListener('click', (e) => {
+          if (e.target === cpModal) closeConfirmModal(false);
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cpModal && !cpModal.hidden) {
+          closeConfirmModal(false);
+        }
+      });
+      window.addEventListener('popstate', () => {
+        if (cpModal && !cpModal.hidden) {
+          closeConfirmModal(true);
+        }
+      });
+
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+          const picked = shoppingItems.filter(
+            (it) => it.status === 'pending' && it.checked && (activeShop === 'all' || it.shop === activeShop)
+          );
+          if (picked.length === 0) {
+            if (feedbackEl && feedbackTextEl) {
+              feedbackEl.classList.remove('hidden');
+              feedbackTextEl.textContent = 'Pick at least 1 pending item to confirm purchase.';
+            }
+            return;
+          }
+          openConfirmPurchaseModal(picked);
+        });
+      }
+
+      cpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isConfirmingPurchase || pendingPurchaseDraft.length === 0) return;
+
+        const shop = String(cpShopInput.value || '').trim() || 'General';
+        const category = String(cpCatInput.value || 'Food');
+
+        let totalLaari = 0;
+        const preservedItems = pendingPurchaseDraft.map((d) => {
+          const lineLaari = calcLineLaari(d.actualQty, d.actualUnitPriceLaari);
+          totalLaari += lineLaari;
+          return {
+            shoppingItemId: d.id,
+            name: d.name,
+            qty: d.actualQty,
+            unit: d.unit,
+            packageSize: d.packageSize,
+            unitPriceLaari: d.actualUnitPriceLaari,
+            totalLaari: lineLaari,
+          };
+        });
+
+        if (totalLaari <= 0) return;
+
+        isConfirmingPurchase = true;
+        if (cpSubmitBtn) cpSubmitBtn.disabled = true;
+
+        const now = new Date();
+        const txId = `tx-shop-${Date.now()}`;
+        const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const isoTs = now.toISOString();
+        const actor = getCurrentActorLabel();
+
+        try {
+          if (activeMode === 'family' && familyState) {
+            familyState.sharedSpentLaari = (Number(familyState.sharedSpentLaari) || 0) + totalLaari;
+            familyState.sharedTransactions = familyState.sharedTransactions || [];
+            familyState.sharedTransactions.unshift({
+              id: txId,
+              who: actor,
+              source: 'SHOPPING',
+              cat: category,
+              shop,
+              amountLaari: totalLaari,
+              date: dateStr,
+              timestamp: isoTs,
+              items: preservedItems,
+            });
+          } else {
+            const txs = JSON.parse(localStorage.getItem(TX_KEY) || 'null');
+            const txList = Array.isArray(txs) ? txs : [];
+            txList.unshift({
+              id: txId,
+              source: 'SHOPPING',
+              shop,
+              category,
+              amountLaari: totalLaari,
+              date: dateStr,
+              timestamp: isoTs,
+              billLinked: false,
+              items: preservedItems,
+            });
+            localStorage.setItem(TX_KEY, JSON.stringify(txList));
+
+            const mb = JSON.parse(localStorage.getItem(MB_KEY) || 'null') || {
+              month: '2026-12',
+              fundedLaari: 100000,
+              spentLaari: 20000,
+              returnedLaari: 0,
+            };
+            mb.spentLaari = (Number(mb.spentLaari) || 0) + totalLaari;
+            localStorage.setItem(MB_KEY, JSON.stringify(mb));
+          }
+
+          // Mark items purchased & preserve actual details + update Prices history
+          pendingPurchaseDraft.forEach((d) => {
+            const item = shoppingItems.find((it) => it.id === d.id);
+            if (item) {
+              item.qty = d.actualQty;
+              item.unitPriceLaari = d.actualUnitPriceLaari;
+              item.estimatedTotalLaari = calcLineLaari(d.actualQty, d.actualUnitPriceLaari);
+              item.shop = shop;
+              item.status = 'purchased';
+              item.checked = true;
+              item.purchasedBy = actor;
+              item.purchasedAt = isoTs;
+              item.purchaseTxId = txId;
+            }
+            upsertPriceHistory(d.name, shop, d.unit, d.packageSize, d.actualUnitPriceLaari);
+          });
+
+          saveActiveList();
+          populatePriceDatalist();
+
+          if (feedbackEl && feedbackTextEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackTextEl.textContent = `Confirmed 1 expense (${formatLaari(totalLaari)} · ${preservedItems.length} ${preservedItems.length === 1 ? 'item' : 'items'}).`;
+          }
+        } catch (err) {}
+
+        closeConfirmModal();
+        renderList();
+        setTimeout(() => {
+          isConfirmingPurchase = false;
+          if (cpSubmitBtn) cpSubmitBtn.disabled = false;
+        }, 350);
+      });
+
+      let isAddingItem = false;
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isAddingItem) return;
+        const name = inputEl.value.trim();
+        const qty = parseFloat(qtyInputEl.value);
+        const unitRaw = unitSelectEl.value === 'custom' ? customUnitInputEl.value.trim() : unitSelectEl.value;
+        const unit = unitRaw || 'piece';
+        const packageSize = pkgInputEl.value.trim();
+        const priceNum = parseFloat(priceInputEl.value);
+        const unitPriceLaari = Number.isFinite(priceNum) && priceNum >= 0 ? Math.round(priceNum * 100) : 0;
+        if (!name || !Number.isFinite(qty) || qty <= 0) return;
+
+        isAddingItem = true;
+        const targetShop = activeShop === 'all' ? '' : activeShop;
+        const newItem = normalizeItem({
+          id: `shop-${Date.now()}`,
+          name,
+          qty,
+          unit,
+          packageSize,
+          unitPriceLaari,
+          shop: targetShop,
+          status: 'pending',
+          checked: false,
+          addedBy: getCurrentActorLabel(),
+        });
+
+        shoppingItems.unshift(newItem);
+        saveActiveList();
+
+        inputEl.value = '';
+        if (matchDropdownEl) matchDropdownEl.hidden = true;
+        qtyInputEl.value = '1';
+        pkgInputEl.value = '';
+        priceInputEl.value = '';
+        customUnitInputEl.value = '';
+        customUnitWrapEl.hidden = true;
+        unitSelectEl.value = 'piece';
+        updateNewItemPreview();
+
+        renderList();
+        setTimeout(() => { isAddingItem = false; }, 250);
+      });
+
+      const syncShoppingOnExternalChange = () => {
+        loadModeAndList();
+        populatePriceDatalist();
+        applyShopFilterStyles();
+        renderList();
+      };
+      function updateStatusBarTime() {
+        const el = document.getElementById('status-bar-time');
+        if (!el) return;
+        const d = new Date();
+        el.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      updateStatusBarTime();
+      window.addEventListener('focus', () => { updateStatusBarTime(); syncShoppingOnExternalChange(); });
+      window.addEventListener('storage', (e) => {
+        if ([SHOPPING_KEY, PRICES_KEY, FAMILY_KEY, MODE_KEY].includes(e.key)) {
+          syncShoppingOnExternalChange();
+        }
+      });
+
+      loadModeAndList();
+      populatePriceDatalist();
+      applyShopFilterStyles();
+      const requestedView = new URLSearchParams(window.location.search).get('view');
+      setListViewMode(requestedView === 'editable' ? 'editable' : 'final');
+    })();
+  </script>
+  <script>(function () {
+  const SETTINGS_KEY = 'mybudget_settings_v1';
+  const LEGACY_KEY = 'my_budget_app_settings_v1';
+
+  const DICT = {
+    // Navigation & App Shell
+    'Home': 'ހޯމް',
+    'Shopping': 'ޝޮޕިންގ',
+    'Prices': 'އަގުތައް',
+    'Setting': 'ސެޓިންގ',
+    'Settings': 'ސެޓިންގްސް',
+    'My Budget': 'މައި ބަޖެޓް',
+    'My Budget · Offline-First Edition': 'މައި ބަޖެޓް · އޮފްލައިން އެޑިޝަން',
+    'My Budget · Preferences & Controls': 'މައި ބަޖެޓް · ސެޓިންގްސް',
+    'Back': 'ފަހަތަށް',
+    'Close': 'ލައްޕާ',
+    'Cancel': 'ކެންސަލް',
+    'Confirm': 'ޔަޤީންކުރޭ',
+    'Save': 'ސޭވްކުރޭ',
+    'Delete': 'ޑިލީޓްކުރޭ',
+    'Edit': 'އެޑިޓްކުރޭ',
+    'Done': 'ނިމިއްޖެ',
+    'Add': 'އިތުރުކުރޭ',
+    'Open': 'ހުޅުވާ',
+    'Refresh': 'ރިފްރެޝް',
+    'Reset': 'ރީސެޓް',
+    'Check': 'ޗެކްކުރޭ',
+    'Restore': 'ރީސްޓޯރ',
+    'Back Up': 'ބެކަޕް',
+    'Copy Token': 'ޓޯކަން ކޮޕީ',
+
+    // Modes & Badges
+    'Personal': 'ޕާސަނަލް',
+    'Family': 'ފެމިލީ',
+    'PERSONAL': 'ޕާސަނަލް',
+    'FAMILY': 'ފެމިލީ',
+    'PERSONAL BUDGET': 'ޕާސަނަލް ބަޖެޓް',
+    'FAMILY BUDGET': 'ފެމިލީ ބަޖެޓް',
+    'Personal Budget': 'ޕާސަނަލް ބަޖެޓް',
+    'Family Budget': 'ފެމިލީ ބަޖެޓް',
+    'Shared Budget': 'ޝެއަރޑް ބަޖެޓް',
+    'Switch Mode': 'މޯޑް ބަދަލުކުރޭ',
+    'Active workspace: Personal': 'މިހާރު ބޭނުންކުރާ މޯޑް: ޕާސަނަލް',
+    'One Household, Separate Phones': 'އެއް ގެއެއް، ވަކި ފޯނުތަކެއް',
+    'This Phone\'s Active Mode': 'މި ފޯނުގެ އެކްޓިވް މޯޑް',
+
+    // Home Dashboard
+    'Remaining Monthly Budget': 'މަހު ބަޖެޓުން ބާކީ',
+    'Left of 1,000.00 Budget': '1,000.00 ބަޖެޓުން ބާކީ',
+    '20% of monthly cap used': 'މަހު ލިމިޓުގެ 20% ބޭނުންކުރެވިއްޖެ',
+    '14 days left': '14 ދުވަސް ބާކީ',
+    'Budget': 'ބަޖެޓް',
+    'Spent': 'ޚަރަދުވި',
+    'Daily Avg': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Average': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Recommended': 'ދުވާލަކަށް ލަފާދޭ',
+    'Quick Actions': 'އަވަސް ޚިދުމަތްތައް',
+    'Add Spend': 'ޚަރަދު އިތުރުކުރޭ',
+    'Scan Receipt': 'ރަސީދު ސްކޭން',
+    'Shopping List': 'ޝޮޕިންގ ލިސްޓް',
+    'Report': 'ރިޕޯޓް',
+    'Bills & Rent': 'ބިލްތަކާއި ކުލި',
+    'Plan to Do': 'ކުރަން ހުރި ކަންކަން',
+    'Bank & Savings': 'ބޭންކާއި ސޭވިންގްސް',
+    'Spending by Category': 'ކެޓަގަރީން ޚަރަދު',
+    'Recent Spending': 'ފަހުގެ ޚަރަދުތައް',
+    'Latest 8': 'ފަހު 8',
+    'All Months': 'ހުރިހާ މަހެއް',
+    'This Month': 'މި މަސް',
+    'Last Month': 'ދިޔަ މަސް',
+    'Next Month': 'އަންނަ މަސް',
+    'Today': 'މިއަދު',
+    'SMS Detection': 'އެސްއެމްއެސް ޑިޓެކްޝަން',
+    'Auto-track bank & utility SMS alerts': 'ބޭންކާއި ބިލް އެސްއެމްއެސް އޮޓޯއިން ޓްރެކްކުރޭ',
+
+    // Categories
+    'Food': 'ކާބޯތަކެތި',
+    'Transport': 'ދަތުރުފަތުރު',
+    'Bills': 'ބިލްތައް',
+    'Health': 'ޞިއްޙަތު',
+    'Pantry': 'ޕޭންޓްރީ',
+    'Dairy': 'ޑެއިރީ',
+    'Bakery': 'ބޭކަރީ',
+    'Others': 'އެހެނިހެން',
+    'Other': 'އެހެނިހެން',
+    'Electricity': 'ކަރަންޓު',
+    'Water': 'ފެން',
+    'Internet': 'އިންޓަނެޓް',
+    'Phone Bill': 'ފޯނު ބިލް',
+    'Rent': 'ކުލި',
+    'Home Repair': 'ގޭގެ މަރާމާތު',
+    'Category': 'ކެޓަގަރީ',
+
+    // Budget Modal & Budget Settings
+    'Monthly Budget': 'މަހު ބަޖެޓް',
+    'Monthly Limit': 'މަހު ލިމިޓް',
+    'Monthly Budget (MVR)': 'މަހު ބަޖެޓް (MVR)',
+    'Budget Amount (MVR)': 'ބަޖެޓް އަދަދު (MVR)',
+    'Budget Month': 'ބަޖެޓް މަސް',
+    'Start Date': 'ފެށޭ ތާރީޚު',
+    'End Date': 'ނިމޭ ތާރީޚު',
+    'Take Money From (Account)': 'ފައިސާ ނަގާ އެކައުންޓް',
+    'Manual / Cash (No bank deduction)': 'މެނުއަލް / ކޭޝް (ބޭންކުން ނުކެނޑޭ)',
+    'No bank deduction — sets budget limit only': 'ބޭންކުން ނުކެނޑޭ — ހަމައެކަނި ބަޖެޓް ލިމިޓް',
+    'Update Budget': 'ބަޖެޓް އަޕްޑޭޓްކުރޭ',
+    'Save Budget': 'ބަޖެޓް ސޭވްކުރޭ',
+    'Budget Settings': 'ބަޖެޓް ސެޓިންގްސް',
+    'Monthly': 'މަހުން މަހަށް',
+    'Bi-Weekly': 'ދެ ހަފްތާއިން',
+    'Weekly': 'ހަފްތާއިން',
+    'Category Limits': 'ކެޓަގަރީ ލިމިޓްތައް',
+    'Soft caps for each spending group': 'ކޮންމެ ބަޔަކަށް ކަނޑައެޅޭ ލިމިޓް',
+    'Alerts & Tracking': 'އެލާޓްތަކާއި ޓްރެކިންގ',
+    '80% Budget Alert': '80% ބަޖެޓް އެލާޓް',
+    'Daily Pace Warning': 'ދުވާލު ޚަރަދު އިންޒާރު',
+    'Rollover Unspent Balance': 'ބާކީ ފައިސާ އަންނަ މަހަށް',
+    'Bank SMS Auto-Track': 'ބޭންކް އެސްއެމްއެސް އޮޓޯ-ޓްރެކް',
+    'Bills & Rent SMS': 'ބިލްތަކާއި ކުލި އެސްއެމްއެސް',
+    'Android SMS Permissions': 'އެންޑްރޮއިޑް އެސްއެމްއެސް ހުއްދަތައް',
+    'Reset Month': 'މަސް ރީސެޓްކުރޭ',
+    'Clear December 2026 entries': 'ޑިސެމްބަރު 2026 ގެ ޚަރަދުތައް ފޮހެލާ',
+    'Total spending cap for December': 'ޑިސެމްބަރު މަހުގެ ޖުމްލަ ލިމިޓް',
+
+    // Add Spend Modal
+    'Amount (MVR)': 'އަދަދު (MVR)',
+    'Shop Name': 'ފިހާރައިގެ ނަން',
+    'Shop': 'ފިހާރަ',
+    'Date': 'ތާރީޚު',
+    'Note': 'ނޯޓް',
+    'Description': 'ތަފްޞީލު',
+    'Description (optional)': 'ތަފްޞީލު (އިޚްތިޔާރީ)',
+    'Save Spend': 'ޚަރަދު ސޭވްކުރޭ',
+    'Items & Units (Optional)': 'ތަކެއްޗާއި ޔުނިޓް (އިޚްތިޔާރީ)',
+    'Add Item': 'އައިޓަމް އިތުރުކުރޭ',
+    'Product Name': 'ޕްރޮޑަކްޓް ނަން',
+    'Product name': 'ޕްރޮޑަކްޓް ނަން',
+    'Qty': 'އަދަދު',
+    'Unit': 'ޔުނިޓް',
+    'Unit Price (MVR)': 'ޔުނިޓް އަގު (MVR)',
+    'Items Subtotal': 'އައިޓަމްތަކުގެ ޖުމްލަ',
+    'Auto-summed from items': 'އައިޓަމްތަކުން އޮޓޯއިން ޖުމްލަ',
+
+    // Bank & Savings
+    'All Accounts': 'ހުރިހާ އެކައުންޓެއް',
+    'Your Accounts': 'ތިބާގެ އެކައުންޓްތައް',
+    'Total Across All Accounts': 'ހުރިހާ އެކައުންޓެއްގެ ޖުމްލަ',
+    'Bank': 'ބޭންކް',
+    'Saving': 'ސޭވިންގ',
+    'Debit': 'ޑެބިޓް',
+    'Bank · Saving · Debit': 'ބޭންކް · ސޭވިންގ · ޑެބިޓް',
+    'Add Account': 'އެކައުންޓް އިތުރުކުރޭ',
+    'Add Income': 'އާމްދަނީ އިތުރުކުރޭ',
+    'Add Income to Account': 'އެކައުންޓަށް އާމްދަނީ އިތުރުކުރޭ',
+    'Bank Name (Manual)': 'ބޭންކުގެ ނަން (މެނުއަލް)',
+    'Account Type': 'އެކައުންޓްގެ ބާވަތް',
+    'Account Name': 'އެކައުންޓްގެ ނަން',
+    'Account Number': 'އެކައުންޓް ނަންބަރު',
+    'Starting Balance (MVR)': 'ފެށޭ ބެލެންސް (MVR)',
+    'Create Account': 'އެކައުންޓް ހަދާ',
+    'Current Account': 'ކަރަންޓް އެކައުންޓް',
+    'Current Account (Business)': 'ކަރަންޓް އެކައުންޓް (ބިޒްނަސް)',
+    'Wadiah Retail Current Account': 'ވަދީޢާ ރީޓެއިލް ކަރަންޓް އެކައުންޓް',
+    'Saving Account': 'ސޭވިންގ އެކައުންޓް',
+    'BML (Bank of Maldives)': 'ބީއެމްއެލް (ބޭންކް އޮފް މޯލްޑިވްސް)',
+    'MIB (Maldives Islamic Bank)': 'އެމްއައިބީ (މޯލްޑިވްސް އިސްލާމިކް ބޭންކް)',
+    'Manual': 'މެނުއަލް',
+    'Open Vault': 'ވޯލްޓް ހުޅުވާ',
+    'Current Balance': 'މިހާރުގެ ބެލެންސް',
+    'Untouched Savings': 'ނުނަގާ ހުރި ސޭވިންގްސް',
+    'Untouched Account Savings': 'އެކައުންޓުގައި ހުރި ސޭވިންގްސް',
+    'Vault': 'ވޯލްޓް',
+    'Income': 'އާމްދަނީ',
+    'To Budget': 'ބަޖެޓަށް',
+    'Withdraw': 'ފައިސާ ނަގާ',
+    'Withdrawn': 'ނެގުނު',
+    'Funded': 'ފަންޑުކުރެވުނު',
+    'Unspent': 'ޚަރަދުނުވެ ބާކީ',
+    'Move to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Move to Budget': 'ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Return to Bank': 'ބޭންކަށް އަނބުރާ',
+    'Return to Account': 'އެކައުންޓަށް އަނބުރާ',
+    'Return Unspent to Account': 'ބާކީ ފައިސާ އެކައުންޓަށް',
+    'Vanishing-Cent Check': 'ބެލެންސް ޗެކް',
+    'Compare calculated balance with real bank app': 'ބޭންކް އެޕާ ބެލެންސް އަޅާކިޔާ',
+    'Actual Account Balance (MVR)': 'އަސްލު ބޭންކް ބެލެންސް (MVR)',
+    'Financial Overview': 'މާލީ ޚުލާޞާ',
+    'Transaction History': 'ޓްރާންސެކްޝަން ތާރީޚު',
+    'Total Income': 'ޖުމްލަ އާމްދަނީ',
+    'Total Budget Funded': 'ބަޖެޓަށް ލެވުނު ޖުމްލަ',
+    'Total Direct Withdrawals': 'ސީދާ ނެގުނު ޖުމްލަ',
+    'Total Returned Savings': 'އަނބުރާ ލެވުނު ޖުމްލަ',
+    'Delete Account?': 'އެކައުންޓް ފޮހެލަންވީތަ؟',
+    'Delete Transaction?': 'ޓްރާންސެކްޝަން ފޮހެލަންވީތަ؟',
+    'Edit Transaction': 'ޓްރާންސެކްޝަން އެޑިޓް',
+    'Record Withdrawal': 'ފައިސާ ނެގުން ރެކޯޑްކުރޭ',
+    'Record Balance Adjustment': 'ބެލެންސް އެޖަސްޓްމަންޓް',
+    'Edit Account': 'އެކައުންޓް އެޑިޓްކުރޭ',
+    'Save Changes': 'ބަދަލުތައް ސޭވްކުރޭ',
+    'No accounts yet. Tap Add Account to create one.': 'އަދި އެކައުންޓެއް ނެތް. އެކައުންޓް އިތުރުކުރޭ އަށް ފިތާލާ.',
+    'Funded once from account · Spending stays in budget': 'އެކައުންޓުން އެއްފަހަރު ފަންޑުކުރެވޭ · ޚަރަދުތައް ބަޖެޓުގައި',
+    'Not Funded': 'ފަންޑުނުކުރެވޭ',
+    'Total Budget Funded (All Accounts)': 'ޖުމްލަ ބަޖެޓް ފަންޑު (ހުރިހާ އެކައުންޓް)',
+    'Funded from This Account': 'މި އެކައުންޓުން ފަންޑުކުރެވުނު',
+    'Total Actual Spending': 'ޖުމްލަ ޚަރަދު',
+    'Exact Match · No missing cents': 'ބަރާބަރު · އެއްވެސް ފައިސާއެއް މަދެއްނޫން',
+    'Investigate & Record Adjustment': 'ބަލައި އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'No matching transactions for this account.': 'މި އެކައުންޓާ ގުޅޭ ޓްރާންސެކްޝަނެއް ނެތް.',
+    'Search income, withdrawal, adjustment...': 'އާމްދަނީ، ނެގުން، އެޖަސްޓްމަންޓް ހޯދާ...',
+    'e.g. SBI, MCB, Cash Wallet': 'މިސާލު: އެސްބީއައި، އެމްސީބީ، ކޭޝް',
+    'e.g. HASN.SOBAAH': 'މިސާލު: HASN.SOBAAH',
+    'e.g. 7720475828001': 'މިސާލު: 7720475828001',
+    'e.g. December salary deposit': 'މިސާލު: މަހު މުސާރަ ޖަމާ',
+    'e.g. Clinic emergency bill': 'މިސާލު: ކުލިނިކް އެމަޖެންސީ ބިލް',
+    'e.g. Monthly SMS alert fee': 'މިސާލު: މަހު އެސްއެމްއެސް ފީ',
+    'Income Type': 'އާމްދަނީގެ ބާވަތް',
+    'Monthly Salary': 'މަހު މުސާރަ',
+    'Overtime': 'އޯވަޓައިމް',
+    'Bonus': 'ބޯނަސް',
+    'Allowance': 'އެލަވަންސް',
+    'Freelance Income': 'ފްރީލާންސް އާމްދަނީ',
+    'Other Income': 'އެހެނިހެން އާމްދަނީ',
+    'Withdrawal Reason': 'ފައިސާ ނެގި ސަބަބު',
+    'Emergency payment': 'އެމަޖެންސީ ޚަރަދު',
+    'Bank transfer': 'ބޭންކް ޓްރާންސްފަރ',
+    'ATM withdrawal': 'އޭޓީއެމް އިން ނެގުން',
+    'Personal purchase': 'އަމިއްލަ ގަތުމެއް',
+    'Likely Cause': 'ސަބަބުކަމަށް ލަފާކުރެވޭ',
+    'Unrecorded bank charge (SMS / card fee)': 'ރެކޯޑްނުވާ ބޭންކް ފީ (އެސްއެމްއެސް / ކާޑު)',
+    'Unaccounted / missing money': 'ހިސާބުނުވާ / މަދުވާ ފައިސާ',
+    'Forgotten withdrawal': 'ހަނދާންނެތިފައިވާ ނެގުމެއް',
+    'Correction for manual entry': 'މެނުއަލް އެންޓްރީ އިޞްލާޙު',
+    'Record Adjustment': 'އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'Save & Recalculate': 'ސޭވްކޮށް އަލުން ހިސާބުކުރޭ',
+    'Amount to Return (MVR)': 'އަނބުރާ ލާ އަދަދު (MVR)',
+    'Budget Synced': 'ބަޖެޓާ ގުޅިފައި',
+    'Budget Fund': 'ބަޖެޓް ފަންޑު',
+    'Budget Return': 'ބަޖެޓް އަނބުރާ',
+    'Withdrawal': 'ފައިސާ ނެގުން',
+    'Adjustment': 'އެޖަސްޓްމަންޓް',
+    'Saved': 'ސޭވްވެއްޖެ',
+    'Are you sure you want to delete this account? The account will be removed, while its transaction history will be kept.': 'މި އެކައުންޓް ފޮހެލަން ޔަޤީންތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.',
+    'Are you sure you want to delete this transaction?': 'މި ޓްރާންސެކްޝަން ފޮހެލަން ޔަޤީންތަ؟',
+    // Bank & Savings Errors & Toasts
+    'Device storage is unavailable. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖް ލިބެން ނެތް. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to access device storage. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖަށް ނުވަދެވުނު. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to read saved accounts (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ އެކައުންޓްތައް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to read saved monthly budget (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ މަހު ބަޖެޓް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to save. Check device storage.': 'ސޭވް ނުކުރެވުނު. ޑިވައިސް ސްޓޯރޭޖް ޗެކްކުރޭ.',
+    'Unable to archive transactions (corrupted archive). Account was not deleted.': 'ޓްރާންސެކްޝަންތައް އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Unable to archive transaction history. Account was not deleted.': 'ޓްރާންސެކްޝަން ތާރީޚު އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Account removed (transaction history kept)': 'އެކައުންޓް ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)',
+    'Deleting this transaction would make the account balance negative.': 'މި ޓްރާންސެކްޝަން ފޮހެލައިފިނަމަ ބެލެންސް މައިނަސްވާނެ.',
+    'Cannot make account balance negative': 'އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ',
+    'Transaction deleted & balances recalculated': 'ޓްރާންސެކްޝަން ފޮހެލައި ބެލެންސް އަލުން ހިސާބުކުރެވިއްޖެ',
+    'Enter bank name for Manual option.': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ.',
+    'Enter bank name for Manual option': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ',
+    'Enter an account name.': 'އެކައުންޓްގެ ނަން ޖަހާ.',
+    'Enter an account number.': 'އެކައުންޓް ނަންބަރު ޖަހާ.',
+    'Enter a valid starting balance (0 or more).': 'ޞައްޙަ ފެށޭ ބެލެންސެއް (0 ނުވަތަ އެއަށްވުރެ މަތި) ޖަހާ.',
+    'Enter account name, account number, and balance': 'އެކައުންޓްގެ ނަން، ނަންބަރު އަދި ބެލެންސް ޖަހާ',
+    'Balance is too large.': 'ބެލެންސް މާ ބޮޑު.',
+    'Balance is too large': 'ބެލެންސް މާ ބޮޑު',
+    'Starting balance is too low for existing transactions (would make balance negative).': 'ފެށޭ ބެލެންސް މާ ކުޑަ (މިހާރުގެ ޓްރާންސެކްޝަންތަކާއެކު ބެލެންސް މައިނަސްވާނެ).',
+    'No unspent budget left to return': 'އަނބުރާ ލާނެ ބާކީ ބަޖެޓެއް ނެތް',
+    'This account has no funded budget to return': 'މި އެކައުންޓުން ފަންޑުކޮށްފައިވާ ބަޖެޓެއް ނެތް',
+    'Enter a valid amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ އަދަދެއް ޖަހާ.',
+    'Enter a valid amount': 'ޞައްޙަ އަދަދެއް ޖަހާ',
+    'Income added': 'އާމްދަނީ އިތުރުކުރެވިއްޖެ',
+    'Enter a valid budget amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ބަޖެޓް އަދަދެއް ޖަހާ.',
+    'Insufficient account balance for this transfer.': 'މި ޓްރާންސްފަރަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Insufficient account balance': 'އެކައުންޓުގައި ފައިސާ މަދު',
+    'Moved to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރެވިއްޖެ',
+    'Amount exceeds unspent monthly budget.': 'މަހު ބަޖެޓުގައި ބާކީ ހުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds unspent budget': 'ބާކީ ބަޖެޓަށްވުރެ ބޮޑު',
+    'Amount exceeds budget funded from this account.': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds amount funded from this account': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު',
+    'Returned to account': 'އެކައުންޓަށް އަނބުރާ ލެވިއްޖެ',
+    'Enter a valid withdrawal amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ނެގޭ އަދަދެއް ޖަހާ.',
+    'Enter a withdrawal note.': 'ފައިސާ ނެގި ސަބަބު ޖަހާ.',
+    'Enter a valid amount and note': 'ޞައްޙަ އަދަދަކާއި ނޯޓެއް ޖަހާ',
+    'Insufficient account balance for this withdrawal.': 'މި ނެގުމަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Direct withdrawal recorded': 'ސީދާ ފައިސާ ނެގުން ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid non-negative bank balance.': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ.',
+    'Enter a valid bank balance': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ',
+    'Bank balance check saved': 'ބޭންކް ބެލެންސް ޗެކް ސޭވްވެއްޖެ',
+    'Enter the actual bank balance first': 'ފުރަތަމަ އަސްލު ބޭންކް ބެލެންސް ޖަހާ',
+    'Adjustment cannot make the account balance negative.': 'އެޖަސްޓްމަންޓުން އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ.',
+    'Please enter a reconciliation note.': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ.',
+    'Enter a reconciliation note': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ',
+    'Balance adjustment recorded': 'ބެލެންސް އެޖަސްޓްމަންޓް ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid description.': 'ޞައްޙަ ތަފްޞީލެއް ޖަހާ.',
+    'Enter a valid description and amount': 'ޞައްޙަ ތަފްޞީލަކާއި އަދަދެއް ޖަހާ',
+    'This edit would make the account balance negative.': 'މި ބަދަލުން އެކައުންޓް ބެލެންސް މައިނަސްވާނެ.',
+    'Transaction updated & recalculated': 'ޓްރާންސެކްޝަން އަޕްޑޭޓްކޮށް އަލުން ހިސާބުކުރެވިއްޖެ',
+
+    // Shopping List, Prices, Scan Receipt, Report, Bills & Rent, Plan to Do, Family Budget
+    'Add, link or mark paid': 'އިތުރުކުރޭ، ލިންކުކުރޭ ނުވަތަ ދެއްކި',
+    'Purchased': 'ގަނެވުނު',
+    'Pending': 'ބާކީ',
+    'Buy Later': 'ފަހުން ގަންނަން',
+    'Clear Picked': 'ނެގި ތަކެތި ސާފުކުރޭ',
+    'Confirm Purchase': 'ގަތުން ޔަޤީންކުރޭ',
+    'Items Picked': 'ނެގުނު ތަކެތި',
+    'Purchase Total': 'ޖުމްލަ އަގު',
+    'Price Tracker': 'އަގު ޓްރެކަރ',
+    'Price Search': 'އަގު ހޯދާ',
+    'Add Price': 'އަގު އިތުރުކުރޭ',
+    'Add Product Price': 'ޕްރޮޑަކްޓް އަގު އިތުރުކުރޭ',
+    'Save Price': 'އަގު ސޭވްކުރޭ',
+    'Best Overall Store': 'އެންމެ އަގުހެޔޮ ފިހާރަ',
+    'Cheapest Shop for List': 'ލިސްޓަށް އެންމެ ހެޔޮ ފިހާރަ',
+    'Scan Bill': 'ބިލް ސްކޭންކުރޭ',
+    'Recent Scanned Bills': 'ފަހުން ސްކޭންކުރި ބިލްތައް',
+    'Verify & Edit Bill': 'ބިލް ޗެކްކޮށް އެޑިޓްކުރޭ',
+    'Confirm Receipt Spend': 'ރަސީދު ޚަރަދު ޔަޤީންކުރޭ',
+    'Spending Report': 'ޚަރަދު ރިޕޯޓް',
+    'By Category': 'ކެޓަގަރީން',
+    'Trend': 'ޓްރެންޑް',
+    'Budget History': 'ބަޖެޓް ތާރީޚު',
+    'Export Data': 'ޑޭޓާ އެކްސްޕޯޓް',
+    'This Month Bills & Rent': 'މި މަހުގެ ބިލްތަކާއި ކުލި',
+    'Recurring Bills': 'މަހުން މަހަށް އަންނަ ބިލްތައް',
+    'Mark Paid': 'ދެއްކުނުކަމަށް',
+    'Paid': 'ދެއްކިއްޖެ',
+    'Bill Ready': 'ބިލް ތައްޔާރު',
+    'Waiting': 'އިންތިޒާރުގައި',
+    'Pend': 'ފަހަށް',
+    'Pended': 'ފަހަށް ޖެއްސުނު',
+    'Add Plan': 'ޕްލޭން އިތުރުކުރޭ',
+    'Save Plan': 'ޕްލޭން ސޭވްކުރޭ',
+    'Plan Name': 'ޕްލޭންގެ ނަން',
+    'All Plans': 'ހުރިހާ ޕްލޭންތައް',
+    'Next Month (Pended)': 'އަންނަ މަސް (ފަހަށް)',
+    'Create Family Budget': 'ފެމިލީ ބަޖެޓް ހަދާ',
+    'Join Family Budget': 'ފެމިލީ ބަޖެޓާ ގުޅޭ',
+    'Family Members': 'ފެމިލީ މެންބަރުން',
+    'Invite Member': 'މެންބަރަކަށް ދަޢުވަތުދޭ',
+    'Generate QR': 'ކިއުއާރް ހަދާ',
+    'Leave Family Budget': 'ފެމިލީ ބަޖެޓުން ވަކިވޭ',
+    'Delete Family Budget': 'ފެމިލީ ބަޖެޓް ފޮހެލާ',
+
+    // Settings Screen
+    'General': 'ޢާންމު',
+    'Currency': 'ފައިސާ',
+    'Language': 'ބަސް',
+    'App display language': 'އެޕްގައި ބޭނުންކުރާ ބަސް',
+    'English': 'އިނގިރޭސި',
+    'Dhivehi': 'ދިވެހި',
+    'Date Format': 'ތާރީޚު ފޯމެޓް',
+    'Used in receipts and reports': 'ރަސީދާއި ރިޕޯޓްތަކުގައި',
+    'Start of Financial Month': 'މާލީ މަސް ފެށޭ ދުވަސް',
+    'Aligns monthly budget cycle with salary day': 'މުސާރަ ލިބޭ ދުވަހާ ގުޅުވައި',
+    'Dark / Light Mode': 'ޑާކް / ލައިޓް މޯޑް',
+    'Monthly Budget Preferences': 'މަހު ބަޖެޓް ސެޓިންގްސް',
+    'Spending Alerts': 'ޚަރަދު އެލާޓްތައް',
+    'Manage Bank Accounts': 'ބޭންކް އެކައުންޓްތައް',
+    'Savings Goals': 'ސޭވިންގްސް ލަނޑުދަނޑި',
+    'Account Preferences': 'އެކައުންޓް ސެޓިންގްސް',
+    'Bank Transaction History': 'ބޭންކް ޓްރާންސެކްޝަން',
+    'Bills & Payments': 'ބިލްތަކާއި ފައިސާ',
+    'Manage Bill Categories': 'ބިލް ކެޓަގަރީތައް',
+    'Bill Reminders': 'ބިލް ހަނދާންކޮށްދިނުން',
+    'Payment Notifications': 'ފައިސާ ދެއްކުމުގެ ނޯޓިފިކޭޝަން',
+    'Family Sharing': 'ފެމިލީ ޝެއަރިންގ',
+    'Privacy & Security': 'ޕްރައިވެސީއާއި ސެކިއުރިޓީ',
+    'App Lock': 'އެޕް ލޮކް',
+    'Biometric Authentication': 'ބަޔޯމެޓްރިކް ލޮކް',
+    'Privacy Settings': 'ޕްރައިވެސީ ސެޓިންގްސް',
+    'Data Management': 'ޑޭޓާ މެނޭޖްމަންޓް',
+    'Backup Data': 'ޑޭޓާ ބެކަޕް',
+    'Restore Data': 'ޑޭޓާ ރީސްޓޯރ',
+    'Notifications': 'ނޯޓިފިކޭޝަން',
+    'Budget Alerts': 'ބަޖެޓް އެލާޓް',
+    'Payment Reminders': 'ފައިސާ ދެއްކުމުގެ ހަނދާން',
+    'Family Budget Updates': 'ފެމިލީ ބަޖެޓް އަޕްޑޭޓް',
+    'Manage Permissions': 'ހުއްދަތައް ބަލަހައްޓާ',
+    'SMS Settings': 'އެސްއެމްއެސް ސެޓިންގްސް',
+    'Reset Budget': 'ބަޖެޓް ރީސެޓްކުރޭ',
+    'About': 'އެޕާ ބެހޭ',
+    'App Version': 'އެޕް ވާޝަން',
+    'Storage Information': 'ސްޓޯރޭޖް މަޢުލޫމާތު',
+    'Privacy Policy': 'ޕްރައިވެސީ ޕޮލިސީ',
+    'Terms & Conditions': 'ޝަރުޠުތައް',
+    'Help & Support': 'އެހީއާއި ސަޕޯޓް',
+    'Setting saved': 'ސެޓިންގ ސޭވްވެއްޖެ'
+  };
+
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let isApplying = false;
+
+  const getLanguage = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.language === 'dv' || parsed.language === 'en')) {
+          return parsed.language;
+        }
+      }
+    } catch (_) {}
+    return 'en';
+  };
+
+  const translateDynamic = (text) => {
+    if (DICT[text]) return DICT[text];
+
+    let m;
+    if ((m = text.match(/^(\d+)\s+Accounts?$/i))) {
+      return `${m[1]} އެކައުންޓް`;
+    }
+    if ((m = text.match(/^(\d+)\s+accounts?\s*·\s*tap one to manage$/i))) {
+      return `${m[1]} އެކައުންޓް · ބެލުމަށް ފިތާލާ`;
+    }
+    if ((m = text.match(/^Daily Target \((\d+)d\)$/i))) {
+      return `ދުވާލު ޓާގެޓް (${m[1]} ދުވަސް)`;
+    }
+    if ((m = text.match(/^(\d+)% used · ([\d,.]+) MVR remaining$/i))) {
+      return `${m[1]}% ބޭނުންކުރެވިއްޖެ · ${m[2]} MVR ބާކީ`;
+    }
+    if ((m = text.match(/^([\d,.]+) MVR spent$/i))) {
+      return `${m[1]} MVR ޚަރަދުވި`;
+    }
+    if ((m = text.match(/^Deducts from (.+)$/i))) {
+      return `ފައިސާ ކެނޑޭނީ: ${m[1]}`;
+    }
+    if ((m = text.match(/^(.+) Balance$/i))) {
+      return `${m[1]} ބެލެންސް`;
+    }
+    if ((m = text.match(/^(\d+) Items?$/i))) {
+      return `${m[1]} އައިޓަމް`;
+    }
+    if ((m = text.match(/^(\d+) days? left$/i))) {
+      return `${m[1]} ދުވަސް ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+) Categories$/i))) {
+      return `${m[1]} ކެޓަގަރީ`;
+    }
+    if ((m = text.match(/^Left of ([\d,.]+) Budget$/i))) {
+      return `${m[1]} ބަޖެޓުން ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap used$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% ބޭނުންކުރެވިއްޖެ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap projected$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% އަންދާޒާކުރެވޭ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% Remaining$/i))) {
+      return `${m[1]}% ބާކީ`;
+    }
+    if ((m = text.match(/^Latest (\d+)$/i))) {
+      return `ފަހު ${m[1]}`;
+    }
+    if ((m = text.match(/^(\d+)\s+Transactions?$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^Warn when spending reaches ([\d,.]+) MVR$/i))) {
+      return `ޚަރަދު ${m[1]} MVR އަށް އެރުމުން އިންޒާރުދޭ`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*vault & cent check$/i))) {
+      return `${m[1]} · ވޯލްޓް އަދި ބެލެންސް ޗެކް`;
+    }
+    if ((m = text.match(/^(\d+)\s+tx$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^(.+)\s+Budget$/i))) {
+      return `${m[1]} ބަޖެޓް`;
+    }
+    if ((m = text.match(/^Allocating a budget transfers money from this account once for (.+)\.$/i))) {
+      return `${m[1]} އަށް ބަޖެޓް ކަނޑައެޅުމުން މި އެކައުންޓުން އެއްފަހަރު ފައިސާ ބަދަލުކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Available (?:unspent budget|to return to this account):\s*MVR\s*([\d,.-]+)$/i))) {
+      return `މި އެކައުންޓަށް އަނބުރާ ލެވޭނެ ބާކީ: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Bank Balance Mismatch:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބޭންކް ބެލެންސް ތަފާތު: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^App:\s*MVR\s*([\d,.-]+)\s*·\s*Bank:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `އެޕް: MVR ${m[1]} · ބޭންކް: MVR ${m[2]}`;
+    }
+    if ((m = text.match(/^Bal:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބެލެންސް: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Difference:\s*([+-]?MVR\s*[\d,.-]+)\s*\(App:\s*MVR\s*([\d,.-]+)\s*vs\s*Bank:\s*MVR\s*([\d,.-]+)\)$/i))) {
+      return `ތަފާތު: ${m[1]} (އެޕް: MVR ${m[2]} · ބޭންކް: MVR ${m[3]})`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*(.+)\s+(added|updated)$/i))) {
+      return `${m[1]} · ${m[2]} ${m[3] === 'added' ? 'އިތުރުކުރެވިއްޖެ' : 'އަޕްޑޭޓްކުރެވިއްޖެ'}`;
+    }
+    if ((m = text.match(/^(.+)\s+removed \(transaction history kept\)$/i))) {
+      return `${m[1]} ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \((.+), MVR ([\d,.-]+)\)\? The account will be removed, while its transaction history will be kept\.$/i))) {
+      return `"${m[1]}" (${m[2]}, MVR ${m[3]}) ފޮހެލަންވީތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \(([+-]?MVR [\d,.-]+)\)\? Your vault balance will be recalculated\.$/i))) {
+      return `"${m[1]}" (${m[2]}) ފޮހެލަންވީތަ؟ ވޯލްޓް ބެލެންސް އަލުން ހިސާބުކުރެވޭނެ.`;
+    }
+    return null;
+  };
+
+  const shouldSkipElement = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
+    if (el.classList && (
+      el.classList.contains('material-symbols-outlined') ||
+      el.classList.contains('material-symbols-rounded') ||
+      el.classList.contains('material-symbols-sharp') ||
+      el.classList.contains('material-icons')
+    )) {
+      return true;
+    }
+    return false;
+  };
+
+  const applyToSubtree = (root, lang) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement || shouldSkipElement(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const orig = originalTextMap.get(node);
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      } else {
+        const match = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!match) continue;
+        const core = match[2].replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const translated = translateDynamic(core);
+        if (translated) {
+          const nextVal = `${match[1]}${translated}${match[3]}`;
+          if (node.nodeValue !== nextVal) {
+            node.nodeValue = nextVal;
+          }
+        }
+      }
+    }
+
+    if (root.querySelectorAll) {
+      const inputs = root.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (const input of inputs) {
+        if (!originalPlaceholderMap.has(input)) {
+          originalPlaceholderMap.set(input, input.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholderMap.get(input);
+        if (lang === 'en') {
+          input.setAttribute('placeholder', origPh);
+        } else {
+          const tPh = translateDynamic(origPh.trim());
+          if (tPh) input.setAttribute('placeholder', tPh);
+        }
+      }
+    }
+  };
+
+  let bc = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel('mybudget_i18n');
+      bc.onmessage = (ev) => {
+        if (ev && ev.data && (ev.data.lang === 'dv' || ev.data.lang === 'en')) {
+          applyLanguage(ev.data.lang, true);
+        }
+      };
+    }
+  } catch (_) {}
+
+  const applyLanguage = (explicitLang, fromBroadcast) => {
+    if (isApplying) return;
+    const lang = explicitLang === 'dv' || explicitLang === 'en' ? explicitLang : getLanguage();
+    isApplying = true;
+    try {
+      document.documentElement.lang = lang === 'dv' ? 'dv' : 'en';
+      // Keep layout direction unchanged as requested
+      applyToSubtree(document.body, lang);
+      if (!fromBroadcast && explicitLang && bc) {
+        try { bc.postMessage({ lang }); } catch (_) {}
+      }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  window.myBudgetApplyLanguage = applyLanguage;
+
+  const observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    const lang = getLanguage();
+    if (lang !== 'dv') return;
+    isApplying = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.parentElement && !shouldSkipElement(m.target.parentElement)) {
+          applyToSubtree(m.target.parentElement, lang);
+          continue;
+        }
+        for (const added of m.addedNodes) {
+          if (added.nodeType === 1 && !shouldSkipElement(added)) {
+            applyToSubtree(added, lang);
+          } else if (added.nodeType === 3 && added.parentElement && !shouldSkipElement(added.parentElement)) {
+            applyToSubtree(added.parentElement, lang);
+          }
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  });
+
+  const init = () => {
+    applyLanguage();
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === SETTINGS_KEY || e.key === LEGACY_KEY) {
+      applyLanguage();
+    }
+  });
+  window.addEventListener('pageshow', () => applyLanguage());
+  window.addEventListener('focus', () => applyLanguage());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyLanguage();
+  });
+})();
+</script>
+  <script>
+    if (!window.__mbFocusinBound) {
+      window.__mbFocusinBound = true;
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        const dialog = t.closest('[role="dialog"]');
+        if (dialog && !dialog.hidden && typeof t.scrollIntoView === 'function') {
+          setTimeout(() => {
+            try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) {}
+          }, 120);
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

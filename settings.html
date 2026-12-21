@@ -1,0 +1,2888 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Budget — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-gradient-start': '#F1FBF6',
+        'light-gradient-mid': '#F6FAFF',
+        'light-gradient-end': '#FDF4F8',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#2E3B4E',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2E3B4E',
+        'light-on-surface-variant': '#657282',
+        'light-divider': '#E6EDF5',
+        'light-primary': '#2F7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-mint-container': '#DDF3E8',
+        'light-on-mint-container': '#2E7958',
+        'light-sky-container': '#DCEBFA',
+        'light-on-sky-container': '#34699A',
+        'light-pink-container': '#FFE4EC',
+        'light-on-pink-container': '#AE4669',
+        'light-lavender-container': '#EDE4FF',
+        'light-on-lavender-container': '#523A82',
+        'light-progress-fill': '#9ED8BA',
+        'light-progress-track': '#EEF9F3',
+        'light-warning-container': '#FFEFE3',
+        'light-on-warning-container': '#B3521F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-outline': '#7A8899',
+        'light-outline-variant': '#E6EDF5',
+        'dark-background': '#14222B',
+        'dark-on-background': '#E8F1F7',
+        'dark-gradient-end': '#1A2640',
+        'dark-surface': '#1B2A35',
+        'dark-on-surface': '#E8F1F7',
+        'dark-on-surface-variant': '#96AABA',
+        'dark-divider': '#283A47',
+        'dark-primary': '#8FD6B4',
+        'dark-on-primary': '#003824',
+        'dark-mint-container': '#1E3F35',
+        'dark-on-mint-container': '#8FD6B4',
+        'dark-sky-container': '#1E364D',
+        'dark-on-sky-container': '#9CC9F5',
+        'dark-pink-container': '#442634',
+        'dark-on-pink-container': '#F7B2C7',
+        'dark-lavender-container': '#322A4A',
+        'dark-on-lavender-container': '#D3C2FF',
+        'dark-progress-fill': '#8FD6B4',
+        'dark-progress-track': '#233742',
+        'dark-warning-container': '#452A1D',
+        'dark-on-warning-container': '#FFB68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-outline': '#96AABA',
+        'dark-outline-variant': '#283A47',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'nav-clearance': '112px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'icon-select': '200ms',
+        'nav-indicator': '280ms',
+        'screen-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'icon-select': '0ms',
+        'nav-indicator': '0ms',
+        'screen-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'icon-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'nav-indicator': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'screen-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="460607d3d698648b===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 85vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .modal-body-responsive {
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 751px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .modal-body-responsive {
+      max-height: 486px;
+      overflow-y: auto;
+    }
+</style>
+</head>
+<body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end dark:from-dark-background dark:via-dark-background dark:to-dark-gradient-end text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Status Bar -->
+    <div class="sticky top-0 z-20 bg-light-surface/80 dark:bg-dark-surface/85 backdrop-blur-md border-b border-light-divider dark:border-dark-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span id="status-bar-time" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">10:54</span>
+      <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Settings</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">My Budget · Preferences &amp; Controls</p>
+      </div>
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container font-label text-label-sm shrink-0">
+        <span data-design-text-token="label-sm">MVR</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-nav-clearance flex flex-col gap-gutter-lg">
+
+      <!-- 1. General -->
+      <section aria-labelledby="sec-general-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            </span>
+            <h2 id="sec-general-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">General</h2>
+          </div>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">payments</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Currency</span>
+                <span id="currency-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MVR (Maldivian Rufiyaa)</span>
+              </div>
+            </div>
+            <div class="flex items-center shrink-0">
+              <button id="currency-pill-btn" type="button" aria-label="Edit currency" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container font-label text-label-sm shrink-0 cursor-pointer transition-transform duration-button-press ease-button-press active:scale-95">MVR</button>
+              <select id="currency-edit-select" hidden aria-label="Select currency" class="appearance-none bg-none rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background px-gutter-sm py-gutter-xs min-h-[32px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="MVR">MVR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="SGD">SGD</option>
+                <option value="AED">AED</option>
+                <option value="INR">INR</option>
+                <option value="MYR">MYR</option>
+                <option value="__custom__">Custom...</option>
+              </select>
+              <input id="currency-custom-input" type="text" maxlength="5" placeholder="CODE" hidden aria-label="Custom currency code" class="w-20 rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background px-gutter-sm py-gutter-xs min-h-[32px] font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">translate</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <label for="setting-language" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Language</label>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">App display language</span>
+              </div>
+            </div>
+            <div class="relative inline-flex items-center shrink-0">
+              <select id="setting-language" data-setting-key="language" class="appearance-none bg-none rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background pl-gutter-md pr-8 py-gutter-xs min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="en">English</option>
+                <option value="dv">Dhivehi</option>
+              </select>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none absolute right-2" aria-hidden="true">expand_more</span>
+            </div>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">calendar_today</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <label for="setting-date-format" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Date Format</label>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Used in receipts and reports</span>
+              </div>
+            </div>
+            <div class="relative inline-flex items-center shrink-0">
+              <select id="setting-date-format" data-setting-key="dateFormat" class="appearance-none bg-none rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background pl-gutter-md pr-8 py-gutter-xs min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="DD MMM YYYY">DD MMM YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              </select>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none absolute right-2" aria-hidden="true">expand_more</span>
+            </div>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-warning-container dark:text-dark-on-warning-container mt-0.5 shrink-0" aria-hidden="true">event_repeat</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <label for="setting-month-start" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Start of Financial Month</label>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aligns monthly budget cycle with salary day</span>
+              </div>
+            </div>
+            <div class="flex items-center shrink-0">
+              <div id="month-start-select-wrap" class="relative inline-flex items-center shrink-0">
+                <select id="setting-month-start" data-setting-key="monthStart" class="appearance-none bg-none rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background pl-gutter-md pr-8 py-gutter-xs min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="1">1st</option>
+                  <option value="25">25th</option>
+                  <option value="28">28th</option>
+                  <option value="__custom__">Custom...</option>
+                </select>
+                <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none absolute right-2" aria-hidden="true">expand_more</span>
+              </div>
+              <input id="month-start-custom-input" type="number" min="1" max="31" inputmode="numeric" placeholder="1-31" hidden aria-label="Custom financial month start day" class="w-20 rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background px-gutter-sm py-gutter-xs min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">dark_mode</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Dark / Light Mode</span>
+                <span id="theme-mode-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Soft Pastel Light theme active</span>
+              </div>
+            </div>
+            <button id="toggle-dark-mode" type="button" role="switch" aria-checked="false" aria-label="Toggle Dark Mode" class="setting-switch w-12 h-7 rounded-full bg-light-divider dark:bg-dark-divider p-1 flex items-center justify-start transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-surface dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. Budget Settings -->
+      <section aria-labelledby="sec-budget-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-sky-container dark:bg-dark-sky-container text-light-on-sky-container dark:text-dark-on-sky-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+          </span>
+          <h2 id="sec-budget-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Budget Settings</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0">
+            <a href="../budget-settings/BudgetSettings.html" class="flex items-center justify-between gap-gutter-md group">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">calendar_month</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Monthly Budget Preferences</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cap, cycle dates, and rollover rules</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md">
+            <a href="../budget-settings/BudgetSettings.html#category-limits" class="flex items-center justify-between gap-gutter-md group">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">category</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Budget Categories</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Food, Transport, Bills, Health soft caps</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-warning-container dark:text-dark-on-warning-container mt-0.5 shrink-0" aria-hidden="true">notifications_active</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Spending Alerts</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Warn at 80% of monthly cap and daily pace</span>
+              </div>
+            </div>
+            <button id="toggle-spending-alerts" type="button" role="switch" aria-checked="true" aria-label="Spending Alerts" data-setting-key="spendingAlerts" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <button id="open-budget-history-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">history</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Budget History</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Review past monthly limits and utilization</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-error dark:text-dark-error mt-0.5 shrink-0" aria-hidden="true">restart_alt</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Budget Reset</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Resetting a monthly budget never deletes transaction history</span>
+              </div>
+            </div>
+            <button id="open-reset-budget-btn" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-lg bg-light-pink-container dark:bg-dark-pink-container text-light-on-pink-container dark:text-dark-on-pink-container font-label text-label-sm shrink-0 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span data-design-text-token="label-sm">Reset</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Bank & Savings -->
+      <section aria-labelledby="sec-bank-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <h2 id="sec-bank-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Bank &amp; Savings</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0">
+            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">credit_card</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Manage Bank Accounts</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">BML, MIB, and Cash wallet balances</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md">
+            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-mint-container dark:text-dark-on-mint-container mt-0.5 shrink-0" aria-hidden="true">flag</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Savings Goals</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Track Emergency Fund and goal targets</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">star</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <label for="setting-default-account" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Account Preferences</label>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Default account for manual spends</span>
+              </div>
+            </div>
+            <div class="relative inline-flex items-center shrink-0">
+              <select id="setting-default-account" data-setting-key="defaultAccount" class="appearance-none bg-none rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background pl-gutter-md pr-8 py-gutter-xs min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="bml">BML Main</option>
+                <option value="mib">MIB Savings</option>
+                <option value="cash">Cash Wallet</option>
+              </select>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none absolute right-2" aria-hidden="true">expand_more</span>
+            </div>
+          </li>
+
+          <li class="py-gutter-md last:pb-0">
+            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">receipt_long</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Bank Transaction History</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">View SMS-synced &amp; manual bank entries</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Bills & Payments -->
+      <section aria-labelledby="sec-bills-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-lavender-container dark:bg-dark-lavender-container text-light-on-lavender-container dark:text-dark-on-lavender-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt</span>
+          </span>
+          <h2 id="sec-bills-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Bills &amp; Payments</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">alarm</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Bill Reminders</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Alert 3 days before STELCO, MWSC &amp; rent due dates</span>
+              </div>
+            </div>
+            <button id="toggle-bill-reminders" type="button" role="switch" aria-checked="true" aria-label="Bill Reminders" data-setting-key="billReminders" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">mark_chat_read</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Payment Notifications</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirm when a bill payment is logged</span>
+              </div>
+            </div>
+            <button id="toggle-payment-notifs" type="button" role="switch" aria-checked="true" aria-label="Payment Notifications" data-setting-key="paymentNotifs" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <a href="../utilities/Utilities.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">autorenew</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Recurring Bills</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manage STELCO, MWSC, Dhiraagu, Ooredoo &amp; Rent</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md last:pb-0">
+            <button id="open-bill-categories-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-warning-container dark:text-dark-on-warning-container mt-0.5 shrink-0" aria-hidden="true">folder_open</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Manage Bill Categories</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Utilities, Telecom, Rent &amp; reversal ledger policy</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="rounded-xl bg-light-lavender-container/70 dark:bg-dark-lavender-container/60 border border-light-divider dark:border-dark-divider px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-lavender-container dark:text-dark-on-lavender-container text-pretty">
+            Unmarking a paid bill never deletes its original payment history—a reversal entry is recorded instead.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Family Budget -->
+      <section aria-labelledby="sec-family-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-pink-container dark:bg-dark-pink-container text-light-on-pink-container dark:text-dark-on-pink-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">diversity_3</span>
+          </span>
+          <h2 id="sec-family-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Family Budget</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">swap_horiz</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Personal / Family Mode</span>
+                <span id="mode-status-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active workspace: Personal</span>
+              </div>
+            </div>
+            <div class="inline-flex rounded-full bg-light-background dark:bg-dark-background border border-light-divider dark:border-dark-divider p-0.5 shrink-0" role="group" aria-label="Workspace mode">
+              <button id="mode-personal-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Personal</button>
+              <button id="mode-family-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Family</button>
+            </div>
+          </li>
+
+          <li class="py-gutter-md">
+            <a href="../family-budget/FamilyBudget.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-pink-container dark:text-dark-on-pink-container mt-0.5 shrink-0" aria-hidden="true">group</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Family Members</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manage members and spending roles</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">share</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Family Sharing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sync shared household expenses</span>
+              </div>
+            </div>
+            <button id="toggle-family-sharing" type="button" role="switch" aria-checked="true" aria-label="Family Sharing" data-setting-key="familySharing" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <a href="../family-budget/FamilyBudget.html" class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">tune</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Shared Budget Settings</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Household cap and contribution split</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+
+          <li class="py-gutter-md last:pb-0">
+            <button id="open-qr-share-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">qr_code_2</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">QR Code Sharing</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shares only the selected budget—never private bank accounts or personal info</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. Data Management -->
+      <section aria-labelledby="sec-data-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-sky-container dark:bg-dark-sky-container text-light-on-sky-container dark:text-dark-on-sky-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">database</span>
+          </span>
+          <h2 id="sec-data-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Data Management</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0">
+            <button id="open-export-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">ios_share</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Export Data</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prepare JSON or CSV summary of budgets &amp; spends</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">backup</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Backup Data</span>
+                <span id="last-backup-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last backup: Today, 09:15 AM</span>
+              </div>
+            </div>
+            <button id="run-backup-btn" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-lg bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container font-label text-label-sm shrink-0 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span data-design-text-token="label-sm">Back Up</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-warning-container dark:text-dark-on-warning-container mt-0.5 shrink-0" aria-hidden="true">settings_backup_restore</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Restore Data</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Replace current state with saved backup</span>
+              </div>
+            </div>
+            <button id="open-restore-btn" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-lg bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm shrink-0 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span data-design-text-token="label-sm">Restore</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <button id="open-import-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">upload_file</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Import Data</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Load a My Budget JSON backup package</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">storage</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Storage Information</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">On-device app storage</span>
+                </div>
+              </div>
+              <span id="storage-total-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0">0 KB</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-light-progress-track dark:bg-dark-progress-track overflow-hidden">
+              <div id="storage-progress-fill" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <span id="storage-breakdown-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Calculating storage...</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Privacy & Security -->
+      <section aria-labelledby="sec-security-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield_lock</span>
+          </span>
+          <h2 id="sec-security-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Privacy &amp; Security</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">lock</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">App Lock</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Require PIN when opening My Budget</span>
+              </div>
+            </div>
+            <button id="toggle-app-lock" type="button" role="switch" aria-checked="true" aria-label="App Lock" data-setting-key="appLock" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-mint-container dark:text-dark-on-mint-container mt-0.5 shrink-0" aria-hidden="true">fingerprint</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Biometric Authentication</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unlock with Fingerprint or Face ID</span>
+              </div>
+            </div>
+            <button id="toggle-biometric" type="button" role="switch" aria-checked="true" aria-label="Biometric Authentication" data-setting-key="biometric" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <button id="open-permissions-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">admin_panel_settings</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Manage Permissions</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Camera (OCR), SMS alerts, and Notifications</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">visibility_off</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Privacy Settings</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mask balances in app switcher · Local-only processing</span>
+              </div>
+            </div>
+            <button id="toggle-mask-balances" type="button" role="switch" aria-checked="false" aria-label="Mask Balances in App Switcher" data-setting-key="maskBalances" class="setting-switch w-12 h-7 rounded-full bg-light-divider dark:bg-dark-divider p-1 flex items-center justify-start transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-surface dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. Notifications -->
+      <section aria-labelledby="sec-notif-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </span>
+          <h2 id="sec-notif-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Notifications</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">event_upcoming</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Bill Reminders</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Upcoming utility &amp; rent due dates</span>
+              </div>
+            </div>
+            <button id="toggle-notif-bills" type="button" role="switch" aria-checked="true" aria-label="Bill Reminders Notifications" data-setting-key="notifBills" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-warning-container dark:text-dark-on-warning-container mt-0.5 shrink-0" aria-hidden="true">speed</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Budget Alerts</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Threshold and daily pace warnings</span>
+              </div>
+            </div>
+            <button id="toggle-notif-budget" type="button" role="switch" aria-checked="true" aria-label="Budget Alerts Notifications" data-setting-key="notifBudget" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">payments</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Payment Reminders</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Planned maintenance and scheduled transfers</span>
+              </div>
+            </div>
+            <button id="toggle-notif-payment" type="button" role="switch" aria-checked="true" aria-label="Payment Reminders Notifications" data-setting-key="notifPayment" class="setting-switch w-12 h-7 rounded-full bg-light-primary dark:bg-dark-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-pink-container dark:text-dark-on-pink-container mt-0.5 shrink-0" aria-hidden="true">family_restroom</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Family Budget Updates</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Activity from shared household members</span>
+              </div>
+            </div>
+            <button id="toggle-notif-family" type="button" role="switch" aria-checked="false" aria-label="Family Budget Updates" data-setting-key="notifFamily" class="setting-switch w-12 h-7 rounded-full bg-light-divider dark:bg-dark-divider p-1 flex items-center justify-start transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-surface dark:bg-dark-on-primary shadow-sm"></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 9. About -->
+      <section aria-labelledby="sec-about-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-light-surface/75 dark:bg-dark-surface/85 backdrop-blur-md border border-light-divider dark:border-dark-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-lavender-container dark:bg-dark-lavender-container text-light-on-lavender-container dark:text-dark-on-lavender-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+          </span>
+          <h2 id="sec-about-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">About</h2>
+        </div>
+
+        <ul class="divide-y divide-light-divider dark:divide-dark-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">App Version</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">My Budget · Offline-First Edition</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">v2.4.0</span>
+          </li>
+
+          <li class="py-gutter-md">
+            <button id="open-privacy-policy-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">policy</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Privacy Policy</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">How your local financial data is protected</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md">
+            <button id="open-terms-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">gavel</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Terms &amp; Conditions</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Usage terms for personal &amp; family budgets</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0">
+            <button id="open-help-btn" type="button" class="w-full text-left flex items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-lg text-light-on-mint-container dark:text-dark-on-mint-container mt-0.5 shrink-0" aria-hidden="true">help</span>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Help &amp; Support</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Guides for OCR scanning, SMS tracking &amp; backups</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- 06 Center FAB Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
+      <div class="h-[68px] rounded-t-2xl bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-lg border-t border-light-divider dark:border-dark-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
+        <!-- 1. Home -->
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Shopping -->
+        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+        </a>
+
+        <!-- 3. Center Add Spend FAB -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-surface dark:border-dark-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Prices -->
+        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
+        </a>
+
+        <!-- 5. Setting (Active) -->
+        <a href="Settings.html" aria-current="page" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary dark:text-dark-primary transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Confirmation Dialog: Budget Reset -->
+  <div id="confirm-reset-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-reset-title" hidden class="overflow-y-auto fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 backdrop-blur-sm p-gutter-md">
+    <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[358px] rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error">Confirm Action</span>
+          <h2 id="confirm-reset-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Reset Monthly Budget?</h2>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-light-pink-container dark:bg-dark-pink-container text-light-on-pink-container dark:text-dark-on-pink-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+        </span>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        This resets your December 2026 monthly cap and category allocations to defaults.
+      </p>
+      <div class="rounded-xl bg-light-mint-container/70 dark:bg-dark-mint-container/60 border border-light-divider dark:border-dark-divider px-gutter-md py-gutter-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container dark:text-dark-on-mint-container text-pretty">
+          Important: Resetting a monthly budget will NEVER delete your transaction history.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-reset-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Cancel</span>
+        </button>
+        <button id="confirm-reset-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-lg bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-sm">
+          <span data-design-text-token="label-sm">Reset Budget</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog: Restore Data -->
+  <div id="confirm-restore-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-restore-title" hidden class="overflow-y-auto fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 backdrop-blur-sm p-gutter-md">
+    <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[358px] rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-warning-container dark:text-dark-on-warning-container">Confirm Restore</span>
+          <h2 id="confirm-restore-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Restore Saved Backup?</h2>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings_backup_restore</span>
+        </span>
+      </div>
+      <p id="restore-preview-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        Restoring from your saved local backup will replace current app data with the backup snapshot.
+      </p>
+      <div id="restore-preview-summary" class="rounded-xl bg-light-background dark:bg-dark-background border border-light-divider dark:border-dark-divider px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden"></div>
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-restore-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Cancel</span>
+        </button>
+        <button id="confirm-restore-btn" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">Restore Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Sharing Modal -->
+  <div id="qr-share-modal" role="dialog" aria-modal="true" aria-labelledby="qr-share-title" hidden class="overflow-y-auto fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 backdrop-blur-sm p-gutter-md">
+    <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[358px] rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Family Budget</span>
+          <h2 id="qr-share-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Share Selected Budget</h2>
+        </div>
+        <button id="close-qr-btn" type="button" aria-label="Close QR sharing" class="w-9 h-9 rounded-full bg-light-background dark:bg-dark-background border border-light-divider dark:border-dark-divider text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Scoped QR Preview Box -->
+      <div class="mx-auto p-gutter-lg rounded-2xl bg-light-surface border border-light-divider shadow-sm flex flex-col items-center gap-gutter-sm">
+        <svg width="132" height="132" viewBox="0 0 11 11" shape-rendering="crispEdges" role="img" aria-label="QR code for Household Shared Budget">
+          <rect width="11" height="11" fill="#FFFFFF"></rect>
+          <rect x="0" y="0" width="3" height="3" fill="#2E3B4E"></rect>
+          <rect x="8" y="0" width="3" height="3" fill="#2E3B4E"></rect>
+          <rect x="0" y="8" width="3" height="3" fill="#2E3B4E"></rect>
+          <rect x="1" y="1" width="1" height="1" fill="#FFFFFF"></rect>
+          <rect x="9" y="1" width="1" height="1" fill="#FFFFFF"></rect>
+          <rect x="1" y="9" width="1" height="1" fill="#FFFFFF"></rect>
+          <rect x="4" y="0" width="1" height="1" fill="#2F7D5B"></rect>
+          <rect x="6" y="1" width="1" height="1" fill="#2E3B4E"></rect>
+          <rect x="4" y="3" width="2" height="1" fill="#2E3B4E"></rect>
+          <rect x="0" y="4" width="2" height="1" fill="#2E3B4E"></rect>
+          <rect x="3" y="5" width="2" height="2" fill="#2F7D5B"></rect>
+          <rect x="6" y="4" width="2" height="1" fill="#2E3B4E"></rect>
+          <rect x="9" y="5" width="2" height="2" fill="#2E3B4E"></rect>
+          <rect x="4" y="8" width="2" height="1" fill="#2E3B4E"></rect>
+          <rect x="7" y="7" width="2" height="2" fill="#2F7D5B"></rect>
+          <rect x="9" y="9" width="2" height="2" fill="#2E3B4E"></rect>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Household Shared Budget · MVR</span>
+      </div>
+
+      <div class="rounded-xl bg-light-mint-container/70 dark:bg-dark-mint-container/60 border border-light-divider dark:border-dark-divider px-gutter-md py-gutter-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container dark:text-dark-on-mint-container text-pretty">
+          Important: QR sharing shares only the selected budget—never private bank accounts or personal financial information.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Utility Sheet Modal (Budget History, Bill Categories, Export, Import, Permissions, Legal/Help) -->
+  <div id="info-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="info-sheet-title" hidden class="overflow-y-auto fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/40 backdrop-blur-sm p-gutter-md">
+    <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[358px] rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="info-sheet-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Settings</span>
+          <h2 id="info-sheet-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Details</h2>
+        </div>
+        <button id="close-info-sheet-btn" type="button" aria-label="Close details" class="w-9 h-9 rounded-full bg-light-background dark:bg-dark-background border border-light-divider dark:border-dark-divider text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="info-sheet-body" class="flex flex-col gap-gutter-sm"></div>
+      <button id="info-sheet-done-btn" type="button" class="min-h-[44px] w-full rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+        <span data-design-text-token="label-sm">Done</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="settings-toast" role="status" aria-live="polite" hidden class="fixed bottom-[84px] left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-[calc(100%-32px)] rounded-xl bg-light-on-surface dark:bg-dark-surface text-light-surface dark:text-dark-on-surface border border-light-divider dark:border-dark-divider px-gutter-lg py-gutter-md shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-lg text-light-mint-container dark:text-dark-primary shrink-0" aria-hidden="true">check_circle</span>
+    <span id="settings-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm">Setting saved</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mybudget_settings_v1';
+      const LEGACY_KEY = 'my_budget_app_settings_v1';
+      const MODE_KEY = 'mybudget_active_mode_v1';
+      const MB_KEY = 'mybudget_monthly_budget_v1';
+      let state = {
+        currency: 'MVR',
+        language: 'en',
+        dateFormat: 'DD/MM/YYYY',
+        monthStart: '1',
+        darkMode: false,
+        spendingAlerts: true,
+        defaultAccount: 'bml',
+        billReminders: true,
+        paymentNotifs: true,
+        workspaceMode: 'personal',
+        familySharing: true,
+        appLock: true,
+        biometric: true,
+        maskBalances: false,
+        notifBills: true,
+        notifBudget: true,
+        notifPayment: true,
+        notifFamily: false
+      };
+
+      const loadState = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+          if (raw) {
+            state = Object.assign(state, JSON.parse(raw));
+          }
+          const sharedMode = localStorage.getItem(MODE_KEY);
+          if (sharedMode === 'family' || sharedMode === 'personal') {
+            state.workspaceMode = sharedMode;
+          }
+        } catch (_) {}
+      };
+      loadState();
+
+      const saveState = () => {
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {};
+          const merged = Object.assign({}, existing, state);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          localStorage.setItem(MODE_KEY, state.workspaceMode === 'family' ? 'family' : 'personal');
+        } catch (_) {}
+      };
+
+      const toastEl = document.getElementById('settings-toast');
+      const toastText = document.getElementById('settings-toast-text');
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        toastText.textContent = message;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 2600);
+      };
+
+      const CURRENCY_LABELS = {
+        MVR: 'MVR (Maldivian Rufiyaa)',
+        USD: 'USD (US Dollar)',
+        EUR: 'EUR (Euro)',
+        GBP: 'GBP (British Pound)',
+        SGD: 'SGD (Singapore Dollar)',
+        AED: 'AED (UAE Dirham)',
+        INR: 'INR (Indian Rupee)',
+        MYR: 'MYR (Malaysian Ringgit)'
+      };
+
+      const currencyPillBtn = document.getElementById('currency-pill-btn');
+      const currencyEditSelect = document.getElementById('currency-edit-select');
+      const currencyCustomInput = document.getElementById('currency-custom-input');
+      const currencySubtitle = document.getElementById('currency-subtitle');
+
+      const applyCurrencyDisplay = (rawCode) => {
+        const code = String(rawCode || 'MVR').trim().toUpperCase() || 'MVR';
+        state.currency = code;
+        if (currencyPillBtn) currencyPillBtn.textContent = code;
+        if (currencySubtitle) {
+          currencySubtitle.textContent = CURRENCY_LABELS[code] || (code + ' (Custom currency)');
+        }
+      };
+
+      const closeCurrencyEditors = () => {
+        if (currencyEditSelect) currencyEditSelect.hidden = true;
+        if (currencyCustomInput) currencyCustomInput.hidden = true;
+        if (currencyPillBtn) currencyPillBtn.hidden = false;
+      };
+
+      if (currencyPillBtn && currencyEditSelect && currencyCustomInput) {
+        applyCurrencyDisplay(state.currency);
+        let switchingToCustom = false;
+
+        currencyPillBtn.addEventListener('click', () => {
+          const currentCode = String(state.currency || 'MVR').trim().toUpperCase() || 'MVR';
+          const hasOption = Array.from(currencyEditSelect.options).some((opt) => opt.value === currentCode);
+          currencyEditSelect.value = hasOption ? currentCode : '__custom__';
+          currencyPillBtn.hidden = true;
+          currencyCustomInput.hidden = true;
+          currencyEditSelect.hidden = false;
+          currencyEditSelect.focus();
+        });
+
+        currencyEditSelect.addEventListener('change', () => {
+          if (currencyEditSelect.value === '__custom__') {
+            switchingToCustom = true;
+            currencyEditSelect.hidden = true;
+            currencyCustomInput.value = CURRENCY_LABELS[state.currency] ? '' : (state.currency || '');
+            currencyCustomInput.hidden = false;
+            currencyCustomInput.focus();
+            currencyCustomInput.select();
+            setTimeout(() => { switchingToCustom = false; }, 0);
+            return;
+          }
+          applyCurrencyDisplay(currencyEditSelect.value);
+          saveState();
+          closeCurrencyEditors();
+          showToast('Currency updated');
+        });
+
+        currencyEditSelect.addEventListener('blur', () => {
+          if (!switchingToCustom && currencyCustomInput.hidden) {
+            closeCurrencyEditors();
+          }
+        });
+
+        const commitCustomCurrency = () => {
+          const cleaned = currencyCustomInput.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 5);
+          if (cleaned) {
+            const changed = cleaned !== state.currency;
+            applyCurrencyDisplay(cleaned);
+            saveState();
+            if (changed) showToast('Currency updated');
+          }
+          closeCurrencyEditors();
+        };
+
+        currencyCustomInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitCustomCurrency();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            closeCurrencyEditors();
+          }
+        });
+
+        currencyCustomInput.addEventListener('blur', () => {
+          if (!currencyCustomInput.hidden) {
+            commitCustomCurrency();
+          }
+        });
+      }
+
+      const applySwitchVisual = (btn, checked) => {
+        btn.setAttribute('aria-checked', String(checked));
+        const knob = btn.querySelector('span');
+        if (checked) {
+          btn.classList.remove('bg-light-divider', 'dark:bg-dark-divider', 'justify-start');
+          btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'justify-end');
+          if (knob) {
+            knob.classList.remove('bg-light-surface');
+            knob.classList.add('bg-light-on-primary');
+          }
+        } else {
+          btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'justify-end');
+          btn.classList.add('bg-light-divider', 'dark:bg-dark-divider', 'justify-start');
+          if (knob) {
+            knob.classList.remove('bg-light-on-primary');
+            knob.classList.add('bg-light-surface');
+          }
+        }
+      };
+
+      const applyDarkMode = (enabled) => {
+        document.documentElement.classList.toggle('dark', enabled);
+        const desc = document.getElementById('theme-mode-desc');
+        if (desc) {
+          desc.textContent = enabled ? 'Deep Teal Dark theme active' : 'Soft Pastel Light theme active';
+        }
+      };
+
+      const applyWorkspaceMode = (mode) => {
+        const personalBtn = document.getElementById('mode-personal-btn');
+        const familyBtn = document.getElementById('mode-family-btn');
+        const desc = document.getElementById('mode-status-desc');
+        const isFamily = mode === 'family';
+        if (isFamily) {
+          familyBtn.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+          personalBtn.className = 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+          desc.textContent = 'Active workspace: Family';
+        } else {
+          personalBtn.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+          familyBtn.className = 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+          desc.textContent = 'Active workspace: Personal';
+        }
+      };
+
+      const formatDayOrdinal = (dayNum) => {
+        const d = parseInt(dayNum, 10);
+        if (isNaN(d) || d < 1 || d > 31) return '1st';
+        const mod100 = d % 100;
+        if (mod100 >= 11 && mod100 <= 13) return d + 'th';
+        const mod10 = d % 10;
+        if (mod10 === 1) return d + 'st';
+        if (mod10 === 2) return d + 'nd';
+        if (mod10 === 3) return d + 'rd';
+        return d + 'th';
+      };
+
+      const monthStartSelect = document.getElementById('setting-month-start');
+      const monthStartWrap = document.getElementById('month-start-select-wrap');
+      const monthStartCustomInput = document.getElementById('month-start-custom-input');
+
+      if (monthStartSelect && monthStartWrap && monthStartCustomInput) {
+        const populateMonthStartOptions = () => {
+          monthStartSelect.innerHTML = '';
+          for (let d = 1; d <= 31; d++) {
+            const opt = document.createElement('option');
+            opt.value = String(d);
+            opt.textContent = formatDayOrdinal(d);
+            monthStartSelect.appendChild(opt);
+          }
+          const customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          customOpt.textContent = 'Custom...';
+          monthStartSelect.appendChild(customOpt);
+        };
+
+        populateMonthStartOptions();
+        const savedDay = Math.min(31, Math.max(1, parseInt(state.monthStart, 10) || 1));
+        state.monthStart = String(savedDay);
+        monthStartSelect.value = state.monthStart;
+
+        const closeMonthStartCustom = () => {
+          monthStartCustomInput.hidden = true;
+          monthStartWrap.hidden = false;
+          monthStartSelect.value = state.monthStart;
+        };
+
+        const commitMonthStartCustom = () => {
+          const parsed = parseInt(monthStartCustomInput.value, 10);
+          if (!isNaN(parsed)) {
+            const clamped = Math.min(31, Math.max(1, parsed));
+            const nextVal = String(clamped);
+            const changed = nextVal !== state.monthStart;
+            state.monthStart = nextVal;
+            saveState();
+            if (changed) showToast('Preference updated');
+          }
+          closeMonthStartCustom();
+        };
+
+        monthStartSelect.addEventListener('change', () => {
+          if (monthStartSelect.value === '__custom__') {
+            monthStartWrap.hidden = true;
+            monthStartCustomInput.value = state.monthStart;
+            monthStartCustomInput.hidden = false;
+            monthStartCustomInput.focus();
+            monthStartCustomInput.select();
+            return;
+          }
+          state.monthStart = monthStartSelect.value;
+          saveState();
+          showToast('Preference updated');
+        });
+
+        monthStartCustomInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitMonthStartCustom();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            closeMonthStartCustom();
+          }
+        });
+
+        monthStartCustomInput.addEventListener('blur', () => {
+          if (!monthStartCustomInput.hidden) {
+            commitMonthStartCustom();
+          }
+        });
+      }
+
+      // Initialize selects
+      document.querySelectorAll('select[data-setting-key]').forEach((sel) => {
+        const key = sel.getAttribute('data-setting-key');
+        if (key === 'monthStart') return;
+        if (state[key] !== undefined) sel.value = state[key];
+        sel.addEventListener('change', () => {
+          state[key] = sel.value;
+          saveState();
+          if (key === 'language' && window.myBudgetApplyLanguage) {
+            window.myBudgetApplyLanguage(state.language);
+          }
+          showToast('Preference updated');
+        });
+      });
+
+      // Initialize switches
+      document.querySelectorAll('button.setting-switch[data-setting-key]').forEach((btn) => {
+        const key = btn.getAttribute('data-setting-key');
+        applySwitchVisual(btn, Boolean(state[key]));
+        btn.addEventListener('click', () => {
+          state[key] = !Boolean(state[key]);
+          applySwitchVisual(btn, state[key]);
+          saveState();
+          showToast('Preference updated');
+        });
+      });
+
+      // Dark mode switch
+      const darkBtn = document.getElementById('toggle-dark-mode');
+      applySwitchVisual(darkBtn, Boolean(state.darkMode));
+      applyDarkMode(Boolean(state.darkMode));
+      darkBtn.addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        applySwitchVisual(darkBtn, state.darkMode);
+        applyDarkMode(state.darkMode);
+        saveState();
+        showToast(state.darkMode ? 'Dark mode enabled' : 'Light mode enabled');
+      });
+
+      // Workspace mode toggle
+      applyWorkspaceMode(state.workspaceMode);
+      document.getElementById('mode-personal-btn').addEventListener('click', () => {
+        state.workspaceMode = 'personal';
+        applyWorkspaceMode('personal');
+        saveState();
+        showToast('Switched to Personal mode');
+      });
+      document.getElementById('mode-family-btn').addEventListener('click', () => {
+        state.workspaceMode = 'family';
+        applyWorkspaceMode('family');
+        saveState();
+        showToast('Switched to Family mode');
+      });
+
+      // Modal helpers with popstate (Android Back), Escape, and focus restoration
+      const allModals = [
+        document.getElementById('confirm-reset-modal'),
+        document.getElementById('confirm-restore-modal'),
+        document.getElementById('qr-share-modal'),
+        document.getElementById('info-sheet-modal')
+      ];
+      let lastTriggerEl = null;
+      let modalHistoryPushed = false;
+
+      const isAnyModalOpen = () => allModals.some((m) => m && !m.hidden);
+
+      const closeAllModals = (fromPopstate) => {
+        const wasOpen = isAnyModalOpen();
+        allModals.forEach((m) => { if (m) m.hidden = true; });
+        if (wasOpen && modalHistoryPushed) {
+          modalHistoryPushed = false;
+          if (!fromPopstate && window.history.state && window.history.state.settingsModal) {
+            window.history.back();
+          }
+        }
+        if (wasOpen && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          const el = lastTriggerEl;
+          lastTriggerEl = null;
+          setTimeout(() => { try { el.focus(); } catch (_) {} }, 0);
+        }
+      };
+
+      const openModal = (modalEl, triggerEl) => {
+        if (!modalEl) return;
+        allModals.forEach((m) => { if (m) m.hidden = true; });
+        lastTriggerEl = triggerEl || document.activeElement;
+        modalEl.hidden = false;
+        if (!modalHistoryPushed) {
+          try {
+            window.history.pushState({ settingsModal: true }, '');
+            modalHistoryPushed = true;
+          } catch (_) {}
+        }
+        const focusTarget = modalEl.querySelector('button, [href], input, select, [tabindex]:not([tabindex="-1"])');
+        if (focusTarget) setTimeout(() => { try { focusTarget.focus(); } catch (_) {} }, 0);
+      };
+
+      allModals.forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeAllModals(false);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isAnyModalOpen()) closeAllModals(false);
+      });
+      window.addEventListener('popstate', () => {
+        if (isAnyModalOpen()) closeAllModals(true);
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY || e.key === MODE_KEY) {
+          loadState();
+          applyWorkspaceMode(state.workspaceMode);
+          applyDarkMode(Boolean(state.darkMode));
+          applySwitchVisual(darkBtn, Boolean(state.darkMode));
+        }
+      });
+
+      // Reset budget confirmation (resets monthly budget cap & spent counter, NEVER deletes mybudget_transactions_v1)
+      let isResettingBudget = false;
+      document.getElementById('open-reset-budget-btn').addEventListener('click', (e) => {
+        openModal(document.getElementById('confirm-reset-modal'), e.currentTarget);
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => closeAllModals(false));
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        if (isResettingBudget) return;
+        isResettingBudget = true;
+        const btn = document.getElementById('confirm-reset-btn');
+        btn.disabled = true;
+        try {
+          const existingMb = JSON.parse(localStorage.getItem(MB_KEY) || 'null') || {};
+          const existingSettings = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {};
+          const nowD = new Date();
+          const curMonthKey = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}`;
+          const prevMonthKey = existingMb.monthKey || existingMb.month || curMonthKey;
+          const nextHistory = (existingMb.history && typeof existingMb.history === 'object')
+            ? Object.assign({}, existingMb.history)
+            : {};
+          if (/^\d{4}-\d{2}$/.test(prevMonthKey)) {
+            nextHistory[prevMonthKey] = {
+              budgetLimitLaari: Number(existingMb.budgetLimitLaari) || Math.round((Number(existingSettings.monthlyLimitMvr) || 0) * 100),
+              fundedLaari: Number(existingMb.fundedLaari) || 0,
+              spentLaari: Number(existingMb.spentLaari) || 0,
+              returnedLaari: Number(existingMb.returnedLaari) || 0,
+              closedAt: new Date().toISOString(),
+            };
+          }
+          const preservedLimitLaari = (typeof existingMb.budgetLimitLaari === 'number' && existingMb.budgetLimitLaari > 0)
+            ? existingMb.budgetLimitLaari
+            : (typeof existingSettings.budgetLimitLaari === 'number' && existingSettings.budgetLimitLaari > 0
+              ? existingSettings.budgetLimitLaari
+              : (typeof existingSettings.monthlyLimitMvr === 'number' && existingSettings.monthlyLimitMvr > 0
+                ? Math.round(existingSettings.monthlyLimitMvr * 100)
+                : 0));
+          const nextMb = Object.assign({}, existingMb, {
+            monthKey: curMonthKey,
+            month: curMonthKey,
+            budgetLimitLaari: preservedLimitLaari,
+            spentLaari: 0,
+            fundedLaari: prevMonthKey === curMonthKey ? (Number(existingMb.fundedLaari) || 0) : 0,
+            returnedLaari: prevMonthKey === curMonthKey ? (Number(existingMb.returnedLaari) || 0) : 0,
+            history: nextHistory,
+            resetAt: new Date().toISOString()
+          });
+          localStorage.setItem(MB_KEY, JSON.stringify(nextMb));
+          closeAllModals(false);
+          showToast('Monthly budget reset. Previous month history and transactions preserved.');
+        } catch (err) {
+          console.error('Budget reset failed:', err);
+          showToast('Unable to reset budget. Storage may be full or unavailable.');
+        } finally {
+          isResettingBudget = false;
+          btn.disabled = false;
+        }
+      });
+
+      // Complete Backup & Restore Engine (all mybudget_* keys, atomic rollback, duplicate prevention)
+      const BACKUP_SNAPSHOT_KEY = 'mybudget_last_backup_v1';
+      const KNOWN_BACKUP_KEYS = [
+        'mybudget_accounts_v2',
+        'mybudget_savings_goals_v1',
+        'mybudget_active_mode_v1',
+        'mybudget_archived_transactions_v1',
+        'mybudget_device_id_v1',
+        'mybudget_family_state_v1',
+        'mybudget_monthly_budget_v1',
+        'mybudget_pended_bills_v1',
+        'mybudget_planned_items_v1',
+        'mybudget_planned_next_month_v1',
+        'mybudget_prices_v1',
+        'mybudget_receipt_hashes_v1',
+        'mybudget_settings_v1',
+        'mybudget_shopping_v1',
+        'mybudget_transactions_v1',
+        'mybudget_utilities_state_v1',
+        'mybudget_utility_sms_enabled_v1'
+      ];
+
+      const collectBackupKeys = () => {
+        const keySet = new Set(KNOWN_BACKUP_KEYS);
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY) {
+              keySet.add(k);
+            }
+          }
+        } catch (_) {}
+        return Array.from(keySet);
+      };
+
+      const buildBackupPackage = () => {
+        const keysData = {};
+        collectBackupKeys().forEach((k) => {
+          try {
+            const raw = localStorage.getItem(k);
+            if (raw !== null) {
+              try {
+                keysData[k] = JSON.parse(raw);
+              } catch (_) {
+                keysData[k] = raw;
+              }
+            }
+          } catch (_) {}
+        });
+        return {
+          app: 'MY_BUDGET',
+          formatVersion: '2.0.0',
+          exportedAt: new Date().toISOString(),
+          keys: keysData
+        };
+      };
+
+      const dedupeTransactionsList = (list) => {
+        if (!Array.isArray(list)) return { list: [], duplicatesRemoved: 0 };
+        const seen = new Set();
+        const result = [];
+        let duplicatesRemoved = 0;
+        list.forEach((tx) => {
+          if (!tx || typeof tx !== 'object') return;
+          const sig = tx.id
+            ? 'id:' + String(tx.id)
+            : 'sig:' + [tx.date || '', tx.amountLaari ?? tx.amount ?? '', tx.type || '', tx.merchant || tx.title || tx.note || '', tx.accountId || ''].join('|');
+          if (seen.has(sig)) {
+            duplicatesRemoved++;
+            return;
+          }
+          seen.add(sig);
+          result.push(tx);
+        });
+        return { list: result, duplicatesRemoved };
+      };
+
+      const validateBackupPackage = (input) => {
+        let pkg = input;
+        if (typeof input === 'string') {
+          try {
+            pkg = JSON.parse(input);
+          } catch (e) {
+            return { ok: false, error: 'Invalid JSON syntax: ' + e.message };
+          }
+        }
+        if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) {
+          return { ok: false, error: 'Backup file must be a JSON object.' };
+        }
+        if (pkg.app !== 'MY_BUDGET') {
+          return { ok: false, error: 'Unrecognized backup: missing MY_BUDGET header.' };
+        }
+        if (!pkg.formatVersion || typeof pkg.formatVersion !== 'string') {
+          return { ok: false, error: 'Backup is missing formatVersion.' };
+        }
+        if (!pkg.keys || typeof pkg.keys !== 'object' || Array.isArray(pkg.keys)) {
+          return { ok: false, error: 'Backup is missing keys payload.' };
+        }
+        const arrayKeys = [
+          'mybudget_transactions_v1',
+          'mybudget_archived_transactions_v1',
+          'mybudget_accounts_v2',
+          'mybudget_savings_goals_v1',
+          'mybudget_shopping_v1',
+          'mybudget_prices_v1',
+          'mybudget_planned_items_v1',
+          'mybudget_pended_bills_v1'
+        ];
+        for (let i = 0; i < arrayKeys.length; i++) {
+          const ak = arrayKeys[i];
+          if (pkg.keys[ak] !== undefined && !Array.isArray(pkg.keys[ak])) {
+            return { ok: false, error: 'Corrupted backup: ' + ak + ' must be a list.' };
+          }
+        }
+        const txDedup = dedupeTransactionsList(pkg.keys.mybudget_transactions_v1 || []);
+        const archDedup = dedupeTransactionsList(pkg.keys.mybudget_archived_transactions_v1 || []);
+        const accountsCount = Array.isArray(pkg.keys.mybudget_accounts_v2) ? pkg.keys.mybudget_accounts_v2.length : 0;
+        const goalsCount = Array.isArray(pkg.keys.mybudget_savings_goals_v1) ? pkg.keys.mybudget_savings_goals_v1.length : 0;
+        const keyNames = Object.keys(pkg.keys).filter((k) => k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY);
+        if (keyNames.length === 0) {
+          return { ok: false, error: 'Backup contains no MY BUDGET data keys.' };
+        }
+        return {
+          ok: true,
+          pkg,
+          summary: {
+            exportedAt: pkg.exportedAt || 'Unknown date',
+            formatVersion: pkg.formatVersion,
+            keyCount: keyNames.length,
+            txCount: txDedup.list.length,
+            archCount: archDedup.list.length,
+            accountsCount,
+            goalsCount,
+            duplicatesRemoved: txDedup.duplicatesRemoved + archDedup.duplicatesRemoved
+          }
+        };
+      };
+
+      const captureStorageSnapshot = () => {
+        const snap = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY) {
+            snap[k] = localStorage.getItem(k);
+          }
+        }
+        return snap;
+      };
+
+      const restoreStorageSnapshot = (snap) => {
+        const currentKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY) {
+            currentKeys.push(k);
+          }
+        }
+        currentKeys.forEach((k) => {
+          if (!(k in snap)) localStorage.removeItem(k);
+        });
+        Object.keys(snap).forEach((k) => {
+          if (snap[k] === null || snap[k] === undefined) {
+            localStorage.removeItem(k);
+          } else {
+            localStorage.setItem(k, snap[k]);
+          }
+        });
+      };
+
+      const restoreBackupPackage = (input) => {
+        const check = validateBackupPackage(input);
+        if (!check.ok) return check;
+        const snap = captureStorageSnapshot();
+        try {
+          const keysObj = check.pkg.keys;
+          const incomingKeys = Object.keys(keysObj).filter((k) => k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY);
+          // Clear existing mybudget_* keys (except snapshot) so removed/stale keys don't linger
+          Object.keys(snap).forEach((k) => {
+            if (!incomingKeys.includes(k)) {
+              localStorage.removeItem(k);
+            }
+          });
+          incomingKeys.forEach((k) => {
+            let val = keysObj[k];
+            if (k === 'mybudget_transactions_v1' || k === 'mybudget_archived_transactions_v1') {
+              val = dedupeTransactionsList(val).list;
+            }
+            const serialized = typeof val === 'string' ? val : JSON.stringify(val);
+            localStorage.setItem(k, serialized);
+          });
+          loadState();
+          applyWorkspaceMode(state.workspaceMode);
+          applyDarkMode(Boolean(state.darkMode));
+          applySwitchVisual(darkBtn, Boolean(state.darkMode));
+          if (typeof updateStorageUsage === 'function') updateStorageUsage();
+          return { ok: true, summary: check.summary };
+        } catch (err) {
+          try {
+            restoreStorageSnapshot(snap);
+          } catch (_) {}
+          return { ok: false, error: 'Restore failed and was rolled back: ' + (err && err.message ? err.message : 'Storage error') };
+        }
+      };
+
+      const formatBackupTimestamp = (iso) => {
+        if (!iso) return 'No local backup yet';
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return 'Saved locally';
+          return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        } catch (_) {
+          return iso;
+        }
+      };
+
+      const refreshLastBackupLabel = () => {
+        const lbl = document.getElementById('last-backup-label');
+        if (!lbl) return;
+        try {
+          const raw = localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+          if (!raw) {
+            lbl.textContent = 'No local backup yet';
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          lbl.textContent = 'Last backup: ' + formatBackupTimestamp(parsed && parsed.exportedAt);
+        } catch (_) {
+          lbl.textContent = 'No local backup yet';
+        }
+      };
+      refreshLastBackupLabel();
+
+      // Restore data confirmation
+      document.getElementById('open-restore-btn').addEventListener('click', (e) => {
+        const previewEl = document.getElementById('restore-preview-text');
+        const summaryEl = document.getElementById('restore-preview-summary');
+        const confirmBtn = document.getElementById('confirm-restore-btn');
+        try {
+          const raw = localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+          const check = raw ? validateBackupPackage(raw) : { ok: false };
+          if (check.ok) {
+            previewEl.textContent = 'Restoring from ' + formatBackupTimestamp(check.summary.exportedAt) + ' will replace current app data with the saved backup.';
+            summaryEl.textContent = check.summary.keyCount + ' storage keys · ' + check.summary.accountsCount + ' accounts · ' + check.summary.txCount + ' transactions · ' + check.summary.goalsCount + ' savings goals';
+            summaryEl.classList.remove('hidden');
+            confirmBtn.disabled = false;
+          } else {
+            previewEl.textContent = 'No valid local backup found yet. Tap Back Up first or use Import Data to restore a JSON backup.';
+            summaryEl.classList.add('hidden');
+            confirmBtn.disabled = true;
+          }
+        } catch (_) {
+          confirmBtn.disabled = true;
+        }
+        openModal(document.getElementById('confirm-restore-modal'), e.currentTarget);
+      });
+      document.getElementById('cancel-restore-btn').addEventListener('click', () => closeAllModals(false));
+      document.getElementById('confirm-restore-btn').addEventListener('click', () => {
+        try {
+          const raw = localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+          const res = restoreBackupPackage(raw);
+          if (!res.ok) {
+            showToast(res.error || 'Restore failed');
+            return;
+          }
+          closeAllModals(false);
+          showToast('Backup restored (' + res.summary.txCount + ' transactions, ' + res.summary.accountsCount + ' accounts)');
+        } catch (err) {
+          showToast('Restore failed');
+        }
+      });
+
+      // Backup action
+      document.getElementById('run-backup-btn').addEventListener('click', () => {
+        try {
+          const pkg = buildBackupPackage();
+          localStorage.setItem(BACKUP_SNAPSHOT_KEY, JSON.stringify(pkg));
+          refreshLastBackupLabel();
+          showToast('Local backup saved (' + Object.keys(pkg.keys).length + ' keys)');
+        } catch (err) {
+          showToast('Backup failed: storage full or unavailable');
+        }
+      });
+
+      // QR share modal
+      document.getElementById('open-qr-share-btn').addEventListener('click', (e) => {
+        openModal(document.getElementById('qr-share-modal'), e.currentTarget);
+      });
+      document.getElementById('close-qr-btn').addEventListener('click', () => closeAllModals(false));
+
+      // Info sheet helper
+      const openInfoSheet = (eyebrow, title, rows, triggerEl, options) => {
+        document.getElementById('info-sheet-eyebrow').textContent = eyebrow;
+        document.getElementById('info-sheet-title').textContent = title;
+        const body = document.getElementById('info-sheet-body');
+        body.className = 'flex flex-col gap-gutter-sm modal-body-responsive';
+        body.innerHTML = '';
+        if (options && typeof options.onBack === 'function') {
+          const backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.className = 'self-start inline-flex items-center gap-1 text-light-primary dark:text-dark-primary font-label text-label-sm py-1 mb-1 cursor-pointer active:scale-95 transition-transform';
+          backBtn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span><span>Back to Budget History</span>';
+          backBtn.addEventListener('click', options.onBack);
+          body.appendChild(backBtn);
+        }
+        rows.forEach((row) => {
+          const isClickable = typeof row.onClick === 'function';
+          const box = document.createElement(isClickable ? 'button' : 'div');
+          if (isClickable) {
+            box.type = 'button';
+            box.className = 'w-full text-left rounded-xl border border-light-divider dark:border-dark-divider bg-light-background dark:bg-dark-background px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer transition-transform duration-button-press ease-button-press active:scale-[0.99] hover:border-light-primary/50';
+            box.addEventListener('click', row.onClick);
+          } else {
+            box.className = 'rounded-xl border border-light-divider dark:border-dark-divider bg-light-background dark:bg-dark-background px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm';
+          }
+          const left = document.createElement('div');
+          left.className = 'flex flex-col gap-gutter-xs min-w-0';
+          const t = document.createElement('span');
+          t.setAttribute('data-design-text-token', 'body-md');
+          t.className = 'font-body text-body-md text-light-on-surface dark:text-dark-on-surface';
+          t.textContent = row.label;
+          const s = document.createElement('span');
+          s.setAttribute('data-design-text-token', 'body-sm');
+          s.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          s.textContent = row.sub;
+          left.appendChild(t);
+          left.appendChild(s);
+          box.appendChild(left);
+          if (row.value || isClickable) {
+            const right = document.createElement('div');
+            right.className = 'flex items-center gap-1 shrink-0';
+            if (row.value) {
+              const v = document.createElement('span');
+              v.setAttribute('data-design-text-token', 'label-sm');
+              v.className = 'font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums shrink-0';
+              v.textContent = row.value;
+              right.appendChild(v);
+            }
+            if (isClickable) {
+              const chev = document.createElement('span');
+              chev.className = 'material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0';
+              chev.setAttribute('aria-hidden', 'true');
+              chev.textContent = 'chevron_right';
+              right.appendChild(chev);
+            }
+            box.appendChild(right);
+          }
+          body.appendChild(box);
+        });
+        openModal(document.getElementById('info-sheet-modal'), triggerEl);
+      };
+
+      document.getElementById('close-info-sheet-btn').addEventListener('click', () => closeAllModals(false));
+      document.getElementById('info-sheet-done-btn').addEventListener('click', () => closeAllModals(false));
+
+      const BUDGET_HISTORY_MONTHS = [];
+
+      const openBudgetMonthDetail = (monthItem, triggerEl) => {
+        const cur = state.currency || 'MVR';
+        const rows = [
+          {
+            label: 'Monthly Summary',
+            sub: monthItem.spent + ' / ' + monthItem.limit + ' ' + cur + ' spent · ' + monthItem.remaining + ' ' + cur + ' left',
+            value: monthItem.pct
+          }
+        ].concat(
+          monthItem.entries.map((entry) => ({
+            label: entry.label,
+            sub: entry.sub,
+            value: entry.value + ' ' + cur
+          }))
+        );
+        openInfoSheet('Budget History', monthItem.label, rows, triggerEl, {
+          onBack: () => openBudgetHistoryList(triggerEl)
+        });
+      };
+
+      const openBudgetHistoryList = (triggerEl) => {
+        const cur = state.currency || 'MVR';
+        const rows = BUDGET_HISTORY_MONTHS.map((m) => ({
+          label: m.label,
+          sub: m.spent + ' / ' + m.limit + ' ' + cur + ' spent',
+          value: m.pct,
+          onClick: () => openBudgetMonthDetail(m, triggerEl)
+        }));
+        openInfoSheet('Budget Settings', 'Budget History', rows, triggerEl);
+      };
+
+      document.getElementById('open-budget-history-btn').addEventListener('click', (e) => {
+        openBudgetHistoryList(e.currentTarget);
+      });
+
+      document.getElementById('open-bill-categories-btn').addEventListener('click', (e) => {
+        openInfoSheet('Bills & Payments', 'Bill Categories', [
+          { label: 'Electricity & Water', sub: 'STELCO, MWSC', value: 'Active' },
+          { label: 'Telecom & Fiber', sub: 'Dhiraagu, Ooredoo', value: 'Active' },
+          { label: 'Rent & Maintenance', sub: 'Monthly housing', value: 'Active' }
+        ], e.currentTarget);
+      });
+
+      const copyTextWithFallback = (text, textareaEl, label) => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(label + ' copied to clipboard');
+          }).catch(() => {
+            if (textareaEl) {
+              textareaEl.focus();
+              textareaEl.select();
+              try { document.execCommand('copy'); showToast(label + ' copied'); } catch (_) { showToast('Select & copy from box'); }
+            }
+          });
+        } else if (textareaEl) {
+          textareaEl.focus();
+          textareaEl.select();
+          try { document.execCommand('copy'); showToast(label + ' copied'); } catch (_) { showToast('Select & copy from box'); }
+        }
+      };
+
+      document.getElementById('open-export-btn').addEventListener('click', (e) => {
+        const pkg = buildBackupPackage();
+        const jsonStr = JSON.stringify(pkg, null, 2);
+        const txList = Array.isArray(pkg.keys.mybudget_transactions_v1) ? pkg.keys.mybudget_transactions_v1 : [];
+        const accList = Array.isArray(pkg.keys.mybudget_accounts_v2) ? pkg.keys.mybudget_accounts_v2 : [];
+        const goalList = Array.isArray(pkg.keys.mybudget_savings_goals_v1) ? pkg.keys.mybudget_savings_goals_v1 : [];
+        const keyCount = Object.keys(pkg.keys).length;
+
+        openInfoSheet('Data Management', 'Export Backup Package', [
+          { label: 'Format & Timestamp', sub: 'v' + pkg.formatVersion + ' · ' + formatBackupTimestamp(pkg.exportedAt), value: keyCount + ' keys' },
+          { label: 'Financial Records', sub: accList.length + ' accounts · ' + txList.length + ' transactions · ' + goalList.length + ' goals', value: 'Ready' }
+        ], e.currentTarget);
+
+        const body = document.getElementById('info-sheet-body');
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col gap-gutter-sm pt-gutter-xs';
+
+        const ta = document.createElement('textarea');
+        ta.id = 'export-json-textarea';
+        ta.readOnly = true;
+        ta.rows = 6;
+        ta.value = jsonStr;
+        ta.setAttribute('aria-label', 'Exported JSON backup package');
+        ta.className = 'w-full rounded-xl border border-light-divider dark:border-dark-divider bg-light-background dark:bg-dark-background p-gutter-sm font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface';
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'grid grid-cols-2 gap-gutter-sm';
+
+        const copyJsonBtn = document.createElement('button');
+        copyJsonBtn.id = 'copy-export-json-btn';
+        copyJsonBtn.type = 'button';
+        copyJsonBtn.className = 'min-h-[40px] px-gutter-sm rounded-lg bg-light-mint-container dark:bg-dark-mint-container text-light-on-mint-container dark:text-dark-on-mint-container font-label text-label-sm';
+        copyJsonBtn.textContent = 'Copy JSON';
+        copyJsonBtn.addEventListener('click', () => copyTextWithFallback(jsonStr, ta, 'JSON backup'));
+
+        const copyCsvBtn = document.createElement('button');
+        copyCsvBtn.id = 'copy-export-csv-btn';
+        copyCsvBtn.type = 'button';
+        copyCsvBtn.className = 'min-h-[40px] px-gutter-sm rounded-lg bg-light-sky-container dark:bg-dark-sky-container text-light-on-sky-container dark:text-dark-on-sky-container font-label text-label-sm';
+        copyCsvBtn.textContent = 'Copy CSV';
+        copyCsvBtn.addEventListener('click', () => {
+          const header = 'id,date,type,category,merchant,amountLaari,accountId,month\n';
+          const rows = txList.map((t) => [
+            JSON.stringify(t.id || ''),
+            JSON.stringify(t.date || ''),
+            JSON.stringify(t.type || ''),
+            JSON.stringify(t.category || ''),
+            JSON.stringify(t.merchant || t.title || t.note || ''),
+            Number(t.amountLaari ?? 0),
+            JSON.stringify(t.accountId || ''),
+            JSON.stringify(t.month || '')
+          ].join(',')).join('\n');
+          copyTextWithFallback(header + rows, null, 'CSV ledger');
+        });
+
+        btnRow.appendChild(copyJsonBtn);
+        btnRow.appendChild(copyCsvBtn);
+        wrap.appendChild(ta);
+        wrap.appendChild(btnRow);
+        body.appendChild(wrap);
+      });
+
+      document.getElementById('open-import-btn').addEventListener('click', (e) => {
+        openInfoSheet('Data Management', 'Import Backup Package', [
+          { label: 'Supported Format', sub: 'MY_BUDGET JSON v2.0.0 backup', value: 'Validated' },
+          { label: 'Safety', sub: 'Duplicate check & atomic rollback on error', value: 'Protected' }
+        ], e.currentTarget);
+
+        const body = document.getElementById('info-sheet-body');
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col gap-gutter-sm pt-gutter-xs';
+
+        const fileInput = document.createElement('input');
+        fileInput.id = 'import-file-input';
+        fileInput.type = 'file';
+        fileInput.accept = '.json,application/json';
+        fileInput.setAttribute('aria-label', 'Choose JSON backup file');
+        fileInput.className = 'w-full text-body-sm font-body text-light-on-surface-variant file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-light-lavender-container file:text-light-on-lavender-container file:font-label file:text-label-sm';
+
+        const ta = document.createElement('textarea');
+        ta.id = 'import-json-textarea';
+        ta.rows = 5;
+        ta.placeholder = 'Paste MY_BUDGET JSON backup here or select a .json file above...';
+        ta.setAttribute('aria-label', 'Paste JSON backup package');
+        ta.className = 'w-full rounded-xl border border-light-divider dark:border-dark-divider bg-light-background dark:bg-dark-background p-gutter-sm font-mono text-[11px] text-light-on-surface dark:text-dark-on-surface';
+
+        const statusBox = document.createElement('div');
+        statusBox.id = 'import-preview-status';
+        statusBox.className = 'rounded-xl border border-light-divider dark:border-dark-divider bg-light-background dark:bg-dark-background px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden';
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'grid grid-cols-2 gap-gutter-sm';
+
+        const validateBtn = document.createElement('button');
+        validateBtn.id = 'import-validate-btn';
+        validateBtn.type = 'button';
+        validateBtn.className = 'min-h-[40px] px-gutter-sm rounded-lg border border-light-divider dark:border-dark-divider bg-light-surface dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+        validateBtn.textContent = 'Preview Backup';
+
+        const applyBtn = document.createElement('button');
+        applyBtn.id = 'import-apply-btn';
+        applyBtn.type = 'button';
+        applyBtn.disabled = true;
+        applyBtn.className = 'min-h-[40px] px-gutter-sm rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm disabled:opacity-50';
+        applyBtn.textContent = 'Confirm Restore';
+
+        let validatedRaw = null;
+        const runPreview = () => {
+          const raw = ta.value.trim();
+          const check = validateBackupPackage(raw);
+          statusBox.classList.remove('hidden');
+          if (!check.ok) {
+            validatedRaw = null;
+            applyBtn.disabled = true;
+            statusBox.className = 'rounded-xl border border-light-error bg-light-pink-container/60 px-gutter-md py-gutter-sm font-body text-body-sm text-light-error';
+            statusBox.textContent = check.error;
+            return;
+          }
+          validatedRaw = raw;
+          applyBtn.disabled = false;
+          statusBox.className = 'rounded-xl border border-light-divider bg-light-mint-container/60 px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-mint-container';
+          statusBox.textContent = 'Valid backup (' + formatBackupTimestamp(check.summary.exportedAt) + '): ' +
+            check.summary.keyCount + ' keys, ' + check.summary.accountsCount + ' accounts, ' +
+            check.summary.txCount + ' transactions, ' + check.summary.goalsCount + ' goals' +
+            (check.summary.duplicatesRemoved > 0 ? ' (' + check.summary.duplicatesRemoved + ' duplicate tx removed)' : '') + '.';
+        };
+
+        fileInput.addEventListener('change', (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            ta.value = String(reader.result || '');
+            runPreview();
+          };
+          reader.readAsText(f);
+        });
+
+        ta.addEventListener('input', () => {
+          validatedRaw = null;
+          applyBtn.disabled = true;
+        });
+
+        validateBtn.addEventListener('click', runPreview);
+        applyBtn.addEventListener('click', () => {
+          if (!validatedRaw) return;
+          const res = restoreBackupPackage(validatedRaw);
+          if (!res.ok) {
+            statusBox.className = 'rounded-xl border border-light-error bg-light-pink-container/60 px-gutter-md py-gutter-sm font-body text-body-sm text-light-error';
+            statusBox.textContent = res.error;
+            return;
+          }
+          closeAllModals(false);
+          showToast('Imported & restored (' + res.summary.txCount + ' transactions, ' + res.summary.accountsCount + ' accounts)');
+        });
+
+        btnRow.appendChild(validateBtn);
+        btnRow.appendChild(applyBtn);
+        wrap.appendChild(fileInput);
+        wrap.appendChild(ta);
+        wrap.appendChild(statusBox);
+        wrap.appendChild(btnRow);
+        body.appendChild(wrap);
+      });
+
+      document.getElementById('open-permissions-btn').addEventListener('click', (e) => {
+        openInfoSheet('Privacy & Security', 'App Permissions', [
+          { label: 'Camera Access', sub: 'Used only for Receipt OCR scanning', value: 'Allowed' },
+          { label: 'SMS Read Access', sub: 'Local BML & MIB alert parsing', value: 'Allowed' },
+          { label: 'Notifications', sub: 'Bills & budget threshold alerts', value: 'Allowed' }
+        ], e.currentTarget);
+      });
+
+      document.getElementById('open-privacy-policy-btn').addEventListener('click', (e) => {
+        openInfoSheet('About', 'Privacy Policy', [
+          { label: 'Local-First Storage', sub: 'Financial records stay on your device unless you export or share a budget', value: '' },
+          { label: 'Scoped QR Sharing', sub: 'Only the selected budget is shared; bank accounts stay private', value: '' }
+        ], e.currentTarget);
+      });
+
+      document.getElementById('open-terms-btn').addEventListener('click', (e) => {
+        openInfoSheet('About', 'Terms & Conditions', [
+          { label: 'Personal & Family Use', sub: 'Designed for household budgeting in MVR', value: '' },
+          { label: 'Audit Trail', sub: 'Bill unmarking and budget resets preserve ledger history', value: '' }
+        ], e.currentTarget);
+      });
+
+      document.getElementById('open-help-btn').addEventListener('click', (e) => {
+        openInfoSheet('About', 'Help & Support', [
+          { label: 'Receipt OCR & SMS', sub: 'Scan bills from Quick Actions or enable BML/MIB alerts', value: '' },
+          { label: 'Support Email', sub: 'support@mybudget.mv', value: '' }
+        ], e.currentTarget);
+      });
+
+      const formatStorageBytes = (bytes) => {
+        if (!bytes || bytes <= 0) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      };
+
+      const updateStorageUsage = () => {
+        const totalEl = document.getElementById('storage-total-label');
+        const fillEl = document.getElementById('storage-progress-fill');
+        const breakdownEl = document.getElementById('storage-breakdown-label');
+        if (!totalEl || !fillEl || !breakdownEl) return;
+
+        let txBytes = 0;
+        let budgetBytes = 0;
+        let otherBytes = 0;
+        let keyCount = 0;
+
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            const v = localStorage.getItem(k) || '';
+            const itemBytes = (k.length + v.length) * 2;
+            keyCount++;
+            if (/transaction|account|bill|utilit|receipt|price|shopping/i.test(k)) {
+              txBytes += itemBytes;
+            } else if (/budget|family|plan/i.test(k)) {
+              budgetBytes += itemBytes;
+            } else {
+              otherBytes += itemBytes;
+            }
+          }
+        } catch (err) {
+          console.error('Unable to compute storage usage:', err);
+          breakdownEl.textContent = 'Storage details unavailable';
+        }
+
+        const totalBytes = txBytes + budgetBytes + otherBytes;
+        const quotaBytes = 5 * 1024 * 1024;
+        const pct = totalBytes > 0 ? Math.min(100, Math.max(2, Math.round((totalBytes / quotaBytes) * 100))) : 0;
+
+        totalEl.textContent = formatStorageBytes(totalBytes);
+        fillEl.style.width = pct + '%';
+        breakdownEl.textContent =
+          'Transactions ' + formatStorageBytes(txBytes) +
+          ' · Budgets ' + formatStorageBytes(budgetBytes) +
+          ' · Settings ' + formatStorageBytes(otherBytes) +
+          ' (' + keyCount + (keyCount === 1 ? ' record)' : ' records)');
+      };
+
+      const updateStatusBarTime = () => {
+        const el = document.getElementById('status-bar-time');
+        if (!el) return;
+        const d = new Date();
+        el.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      };
+
+      updateStorageUsage();
+      updateStatusBarTime();
+      window.addEventListener('storage', updateStorageUsage);
+      window.addEventListener('focus', () => {
+        updateStorageUsage();
+        updateStatusBarTime();
+      });
+    })();
+  </script>
+  <script>(function () {
+  const SETTINGS_KEY = 'mybudget_settings_v1';
+  const LEGACY_KEY = 'my_budget_app_settings_v1';
+
+  const DICT = {
+    // Navigation & App Shell
+    'Home': 'ހޯމް',
+    'Shopping': 'ޝޮޕިންގ',
+    'Prices': 'އަގުތައް',
+    'Setting': 'ސެޓިންގ',
+    'Settings': 'ސެޓިންގްސް',
+    'My Budget': 'މައި ބަޖެޓް',
+    'My Budget · Offline-First Edition': 'މައި ބަޖެޓް · އޮފްލައިން އެޑިޝަން',
+    'My Budget · Preferences & Controls': 'މައި ބަޖެޓް · ސެޓިންގްސް',
+    'Back': 'ފަހަތަށް',
+    'Close': 'ލައްޕާ',
+    'Cancel': 'ކެންސަލް',
+    'Confirm': 'ޔަޤީންކުރޭ',
+    'Save': 'ސޭވްކުރޭ',
+    'Delete': 'ޑިލީޓްކުރޭ',
+    'Edit': 'އެޑިޓްކުރޭ',
+    'Done': 'ނިމިއްޖެ',
+    'Add': 'އިތުރުކުރޭ',
+    'Open': 'ހުޅުވާ',
+    'Refresh': 'ރިފްރެޝް',
+    'Reset': 'ރީސެޓް',
+    'Check': 'ޗެކްކުރޭ',
+    'Restore': 'ރީސްޓޯރ',
+    'Back Up': 'ބެކަޕް',
+    'Copy Token': 'ޓޯކަން ކޮޕީ',
+
+    // Modes & Badges
+    'Personal': 'ޕާސަނަލް',
+    'Family': 'ފެމިލީ',
+    'PERSONAL': 'ޕާސަނަލް',
+    'FAMILY': 'ފެމިލީ',
+    'PERSONAL BUDGET': 'ޕާސަނަލް ބަޖެޓް',
+    'FAMILY BUDGET': 'ފެމިލީ ބަޖެޓް',
+    'Personal Budget': 'ޕާސަނަލް ބަޖެޓް',
+    'Family Budget': 'ފެމިލީ ބަޖެޓް',
+    'Shared Budget': 'ޝެއަރޑް ބަޖެޓް',
+    'Switch Mode': 'މޯޑް ބަދަލުކުރޭ',
+    'Active workspace: Personal': 'މިހާރު ބޭނުންކުރާ މޯޑް: ޕާސަނަލް',
+    'One Household, Separate Phones': 'އެއް ގެއެއް، ވަކި ފޯނުތަކެއް',
+    'This Phone\'s Active Mode': 'މި ފޯނުގެ އެކްޓިވް މޯޑް',
+
+    // Home Dashboard
+    'Remaining Monthly Budget': 'މަހު ބަޖެޓުން ބާކީ',
+    'Left of 1,000.00 Budget': '1,000.00 ބަޖެޓުން ބާކީ',
+    '20% of monthly cap used': 'މަހު ލިމިޓުގެ 20% ބޭނުންކުރެވިއްޖެ',
+    '14 days left': '14 ދުވަސް ބާކީ',
+    'Budget': 'ބަޖެޓް',
+    'Spent': 'ޚަރަދުވި',
+    'Daily Avg': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Average': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Recommended': 'ދުވާލަކަށް ލަފާދޭ',
+    'Quick Actions': 'އަވަސް ޚިދުމަތްތައް',
+    'Add Spend': 'ޚަރަދު އިތުރުކުރޭ',
+    'Scan Receipt': 'ރަސީދު ސްކޭން',
+    'Shopping List': 'ޝޮޕިންގ ލިސްޓް',
+    'Report': 'ރިޕޯޓް',
+    'Bills & Rent': 'ބިލްތަކާއި ކުލި',
+    'Plan to Do': 'ކުރަން ހުރި ކަންކަން',
+    'Bank & Savings': 'ބޭންކާއި ސޭވިންގްސް',
+    'Spending by Category': 'ކެޓަގަރީން ޚަރަދު',
+    'Recent Spending': 'ފަހުގެ ޚަރަދުތައް',
+    'Latest 8': 'ފަހު 8',
+    'All Months': 'ހުރިހާ މަހެއް',
+    'This Month': 'މި މަސް',
+    'Last Month': 'ދިޔަ މަސް',
+    'Next Month': 'އަންނަ މަސް',
+    'Today': 'މިއަދު',
+    'SMS Detection': 'އެސްއެމްއެސް ޑިޓެކްޝަން',
+    'Auto-track bank & utility SMS alerts': 'ބޭންކާއި ބިލް އެސްއެމްއެސް އޮޓޯއިން ޓްރެކްކުރޭ',
+
+    // Categories
+    'Food': 'ކާބޯތަކެތި',
+    'Transport': 'ދަތުރުފަތުރު',
+    'Bills': 'ބިލްތައް',
+    'Health': 'ޞިއްޙަތު',
+    'Pantry': 'ޕޭންޓްރީ',
+    'Dairy': 'ޑެއިރީ',
+    'Bakery': 'ބޭކަރީ',
+    'Others': 'އެހެނިހެން',
+    'Other': 'އެހެނިހެން',
+    'Electricity': 'ކަރަންޓު',
+    'Water': 'ފެން',
+    'Internet': 'އިންޓަނެޓް',
+    'Phone Bill': 'ފޯނު ބިލް',
+    'Rent': 'ކުލި',
+    'Home Repair': 'ގޭގެ މަރާމާތު',
+    'Category': 'ކެޓަގަރީ',
+
+    // Budget Modal & Budget Settings
+    'Monthly Budget': 'މަހު ބަޖެޓް',
+    'Monthly Limit': 'މަހު ލިމިޓް',
+    'Monthly Budget (MVR)': 'މަހު ބަޖެޓް (MVR)',
+    'Budget Amount (MVR)': 'ބަޖެޓް އަދަދު (MVR)',
+    'Budget Month': 'ބަޖެޓް މަސް',
+    'Start Date': 'ފެށޭ ތާރީޚު',
+    'End Date': 'ނިމޭ ތާރީޚު',
+    'Take Money From (Account)': 'ފައިސާ ނަގާ އެކައުންޓް',
+    'Manual / Cash (No bank deduction)': 'މެނުއަލް / ކޭޝް (ބޭންކުން ނުކެނޑޭ)',
+    'No bank deduction — sets budget limit only': 'ބޭންކުން ނުކެނޑޭ — ހަމައެކަނި ބަޖެޓް ލިމިޓް',
+    'Update Budget': 'ބަޖެޓް އަޕްޑޭޓްކުރޭ',
+    'Save Budget': 'ބަޖެޓް ސޭވްކުރޭ',
+    'Budget Settings': 'ބަޖެޓް ސެޓިންގްސް',
+    'Monthly': 'މަހުން މަހަށް',
+    'Bi-Weekly': 'ދެ ހަފްތާއިން',
+    'Weekly': 'ހަފްތާއިން',
+    'Category Limits': 'ކެޓަގަރީ ލިމިޓްތައް',
+    'Soft caps for each spending group': 'ކޮންމެ ބަޔަކަށް ކަނޑައެޅޭ ލިމިޓް',
+    'Alerts & Tracking': 'އެލާޓްތަކާއި ޓްރެކިންގ',
+    '80% Budget Alert': '80% ބަޖެޓް އެލާޓް',
+    'Daily Pace Warning': 'ދުވާލު ޚަރަދު އިންޒާރު',
+    'Rollover Unspent Balance': 'ބާކީ ފައިސާ އަންނަ މަހަށް',
+    'Bank SMS Auto-Track': 'ބޭންކް އެސްއެމްއެސް އޮޓޯ-ޓްރެކް',
+    'Bills & Rent SMS': 'ބިލްތަކާއި ކުލި އެސްއެމްއެސް',
+    'Android SMS Permissions': 'އެންޑްރޮއިޑް އެސްއެމްއެސް ހުއްދަތައް',
+    'Reset Month': 'މަސް ރީސެޓްކުރޭ',
+    'Clear December 2026 entries': 'ޑިސެމްބަރު 2026 ގެ ޚަރަދުތައް ފޮހެލާ',
+    'Total spending cap for December': 'ޑިސެމްބަރު މަހުގެ ޖުމްލަ ލިމިޓް',
+
+    // Add Spend Modal
+    'Amount (MVR)': 'އަދަދު (MVR)',
+    'Shop Name': 'ފިހާރައިގެ ނަން',
+    'Shop': 'ފިހާރަ',
+    'Date': 'ތާރީޚު',
+    'Note': 'ނޯޓް',
+    'Description': 'ތަފްޞީލު',
+    'Description (optional)': 'ތަފްޞީލު (އިޚްތިޔާރީ)',
+    'Save Spend': 'ޚަރަދު ސޭވްކުރޭ',
+    'Items & Units (Optional)': 'ތަކެއްޗާއި ޔުނިޓް (އިޚްތިޔާރީ)',
+    'Add Item': 'އައިޓަމް އިތުރުކުރޭ',
+    'Product Name': 'ޕްރޮޑަކްޓް ނަން',
+    'Product name': 'ޕްރޮޑަކްޓް ނަން',
+    'Qty': 'އަދަދު',
+    'Unit': 'ޔުނިޓް',
+    'Unit Price (MVR)': 'ޔުނިޓް އަގު (MVR)',
+    'Items Subtotal': 'އައިޓަމްތަކުގެ ޖުމްލަ',
+    'Auto-summed from items': 'އައިޓަމްތަކުން އޮޓޯއިން ޖުމްލަ',
+
+    // Bank & Savings
+    'All Accounts': 'ހުރިހާ އެކައުންޓެއް',
+    'Your Accounts': 'ތިބާގެ އެކައުންޓްތައް',
+    'Total Across All Accounts': 'ހުރިހާ އެކައުންޓެއްގެ ޖުމްލަ',
+    'Bank': 'ބޭންކް',
+    'Saving': 'ސޭވިންގ',
+    'Debit': 'ޑެބިޓް',
+    'Bank · Saving · Debit': 'ބޭންކް · ސޭވިންގ · ޑެބިޓް',
+    'Add Account': 'އެކައުންޓް އިތުރުކުރޭ',
+    'Add Income': 'އާމްދަނީ އިތުރުކުރޭ',
+    'Add Income to Account': 'އެކައުންޓަށް އާމްދަނީ އިތުރުކުރޭ',
+    'Bank Name (Manual)': 'ބޭންކުގެ ނަން (މެނުއަލް)',
+    'Account Type': 'އެކައުންޓްގެ ބާވަތް',
+    'Account Name': 'އެކައުންޓްގެ ނަން',
+    'Account Number': 'އެކައުންޓް ނަންބަރު',
+    'Starting Balance (MVR)': 'ފެށޭ ބެލެންސް (MVR)',
+    'Create Account': 'އެކައުންޓް ހަދާ',
+    'Current Account': 'ކަރަންޓް އެކައުންޓް',
+    'Current Account (Business)': 'ކަރަންޓް އެކައުންޓް (ބިޒްނަސް)',
+    'Wadiah Retail Current Account': 'ވަދީޢާ ރީޓެއިލް ކަރަންޓް އެކައުންޓް',
+    'Saving Account': 'ސޭވިންގ އެކައުންޓް',
+    'BML (Bank of Maldives)': 'ބީއެމްއެލް (ބޭންކް އޮފް މޯލްޑިވްސް)',
+    'MIB (Maldives Islamic Bank)': 'އެމްއައިބީ (މޯލްޑިވްސް އިސްލާމިކް ބޭންކް)',
+    'Manual': 'މެނުއަލް',
+    'Open Vault': 'ވޯލްޓް ހުޅުވާ',
+    'Current Balance': 'މިހާރުގެ ބެލެންސް',
+    'Untouched Savings': 'ނުނަގާ ހުރި ސޭވިންގްސް',
+    'Untouched Account Savings': 'އެކައުންޓުގައި ހުރި ސޭވިންގްސް',
+    'Vault': 'ވޯލްޓް',
+    'Income': 'އާމްދަނީ',
+    'To Budget': 'ބަޖެޓަށް',
+    'Withdraw': 'ފައިސާ ނަގާ',
+    'Withdrawn': 'ނެގުނު',
+    'Funded': 'ފަންޑުކުރެވުނު',
+    'Unspent': 'ޚަރަދުނުވެ ބާކީ',
+    'Move to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Move to Budget': 'ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Return to Bank': 'ބޭންކަށް އަނބުރާ',
+    'Return to Account': 'އެކައުންޓަށް އަނބުރާ',
+    'Return Unspent to Account': 'ބާކީ ފައިސާ އެކައުންޓަށް',
+    'Vanishing-Cent Check': 'ބެލެންސް ޗެކް',
+    'Compare calculated balance with real bank app': 'ބޭންކް އެޕާ ބެލެންސް އަޅާކިޔާ',
+    'Actual Account Balance (MVR)': 'އަސްލު ބޭންކް ބެލެންސް (MVR)',
+    'Financial Overview': 'މާލީ ޚުލާޞާ',
+    'Transaction History': 'ޓްރާންސެކްޝަން ތާރީޚު',
+    'Total Income': 'ޖުމްލަ އާމްދަނީ',
+    'Total Budget Funded': 'ބަޖެޓަށް ލެވުނު ޖުމްލަ',
+    'Total Direct Withdrawals': 'ސީދާ ނެގުނު ޖުމްލަ',
+    'Total Returned Savings': 'އަނބުރާ ލެވުނު ޖުމްލަ',
+    'Delete Account?': 'އެކައުންޓް ފޮހެލަންވީތަ؟',
+    'Delete Transaction?': 'ޓްރާންސެކްޝަން ފޮހެލަންވީތަ؟',
+    'Edit Transaction': 'ޓްރާންސެކްޝަން އެޑިޓް',
+    'Record Withdrawal': 'ފައިސާ ނެގުން ރެކޯޑްކުރޭ',
+    'Record Balance Adjustment': 'ބެލެންސް އެޖަސްޓްމަންޓް',
+    'Edit Account': 'އެކައުންޓް އެޑިޓްކުރޭ',
+    'Save Changes': 'ބަދަލުތައް ސޭވްކުރޭ',
+    'No accounts yet. Tap Add Account to create one.': 'އަދި އެކައުންޓެއް ނެތް. އެކައުންޓް އިތުރުކުރޭ އަށް ފިތާލާ.',
+    'Funded once from account · Spending stays in budget': 'އެކައުންޓުން އެއްފަހަރު ފަންޑުކުރެވޭ · ޚަރަދުތައް ބަޖެޓުގައި',
+    'Not Funded': 'ފަންޑުނުކުރެވޭ',
+    'Total Budget Funded (All Accounts)': 'ޖުމްލަ ބަޖެޓް ފަންޑު (ހުރިހާ އެކައުންޓް)',
+    'Funded from This Account': 'މި އެކައުންޓުން ފަންޑުކުރެވުނު',
+    'Total Actual Spending': 'ޖުމްލަ ޚަރަދު',
+    'Exact Match · No missing cents': 'ބަރާބަރު · އެއްވެސް ފައިސާއެއް މަދެއްނޫން',
+    'Investigate & Record Adjustment': 'ބަލައި އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'No matching transactions for this account.': 'މި އެކައުންޓާ ގުޅޭ ޓްރާންސެކްޝަނެއް ނެތް.',
+    'Search income, withdrawal, adjustment...': 'އާމްދަނީ، ނެގުން، އެޖަސްޓްމަންޓް ހޯދާ...',
+    'e.g. SBI, MCB, Cash Wallet': 'މިސާލު: އެސްބީއައި، އެމްސީބީ، ކޭޝް',
+    'e.g. HASN.SOBAAH': 'މިސާލު: HASN.SOBAAH',
+    'e.g. 7720475828001': 'މިސާލު: 7720475828001',
+    'e.g. December salary deposit': 'މިސާލު: މަހު މުސާރަ ޖަމާ',
+    'e.g. Clinic emergency bill': 'މިސާލު: ކުލިނިކް އެމަޖެންސީ ބިލް',
+    'e.g. Monthly SMS alert fee': 'މިސާލު: މަހު އެސްއެމްއެސް ފީ',
+    'Income Type': 'އާމްދަނީގެ ބާވަތް',
+    'Monthly Salary': 'މަހު މުސާރަ',
+    'Overtime': 'އޯވަޓައިމް',
+    'Bonus': 'ބޯނަސް',
+    'Allowance': 'އެލަވަންސް',
+    'Freelance Income': 'ފްރީލާންސް އާމްދަނީ',
+    'Other Income': 'އެހެނިހެން އާމްދަނީ',
+    'Withdrawal Reason': 'ފައިސާ ނެގި ސަބަބު',
+    'Emergency payment': 'އެމަޖެންސީ ޚަރަދު',
+    'Bank transfer': 'ބޭންކް ޓްރާންސްފަރ',
+    'ATM withdrawal': 'އޭޓީއެމް އިން ނެގުން',
+    'Personal purchase': 'އަމިއްލަ ގަތުމެއް',
+    'Likely Cause': 'ސަބަބުކަމަށް ލަފާކުރެވޭ',
+    'Unrecorded bank charge (SMS / card fee)': 'ރެކޯޑްނުވާ ބޭންކް ފީ (އެސްއެމްއެސް / ކާޑު)',
+    'Unaccounted / missing money': 'ހިސާބުނުވާ / މަދުވާ ފައިސާ',
+    'Forgotten withdrawal': 'ހަނދާންނެތިފައިވާ ނެގުމެއް',
+    'Correction for manual entry': 'މެނުއަލް އެންޓްރީ އިޞްލާޙު',
+    'Record Adjustment': 'އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'Save & Recalculate': 'ސޭވްކޮށް އަލުން ހިސާބުކުރޭ',
+    'Amount to Return (MVR)': 'އަނބުރާ ލާ އަދަދު (MVR)',
+    'Budget Synced': 'ބަޖެޓާ ގުޅިފައި',
+    'Budget Fund': 'ބަޖެޓް ފަންޑު',
+    'Budget Return': 'ބަޖެޓް އަނބުރާ',
+    'Withdrawal': 'ފައިސާ ނެގުން',
+    'Adjustment': 'އެޖަސްޓްމަންޓް',
+    'Saved': 'ސޭވްވެއްޖެ',
+    'Are you sure you want to delete this account? The account will be removed, while its transaction history will be kept.': 'މި އެކައުންޓް ފޮހެލަން ޔަޤީންތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.',
+    'Are you sure you want to delete this transaction?': 'މި ޓްރާންސެކްޝަން ފޮހެލަން ޔަޤީންތަ؟',
+    // Bank & Savings Errors & Toasts
+    'Device storage is unavailable. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖް ލިބެން ނެތް. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to access device storage. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖަށް ނުވަދެވުނު. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to read saved accounts (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ އެކައުންޓްތައް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to read saved monthly budget (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ މަހު ބަޖެޓް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to save. Check device storage.': 'ސޭވް ނުކުރެވުނު. ޑިވައިސް ސްޓޯރޭޖް ޗެކްކުރޭ.',
+    'Unable to archive transactions (corrupted archive). Account was not deleted.': 'ޓްރާންސެކްޝަންތައް އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Unable to archive transaction history. Account was not deleted.': 'ޓްރާންސެކްޝަން ތާރީޚު އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Account removed (transaction history kept)': 'އެކައުންޓް ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)',
+    'Deleting this transaction would make the account balance negative.': 'މި ޓްރާންސެކްޝަން ފޮހެލައިފިނަމަ ބެލެންސް މައިނަސްވާނެ.',
+    'Cannot make account balance negative': 'އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ',
+    'Transaction deleted & balances recalculated': 'ޓްރާންސެކްޝަން ފޮހެލައި ބެލެންސް އަލުން ހިސާބުކުރެވިއްޖެ',
+    'Enter bank name for Manual option.': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ.',
+    'Enter bank name for Manual option': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ',
+    'Enter an account name.': 'އެކައުންޓްގެ ނަން ޖަހާ.',
+    'Enter an account number.': 'އެކައުންޓް ނަންބަރު ޖަހާ.',
+    'Enter a valid starting balance (0 or more).': 'ޞައްޙަ ފެށޭ ބެލެންސެއް (0 ނުވަތަ އެއަށްވުރެ މަތި) ޖަހާ.',
+    'Enter account name, account number, and balance': 'އެކައުންޓްގެ ނަން، ނަންބަރު އަދި ބެލެންސް ޖަހާ',
+    'Balance is too large.': 'ބެލެންސް މާ ބޮޑު.',
+    'Balance is too large': 'ބެލެންސް މާ ބޮޑު',
+    'Starting balance is too low for existing transactions (would make balance negative).': 'ފެށޭ ބެލެންސް މާ ކުޑަ (މިހާރުގެ ޓްރާންސެކްޝަންތަކާއެކު ބެލެންސް މައިނަސްވާނެ).',
+    'No unspent budget left to return': 'އަނބުރާ ލާނެ ބާކީ ބަޖެޓެއް ނެތް',
+    'This account has no funded budget to return': 'މި އެކައުންޓުން ފަންޑުކޮށްފައިވާ ބަޖެޓެއް ނެތް',
+    'Enter a valid amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ އަދަދެއް ޖަހާ.',
+    'Enter a valid amount': 'ޞައްޙަ އަދަދެއް ޖަހާ',
+    'Income added': 'އާމްދަނީ އިތުރުކުރެވިއްޖެ',
+    'Enter a valid budget amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ބަޖެޓް އަދަދެއް ޖަހާ.',
+    'Insufficient account balance for this transfer.': 'މި ޓްރާންސްފަރަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Insufficient account balance': 'އެކައުންޓުގައި ފައިސާ މަދު',
+    'Moved to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރެވިއްޖެ',
+    'Amount exceeds unspent monthly budget.': 'މަހު ބަޖެޓުގައި ބާކީ ހުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds unspent budget': 'ބާކީ ބަޖެޓަށްވުރެ ބޮޑު',
+    'Amount exceeds budget funded from this account.': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds amount funded from this account': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު',
+    'Returned to account': 'އެކައުންޓަށް އަނބުރާ ލެވިއްޖެ',
+    'Enter a valid withdrawal amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ނެގޭ އަދަދެއް ޖަހާ.',
+    'Enter a withdrawal note.': 'ފައިސާ ނެގި ސަބަބު ޖަހާ.',
+    'Enter a valid amount and note': 'ޞައްޙަ އަދަދަކާއި ނޯޓެއް ޖަހާ',
+    'Insufficient account balance for this withdrawal.': 'މި ނެގުމަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Direct withdrawal recorded': 'ސީދާ ފައިސާ ނެގުން ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid non-negative bank balance.': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ.',
+    'Enter a valid bank balance': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ',
+    'Bank balance check saved': 'ބޭންކް ބެލެންސް ޗެކް ސޭވްވެއްޖެ',
+    'Enter the actual bank balance first': 'ފުރަތަމަ އަސްލު ބޭންކް ބެލެންސް ޖަހާ',
+    'Adjustment cannot make the account balance negative.': 'އެޖަސްޓްމަންޓުން އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ.',
+    'Please enter a reconciliation note.': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ.',
+    'Enter a reconciliation note': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ',
+    'Balance adjustment recorded': 'ބެލެންސް އެޖަސްޓްމަންޓް ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid description.': 'ޞައްޙަ ތަފްޞީލެއް ޖަހާ.',
+    'Enter a valid description and amount': 'ޞައްޙަ ތަފްޞީލަކާއި އަދަދެއް ޖަހާ',
+    'This edit would make the account balance negative.': 'މި ބަދަލުން އެކައުންޓް ބެލެންސް މައިނަސްވާނެ.',
+    'Transaction updated & recalculated': 'ޓްރާންސެކްޝަން އަޕްޑޭޓްކޮށް އަލުން ހިސާބުކުރެވިއްޖެ',
+
+    // Shopping List, Prices, Scan Receipt, Report, Bills & Rent, Plan to Do, Family Budget
+    'Add, link or mark paid': 'އިތުރުކުރޭ، ލިންކުކުރޭ ނުވަތަ ދެއްކި',
+    'Purchased': 'ގަނެވުނު',
+    'Pending': 'ބާކީ',
+    'Buy Later': 'ފަހުން ގަންނަން',
+    'Clear Picked': 'ނެގި ތަކެތި ސާފުކުރޭ',
+    'Confirm Purchase': 'ގަތުން ޔަޤީންކުރޭ',
+    'Items Picked': 'ނެގުނު ތަކެތި',
+    'Purchase Total': 'ޖުމްލަ އަގު',
+    'Price Tracker': 'އަގު ޓްރެކަރ',
+    'Price Search': 'އަގު ހޯދާ',
+    'Add Price': 'އަގު އިތުރުކުރޭ',
+    'Add Product Price': 'ޕްރޮޑަކްޓް އަގު އިތުރުކުރޭ',
+    'Save Price': 'އަގު ސޭވްކުރޭ',
+    'Best Overall Store': 'އެންމެ އަގުހެޔޮ ފިހާރަ',
+    'Cheapest Shop for List': 'ލިސްޓަށް އެންމެ ހެޔޮ ފިހާރަ',
+    'Scan Bill': 'ބިލް ސްކޭންކުރޭ',
+    'Recent Scanned Bills': 'ފަހުން ސްކޭންކުރި ބިލްތައް',
+    'Verify & Edit Bill': 'ބިލް ޗެކްކޮށް އެޑިޓްކުރޭ',
+    'Confirm Receipt Spend': 'ރަސީދު ޚަރަދު ޔަޤީންކުރޭ',
+    'Spending Report': 'ޚަރަދު ރިޕޯޓް',
+    'By Category': 'ކެޓަގަރީން',
+    'Trend': 'ޓްރެންޑް',
+    'Budget History': 'ބަޖެޓް ތާރީޚު',
+    'Export Data': 'ޑޭޓާ އެކްސްޕޯޓް',
+    'This Month Bills & Rent': 'މި މަހުގެ ބިލްތަކާއި ކުލި',
+    'Recurring Bills': 'މަހުން މަހަށް އަންނަ ބިލްތައް',
+    'Mark Paid': 'ދެއްކުނުކަމަށް',
+    'Paid': 'ދެއްކިއްޖެ',
+    'Bill Ready': 'ބިލް ތައްޔާރު',
+    'Waiting': 'އިންތިޒާރުގައި',
+    'Pend': 'ފަހަށް',
+    'Pended': 'ފަހަށް ޖެއްސުނު',
+    'Add Plan': 'ޕްލޭން އިތުރުކުރޭ',
+    'Save Plan': 'ޕްލޭން ސޭވްކުރޭ',
+    'Plan Name': 'ޕްލޭންގެ ނަން',
+    'All Plans': 'ހުރިހާ ޕްލޭންތައް',
+    'Next Month (Pended)': 'އަންނަ މަސް (ފަހަށް)',
+    'Create Family Budget': 'ފެމިލީ ބަޖެޓް ހަދާ',
+    'Join Family Budget': 'ފެމިލީ ބަޖެޓާ ގުޅޭ',
+    'Family Members': 'ފެމިލީ މެންބަރުން',
+    'Invite Member': 'މެންބަރަކަށް ދަޢުވަތުދޭ',
+    'Generate QR': 'ކިއުއާރް ހަދާ',
+    'Leave Family Budget': 'ފެމިލީ ބަޖެޓުން ވަކިވޭ',
+    'Delete Family Budget': 'ފެމިލީ ބަޖެޓް ފޮހެލާ',
+
+    // Settings Screen
+    'General': 'ޢާންމު',
+    'Currency': 'ފައިސާ',
+    'Language': 'ބަސް',
+    'App display language': 'އެޕްގައި ބޭނުންކުރާ ބަސް',
+    'English': 'އިނގިރޭސި',
+    'Dhivehi': 'ދިވެހި',
+    'Date Format': 'ތާރީޚު ފޯމެޓް',
+    'Used in receipts and reports': 'ރަސީދާއި ރިޕޯޓްތަކުގައި',
+    'Start of Financial Month': 'މާލީ މަސް ފެށޭ ދުވަސް',
+    'Aligns monthly budget cycle with salary day': 'މުސާރަ ލިބޭ ދުވަހާ ގުޅުވައި',
+    'Dark / Light Mode': 'ޑާކް / ލައިޓް މޯޑް',
+    'Monthly Budget Preferences': 'މަހު ބަޖެޓް ސެޓިންގްސް',
+    'Spending Alerts': 'ޚަރަދު އެލާޓްތައް',
+    'Manage Bank Accounts': 'ބޭންކް އެކައުންޓްތައް',
+    'Savings Goals': 'ސޭވިންގްސް ލަނޑުދަނޑި',
+    'Account Preferences': 'އެކައުންޓް ސެޓިންގްސް',
+    'Bank Transaction History': 'ބޭންކް ޓްރާންސެކްޝަން',
+    'Bills & Payments': 'ބިލްތަކާއި ފައިސާ',
+    'Manage Bill Categories': 'ބިލް ކެޓަގަރީތައް',
+    'Bill Reminders': 'ބިލް ހަނދާންކޮށްދިނުން',
+    'Payment Notifications': 'ފައިސާ ދެއްކުމުގެ ނޯޓިފިކޭޝަން',
+    'Family Sharing': 'ފެމިލީ ޝެއަރިންގ',
+    'Privacy & Security': 'ޕްރައިވެސީއާއި ސެކިއުރިޓީ',
+    'App Lock': 'އެޕް ލޮކް',
+    'Biometric Authentication': 'ބަޔޯމެޓްރިކް ލޮކް',
+    'Privacy Settings': 'ޕްރައިވެސީ ސެޓިންގްސް',
+    'Data Management': 'ޑޭޓާ މެނޭޖްމަންޓް',
+    'Backup Data': 'ޑޭޓާ ބެކަޕް',
+    'Restore Data': 'ޑޭޓާ ރީސްޓޯރ',
+    'Notifications': 'ނޯޓިފިކޭޝަން',
+    'Budget Alerts': 'ބަޖެޓް އެލާޓް',
+    'Payment Reminders': 'ފައިސާ ދެއްކުމުގެ ހަނދާން',
+    'Family Budget Updates': 'ފެމިލީ ބަޖެޓް އަޕްޑޭޓް',
+    'Manage Permissions': 'ހުއްދަތައް ބަލަހައްޓާ',
+    'SMS Settings': 'އެސްއެމްއެސް ސެޓިންގްސް',
+    'Reset Budget': 'ބަޖެޓް ރީސެޓްކުރޭ',
+    'About': 'އެޕާ ބެހޭ',
+    'App Version': 'އެޕް ވާޝަން',
+    'Storage Information': 'ސްޓޯރޭޖް މަޢުލޫމާތު',
+    'Privacy Policy': 'ޕްރައިވެސީ ޕޮލިސީ',
+    'Terms & Conditions': 'ޝަރުޠުތައް',
+    'Help & Support': 'އެހީއާއި ސަޕޯޓް',
+    'Setting saved': 'ސެޓިންގ ސޭވްވެއްޖެ'
+  };
+
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let isApplying = false;
+
+  const getLanguage = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.language === 'dv' || parsed.language === 'en')) {
+          return parsed.language;
+        }
+      }
+    } catch (_) {}
+    return 'en';
+  };
+
+  const translateDynamic = (text) => {
+    if (DICT[text]) return DICT[text];
+
+    let m;
+    if ((m = text.match(/^(\d+)\s+Accounts?$/i))) {
+      return `${m[1]} އެކައުންޓް`;
+    }
+    if ((m = text.match(/^(\d+)\s+accounts?\s*·\s*tap one to manage$/i))) {
+      return `${m[1]} އެކައުންޓް · ބެލުމަށް ފިތާލާ`;
+    }
+    if ((m = text.match(/^Daily Target \((\d+)d\)$/i))) {
+      return `ދުވާލު ޓާގެޓް (${m[1]} ދުވަސް)`;
+    }
+    if ((m = text.match(/^(\d+)% used · ([\d,.]+) MVR remaining$/i))) {
+      return `${m[1]}% ބޭނުންކުރެވިއްޖެ · ${m[2]} MVR ބާކީ`;
+    }
+    if ((m = text.match(/^([\d,.]+) MVR spent$/i))) {
+      return `${m[1]} MVR ޚަރަދުވި`;
+    }
+    if ((m = text.match(/^Deducts from (.+)$/i))) {
+      return `ފައިސާ ކެނޑޭނީ: ${m[1]}`;
+    }
+    if ((m = text.match(/^(.+) Balance$/i))) {
+      return `${m[1]} ބެލެންސް`;
+    }
+    if ((m = text.match(/^(\d+) Items?$/i))) {
+      return `${m[1]} އައިޓަމް`;
+    }
+    if ((m = text.match(/^(\d+) days? left$/i))) {
+      return `${m[1]} ދުވަސް ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+) Categories$/i))) {
+      return `${m[1]} ކެޓަގަރީ`;
+    }
+    if ((m = text.match(/^Left of ([\d,.]+) Budget$/i))) {
+      return `${m[1]} ބަޖެޓުން ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap used$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% ބޭނުންކުރެވިއްޖެ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap projected$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% އަންދާޒާކުރެވޭ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% Remaining$/i))) {
+      return `${m[1]}% ބާކީ`;
+    }
+    if ((m = text.match(/^Latest (\d+)$/i))) {
+      return `ފަހު ${m[1]}`;
+    }
+    if ((m = text.match(/^(\d+)\s+Transactions?$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^Warn when spending reaches ([\d,.]+) MVR$/i))) {
+      return `ޚަރަދު ${m[1]} MVR އަށް އެރުމުން އިންޒާރުދޭ`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*vault & cent check$/i))) {
+      return `${m[1]} · ވޯލްޓް އަދި ބެލެންސް ޗެކް`;
+    }
+    if ((m = text.match(/^(\d+)\s+tx$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^(.+)\s+Budget$/i))) {
+      return `${m[1]} ބަޖެޓް`;
+    }
+    if ((m = text.match(/^Allocating a budget transfers money from this account once for (.+)\.$/i))) {
+      return `${m[1]} އަށް ބަޖެޓް ކަނޑައެޅުމުން މި އެކައުންޓުން އެއްފަހަރު ފައިސާ ބަދަލުކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Available (?:unspent budget|to return to this account):\s*MVR\s*([\d,.-]+)$/i))) {
+      return `މި އެކައުންޓަށް އަނބުރާ ލެވޭނެ ބާކީ: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Bank Balance Mismatch:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބޭންކް ބެލެންސް ތަފާތު: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^App:\s*MVR\s*([\d,.-]+)\s*·\s*Bank:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `އެޕް: MVR ${m[1]} · ބޭންކް: MVR ${m[2]}`;
+    }
+    if ((m = text.match(/^Bal:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބެލެންސް: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Difference:\s*([+-]?MVR\s*[\d,.-]+)\s*\(App:\s*MVR\s*([\d,.-]+)\s*vs\s*Bank:\s*MVR\s*([\d,.-]+)\)$/i))) {
+      return `ތަފާތު: ${m[1]} (އެޕް: MVR ${m[2]} · ބޭންކް: MVR ${m[3]})`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*(.+)\s+(added|updated)$/i))) {
+      return `${m[1]} · ${m[2]} ${m[3] === 'added' ? 'އިތުރުކުރެވިއްޖެ' : 'އަޕްޑޭޓްކުރެވިއްޖެ'}`;
+    }
+    if ((m = text.match(/^(.+)\s+removed \(transaction history kept\)$/i))) {
+      return `${m[1]} ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \((.+), MVR ([\d,.-]+)\)\? The account will be removed, while its transaction history will be kept\.$/i))) {
+      return `"${m[1]}" (${m[2]}, MVR ${m[3]}) ފޮހެލަންވީތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \(([+-]?MVR [\d,.-]+)\)\? Your vault balance will be recalculated\.$/i))) {
+      return `"${m[1]}" (${m[2]}) ފޮހެލަންވީތަ؟ ވޯލްޓް ބެލެންސް އަލުން ހިސާބުކުރެވޭނެ.`;
+    }
+    return null;
+  };
+
+  const shouldSkipElement = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
+    if (el.classList && (
+      el.classList.contains('material-symbols-outlined') ||
+      el.classList.contains('material-symbols-rounded') ||
+      el.classList.contains('material-symbols-sharp') ||
+      el.classList.contains('material-icons')
+    )) {
+      return true;
+    }
+    return false;
+  };
+
+  const applyToSubtree = (root, lang) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement || shouldSkipElement(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const orig = originalTextMap.get(node);
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      } else {
+        const match = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!match) continue;
+        const core = match[2].replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const translated = translateDynamic(core);
+        if (translated) {
+          const nextVal = `${match[1]}${translated}${match[3]}`;
+          if (node.nodeValue !== nextVal) {
+            node.nodeValue = nextVal;
+          }
+        }
+      }
+    }
+
+    if (root.querySelectorAll) {
+      const inputs = root.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (const input of inputs) {
+        if (!originalPlaceholderMap.has(input)) {
+          originalPlaceholderMap.set(input, input.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholderMap.get(input);
+        if (lang === 'en') {
+          input.setAttribute('placeholder', origPh);
+        } else {
+          const tPh = translateDynamic(origPh.trim());
+          if (tPh) input.setAttribute('placeholder', tPh);
+        }
+      }
+    }
+  };
+
+  let bc = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel('mybudget_i18n');
+      bc.onmessage = (ev) => {
+        if (ev && ev.data && (ev.data.lang === 'dv' || ev.data.lang === 'en')) {
+          applyLanguage(ev.data.lang, true);
+        }
+      };
+    }
+  } catch (_) {}
+
+  const applyLanguage = (explicitLang, fromBroadcast) => {
+    if (isApplying) return;
+    const lang = explicitLang === 'dv' || explicitLang === 'en' ? explicitLang : getLanguage();
+    isApplying = true;
+    try {
+      document.documentElement.lang = lang === 'dv' ? 'dv' : 'en';
+      // Keep layout direction unchanged as requested
+      applyToSubtree(document.body, lang);
+      if (!fromBroadcast && explicitLang && bc) {
+        try { bc.postMessage({ lang }); } catch (_) {}
+      }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  window.myBudgetApplyLanguage = applyLanguage;
+
+  const observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    const lang = getLanguage();
+    if (lang !== 'dv') return;
+    isApplying = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.parentElement && !shouldSkipElement(m.target.parentElement)) {
+          applyToSubtree(m.target.parentElement, lang);
+          continue;
+        }
+        for (const added of m.addedNodes) {
+          if (added.nodeType === 1 && !shouldSkipElement(added)) {
+            applyToSubtree(added, lang);
+          } else if (added.nodeType === 3 && added.parentElement && !shouldSkipElement(added.parentElement)) {
+            applyToSubtree(added.parentElement, lang);
+          }
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  });
+
+  const init = () => {
+    applyLanguage();
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === SETTINGS_KEY || e.key === LEGACY_KEY) {
+      applyLanguage();
+    }
+  });
+  window.addEventListener('pageshow', () => applyLanguage());
+  window.addEventListener('focus', () => applyLanguage());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyLanguage();
+  });
+})();
+</script>
+  <script>
+    if (!window.__mbFocusinBound) {
+      window.__mbFocusinBound = true;
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        const dialog = t.closest('[role="dialog"]');
+        if (dialog && !dialog.hidden && typeof t.scrollIntoView === 'function') {
+          setTimeout(() => {
+            try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) {}
+          }, 120);
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

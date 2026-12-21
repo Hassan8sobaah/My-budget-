@@ -1,0 +1,1839 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Budget — Family Budget</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-gradient-start': '#F1FBF6',
+        'light-gradient-mid': '#F6FAFF',
+        'light-gradient-end': '#FDF4F8',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#2E3B4E',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2E3B4E',
+        'light-on-surface-variant': '#657282',
+        'light-divider': '#E6EDF5',
+        'light-primary': '#2F7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-mint-container': '#DDF3E8',
+        'light-on-mint-container': '#2E7958',
+        'light-sky-container': '#DCEBFA',
+        'light-on-sky-container': '#34699A',
+        'light-pink-container': '#FFE4EC',
+        'light-on-pink-container': '#AE4669',
+        'light-lavender-container': '#EDE4FF',
+        'light-on-lavender-container': '#523A82',
+        'light-progress-fill': '#9ED8BA',
+        'light-progress-track': '#EEF9F3',
+        'light-warning-container': '#FFEFE3',
+        'light-on-warning-container': '#B3521F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-outline': '#7A8899',
+        'light-outline-variant': '#E6EDF5',
+        'dark-background': '#14222B',
+        'dark-on-background': '#E8F1F7',
+        'dark-gradient-end': '#1A2640',
+        'dark-surface': '#1B2A35',
+        'dark-on-surface': '#E8F1F7',
+        'dark-on-surface-variant': '#96AABA',
+        'dark-divider': '#283A47',
+        'dark-primary': '#8FD6B4',
+        'dark-on-primary': '#003824',
+        'dark-mint-container': '#1E3F35',
+        'dark-on-mint-container': '#8FD6B4',
+        'dark-sky-container': '#1E364D',
+        'dark-on-sky-container': '#9CC9F5',
+        'dark-pink-container': '#442634',
+        'dark-on-pink-container': '#F7B2C7',
+        'dark-lavender-container': '#322A4A',
+        'dark-on-lavender-container': '#D3C2FF',
+        'dark-progress-fill': '#8FD6B4',
+        'dark-progress-track': '#233742',
+        'dark-warning-container': '#452A1D',
+        'dark-on-warning-container': '#FFB68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-outline': '#96AABA',
+        'dark-outline-variant': '#283A47',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'nav-clearance': '112px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'icon-select': '200ms',
+        'nav-indicator': '280ms',
+        'screen-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'icon-select': '0ms',
+        'nav-indicator': '0ms',
+        'screen-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'icon-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'nav-indicator': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'screen-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="c942de87746b23ab===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 85vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 751px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+</style>
+</head>
+<body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Extra Top Bar -->
+    <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
+      <span id="status-bar-time" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">10:54</span>
+      <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+        <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md">wifi</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Header (No Back Button) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col min-w-0">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tracking-tight">Family Budget</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-nav-clearance flex flex-col gap-gutter-lg">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: FIRST-TIME FAMILY BUDGET WELCOME SCREEN           -->
+      <!-- ========================================================= -->
+      <div id="family-welcome-view" class="flex flex-col gap-gutter-lg">
+
+        <!-- Hero Card -->
+        <section aria-label="Family budget overview" class="w-full rounded-2xl bg-gradient-to-br from-light-lavender-container/80 via-light-surface/90 to-light-sky-container/60 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-xl bg-light-lavender-container text-light-on-lavender-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">family_restroom</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">One Household, Separate Phones</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Share a monthly budget, expenses, and shopping list in real time without creating accounts or passwords.
+            </p>
+          </div>
+          <div class="rounded-xl bg-light-surface/80 border border-light-divider px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Your <strong class="font-medium text-light-on-surface">Personal Budget</strong> and Bank Vault stay private on this phone.
+            </p>
+          </div>
+        </section>
+
+        <!-- Exactly TWO Primary Options -->
+        <section aria-label="Get started with family budget" class="flex flex-col gap-gutter-sm">
+          <button id="btn-open-create-family" type="button" class="w-full rounded-2xl bg-light-primary text-light-on-primary p-gutter-xl shadow-sm flex items-center justify-between gap-gutter-md text-left transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-light-surface/20 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_home</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Create Family Budget</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Start a new household &amp; invite via QR</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button id="btn-open-join-family" type="button" class="w-full rounded-2xl bg-light-surface/85 backdrop-blur-md border border-light-divider text-light-on-surface p-gutter-xl shadow-sm flex items-center justify-between gap-gutter-md text-left transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-light-sky-container text-light-on-sky-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Join Family Budget</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Scan an owner&#39;s QR invitation code</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </section>
+
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: FAMILY MANAGEMENT (RETURNING USERS / CONNECTED)   -->
+      <!-- ========================================================= -->
+      <div id="family-management-view" class="flex flex-col gap-gutter-lg" hidden>
+
+        <!-- Family Summary Hero Card -->
+        <section aria-label="Household details" class="w-full rounded-2xl bg-gradient-to-br from-light-lavender-container/80 via-light-surface/90 to-light-mint-container/55 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span id="mgmt-role-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm">Family Owner</span>
+                <span id="mgmt-family-id" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface border border-light-divider text-light-on-surface-variant font-mono text-label-sm">FAM-0000</span>
+              </div>
+              <h2 id="mgmt-family-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-1">Our Household</h2>
+              <p id="mgmt-device-info" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Device: Owner Phone · Anonymous Auth</p>
+            </div>
+          </div>
+
+          <!-- Active Mode Switcher (Independent per device) -->
+          <div class="rounded-xl bg-light-surface/85 border border-light-divider p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">This Phone&#39;s Active Mode</span>
+              <span id="mgmt-active-mode-text" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">FAMILY BUDGET</span>
+            </div>
+            <button id="mgmt-toggle-mode-btn" type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center gap-1 shrink-0 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+              <span id="mgmt-toggle-mode-label">Switch Mode</span>
+            </button>
+          </div>
+
+          <!-- Shared Monthly Budget Summary -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <div class="rounded-xl bg-light-surface/80 border border-light-divider p-gutter-md flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shared Budget</span>
+              <span id="mgmt-shared-budget" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">MVR 0.00</span>
+            </div>
+            <div class="rounded-xl bg-light-surface/80 border border-light-divider p-gutter-md flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shared Remaining</span>
+              <span id="mgmt-shared-remaining" data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">MVR 0.00</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-edit-shared-budget" type="button" class="min-h-[44px] rounded-xl bg-light-surface border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+              <span>Update Budget</span>
+            </button>
+            <a href="../home-dashboard/HomeDashboard.html" class="min-h-[44px] rounded-xl bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+              <span>Open Dashboard</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- QR Code Invitation Management (Owner Only) -->
+        <section id="owner-invite-section" aria-label="Invitation management" class="w-full rounded-2xl bg-light-surface/80 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Invite Member</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Single-use, expiring QR tokens</p>
+            </div>
+            <button id="btn-generate-qr" type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center gap-1 shrink-0 transition-transform duration-button-press ease-button-press active:scale-95">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+              <span>Generate QR</span>
+            </button>
+          </div>
+
+          <!-- Active Invitations List -->
+          <ul id="invitations-list" class="flex flex-col gap-gutter-sm"></ul>
+          <p id="invitations-empty" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center py-gutter-sm" hidden>
+            No active invitations. Tap Generate QR to invite a family member.
+          </p>
+        </section>
+
+        <!-- Family Members List -->
+        <section aria-label="Family members" class="w-full rounded-2xl bg-light-surface/80 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Family Members</h2>
+            <span id="members-count-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-sky-container text-light-on-sky-container font-label text-label-sm">1 Member</span>
+          </div>
+
+          <ul id="members-list" class="divide-y divide-light-divider flex flex-col"></ul>
+        </section>
+
+        <!-- Shared Shopping Summary -->
+        <section aria-label="Shared shopping summary" class="w-full rounded-2xl bg-light-surface/80 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Shared Shopping List</h2>
+              <span id="mgmt-shopping-counts" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 pending · 0 purchased</span>
+            </div>
+            <a href="../shopping-list/ShoppingList.html" class="min-h-[36px] px-gutter-md rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center gap-1 shrink-0">
+              <span>Open List</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+          <ul id="mgmt-shopping-list" class="divide-y divide-light-divider flex flex-col"></ul>
+          <p id="mgmt-shopping-empty" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center py-gutter-sm">
+            No shared shopping items yet. Switch to Family mode and add items in Shopping List.
+          </p>
+        </section>
+
+        <!-- Danger Zone: Delete Family (Owner) or Leave Family (Member) -->
+        <section aria-label="Family actions" class="w-full rounded-2xl bg-light-surface/80 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Family Access</h2>
+          <p id="danger-zone-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Deleting Family Budget removes shared household data, revokes all members, and keeps your Personal Budget intact.
+          </p>
+          <button id="btn-delete-family" type="button" class="min-h-[48px] w-full rounded-xl bg-light-pink-container text-light-on-pink-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+            <span>Delete Family Budget</span>
+          </button>
+          <button id="btn-leave-family" type="button" class="min-h-[48px] w-full rounded-xl bg-light-pink-container text-light-on-pink-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95" hidden>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span>Leave Family Budget</span>
+          </button>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Floating Glass Island Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
+      <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
+        <!-- 1. Home -->
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Shopping -->
+        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+        </a>
+
+        <!-- 3. Center Add Spend FAB -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Prices -->
+        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
+        </a>
+
+        <!-- 5. Setting -->
+        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODALS (All with role="dialog" + backdrop scrim dismiss)  -->
+    <!-- ========================================================= -->
+
+    <!-- Create Family Modal -->
+    <div id="create-family-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="create-family-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="create-family-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Create Family Budget</h2>
+          <button id="close-create-family-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="create-family-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="create-family-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Household / Family Name</label>
+            <input id="create-family-name" type="text" placeholder="e.g. Ali Household" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" required>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="create-owner-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Your Label on This Phone</label>
+            <input id="create-owner-label" type="text" value="Owner" placeholder="e.g. Husband, Mom, Owner" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" required>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="create-shared-budget" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Initial Shared Monthly Budget (MVR)</label>
+            <input id="create-shared-budget" type="number" step="0.01" min="0" value="10000.00" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary" required>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-create-family-btn" type="button" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg">Cancel</button>
+            <button type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">Create Family</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Join Family (QR Scanner & Confirmation) Modal -->
+    <div id="join-family-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="join-family-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="join-family-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Join Family Budget</h2>
+          <button id="close-join-family-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Step 1: QR Scanner -->
+        <div id="join-step-scan" class="flex flex-col gap-gutter-md">
+          <div class="w-full rounded-2xl bg-light-on-background/90 text-light-surface p-gutter-xl flex flex-col items-center justify-center gap-gutter-sm border border-light-divider">
+            <div class="w-36 h-36 rounded-2xl border-2 border-dashed border-light-mint-container flex flex-col items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-display-lg-mobile text-light-mint-container" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-mint-container">Point at Owner QR</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface/80 text-center">
+              Scans single-use invitation tokens without storing credentials.
+            </p>
+          </div>
+
+          <form id="join-validate-form" class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="join-token-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Or Paste Invitation Token</label>
+              <input id="join-token-input" type="text" placeholder="e.g. INV-8492-X9K2" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-mono text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" required>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button id="btn-demo-scan-qr" type="button" class="min-h-[44px] rounded-lg bg-light-sky-container text-light-on-sky-container font-label text-label-sm">Simulated Demo Scan</button>
+              <button type="submit" class="min-h-[44px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm">Validate Token</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Confirm Family Info -->
+        <div id="join-step-confirm" class="flex flex-col gap-gutter-md" hidden>
+          <div class="rounded-xl bg-light-mint-container/50 border border-light-primary/20 p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-mint-container">Valid Invitation Found</span>
+            <h3 id="join-preview-family-name" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ali Household</h3>
+            <p id="join-preview-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Family ID: FAM-8492 · Owner: Owner</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="join-member-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Your Label in This Family</label>
+            <input id="join-member-label" type="text" value="Wife" placeholder="e.g. Wife, Son, Partner" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="cancel-join-confirm-btn" type="button" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg">Cancel</button>
+            <button id="confirm-join-family-btn" type="button" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">Join Family</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Invitation Display Modal -->
+    <div id="qr-display-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="qr-display-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="qr-display-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Invitation QR Code</h2>
+          <button id="close-qr-display-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-light-background border border-light-divider p-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <!-- Deterministic Geometric QR SVG -->
+          <svg id="qr-svg-preview" viewBox="0 0 120 120" class="w-40 h-40 rounded-lg bg-light-surface p-2 border border-light-divider" role="img" aria-label="Single-use family invitation QR code">
+            <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#2E3B4E" stroke-width="5"></rect>
+            <rect x="16" y="16" width="12" height="12" rx="2" fill="#2F7D5B"></rect>
+            <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="#2E3B4E" stroke-width="5"></rect>
+            <rect x="92" y="16" width="12" height="12" rx="2" fill="#2F7D5B"></rect>
+            <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="#2E3B4E" stroke-width="5"></rect>
+            <rect x="16" y="92" width="12" height="12" rx="2" fill="#2F7D5B"></rect>
+            <g fill="#2E3B4E">
+              <rect x="46" y="12" width="8" height="8" rx="1"></rect>
+              <rect x="60" y="12" width="8" height="8" rx="1"></rect>
+              <rect x="46" y="26" width="8" height="8" rx="1"></rect>
+              <rect x="68" y="26" width="8" height="8" rx="1"></rect>
+              <rect x="12" y="46" width="8" height="8" rx="1"></rect>
+              <rect x="26" y="46" width="8" height="8" rx="1"></rect>
+              <rect x="46" y="46" width="14" height="14" rx="2" fill="#2F7D5B"></rect>
+              <rect x="68" y="46" width="8" height="8" rx="1"></rect>
+              <rect x="84" y="46" width="8" height="8" rx="1"></rect>
+              <rect x="100" y="46" width="8" height="8" rx="1"></rect>
+              <rect x="12" y="64" width="8" height="8" rx="1"></rect>
+              <rect x="34" y="64" width="8" height="8" rx="1"></rect>
+              <rect x="64" y="68" width="8" height="8" rx="1"></rect>
+              <rect x="84" y="68" width="8" height="8" rx="1"></rect>
+              <rect x="46" y="84" width="8" height="8" rx="1"></rect>
+              <rect x="60" y="84" width="8" height="8" rx="1"></rect>
+              <rect x="84" y="84" width="12" height="12" rx="2"></rect>
+              <rect x="100" y="100" width="12" height="12" rx="2"></rect>
+              <rect x="46" y="100" width="12" height="8" rx="1"></rect>
+              <rect x="68" y="100" width="8" height="12" rx="1"></rect>
+            </g>
+          </svg>
+          <span id="qr-token-text" data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface">INV-0000-0000</span>
+          <span id="qr-expiry-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Single-use · Expires in 15 min</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="btn-copy-invite-token" type="button" class="min-h-[44px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm">Copy Token</button>
+          <button id="btn-simulate-member-join" type="button" class="min-h-[44px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-sm">Simulate Member Join</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Shared Budget Modal -->
+    <div id="shared-budget-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="shared-budget-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="shared-budget-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Update Shared Budget</h2>
+          <button id="close-shared-budget-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="shared-budget-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="shared-budget-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monthly Family Budget (MVR)</label>
+            <input id="shared-budget-input" type="number" step="0.01" min="0" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary" required>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="cancel-shared-budget-btn" type="button" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg">Cancel</button>
+            <button type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">Save Budget</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm Action Modal (Remove Member / Delete Family / Leave Family) -->
+    <div id="confirm-family-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="confirm-family-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-light-pink-container text-light-on-pink-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+            </div>
+            <h2 id="confirm-family-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Confirm Action</h2>
+          </div>
+          <button id="close-confirm-family-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="confirm-family-message" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-confirm-family-btn" type="button" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg">Cancel</button>
+          <button id="execute-confirm-family-btn" type="button" class="min-h-[48px] rounded-lg bg-light-error text-light-on-error font-label text-label-lg">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-md font-label text-label-sm" role="status" hidden>
+      <span data-design-text-token="label-sm" id="toast-text">Saved</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const FAMILY_KEY = 'mybudget_family_state_v1';
+      const MODE_KEY = 'mybudget_active_mode_v1';
+      const DEVICE_KEY = 'mybudget_device_id_v1';
+
+      const getOrCreateDeviceId = () => {
+        try {
+          let id = localStorage.getItem(DEVICE_KEY);
+          if (!id) {
+            id = 'dev-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+            localStorage.setItem(DEVICE_KEY, id);
+          }
+          return id;
+        } catch (e) {
+          return 'dev-LOCAL1';
+        }
+      };
+
+      const deviceId = getOrCreateDeviceId();
+      let familyState = null; // null => no family connected (show Welcome)
+      let activeMode = 'personal'; // 'personal' | 'family'
+      let activeQrToken = null;
+      let pendingJoinPreview = null;
+      let pendingConfirmAction = null;
+
+      const loadState = () => {
+        try {
+          const savedFamily = JSON.parse(localStorage.getItem(FAMILY_KEY) || 'null');
+          familyState = savedFamily && typeof savedFamily === 'object' && savedFamily.familyId ? savedFamily : null;
+          const savedMode = localStorage.getItem(MODE_KEY);
+          activeMode = savedMode === 'family' && familyState ? 'family' : 'personal';
+        } catch (e) {
+          familyState = null;
+          activeMode = 'personal';
+        }
+      };
+
+      const saveState = () => {
+        try {
+          if (familyState) {
+            localStorage.setItem(FAMILY_KEY, JSON.stringify(familyState));
+          } else {
+            localStorage.removeItem(FAMILY_KEY);
+          }
+          localStorage.setItem(MODE_KEY, activeMode);
+        } catch (e) {}
+      };
+
+      const formatMvr = (laari) => {
+        const abs = (Math.abs(laari) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return laari < 0 ? `-${abs}` : abs;
+      };
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast-banner');
+        document.getElementById('toast-text').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(window.__famToastTimer);
+        window.__famToastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+      };
+
+      // Unified modal open/close with backdrop dismiss + Escape + popstate + focus restore
+      const modals = [
+        'create-family-modal',
+        'join-family-modal',
+        'qr-display-modal',
+        'shared-budget-modal',
+        'confirm-family-modal',
+      ].map((id) => document.getElementById(id));
+      let lastTriggerEl = null;
+      let modalPushedState = false;
+
+      const closeAllModals = (fromPopstate = false) => {
+        const isPop = fromPopstate === true;
+        const hadOpen = modals.some((m) => m && !m.hidden);
+        modals.forEach((m) => { if (m) m.hidden = true; });
+        if (hadOpen && modalPushedState && !isPop && window.history && typeof window.history.back === 'function') {
+          modalPushedState = false;
+          try { window.history.back(); } catch (e) {}
+        } else {
+          modalPushedState = false;
+        }
+        if (hadOpen && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          try { lastTriggerEl.focus(); } catch (e) {}
+        }
+        lastTriggerEl = null;
+      };
+      const openModal = (modalEl) => {
+        if (!modalEl) return;
+        lastTriggerEl = document.activeElement;
+        modals.forEach((m) => { if (m && m !== modalEl) m.hidden = true; });
+        modalEl.hidden = false;
+        if (!modalPushedState && window.history && typeof window.history.pushState === 'function') {
+          try {
+            window.history.pushState({ familyModalOpen: true }, '');
+            modalPushedState = true;
+          } catch (e) {}
+        }
+        const focusTarget = modalEl.querySelector('input:not([type="hidden"]):not([hidden]), button[aria-label="Close"]');
+        if (focusTarget && typeof focusTarget.focus === 'function') {
+          setTimeout(() => { try { focusTarget.focus(); } catch (e) {} }, 25);
+        }
+      };
+
+      modals.forEach((m) => {
+        if (!m) return;
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeAllModals(false);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modals.some((m) => m && !m.hidden)) {
+          closeAllModals(false);
+        }
+      });
+      window.addEventListener('popstate', () => {
+        if (modals.some((m) => m && !m.hidden)) {
+          closeAllModals(true);
+        }
+      });
+
+      const render = () => {
+        const welcomeView = document.getElementById('family-welcome-view');
+        const mgmtView = document.getElementById('family-management-view');
+
+        if (!familyState) {
+          welcomeView.hidden = false;
+          mgmtView.hidden = true;
+          return;
+        }
+
+        welcomeView.hidden = true;
+        mgmtView.hidden = false;
+
+        const me = familyState.members.find((m) => m.deviceId === deviceId) || familyState.members[0];
+        const isOwner = me && me.role === 'owner';
+
+        document.getElementById('mgmt-role-badge').textContent = isOwner ? 'Family Owner' : 'Family Member';
+        document.getElementById('mgmt-family-id').textContent = familyState.familyId;
+        document.getElementById('mgmt-family-name').textContent = familyState.familyName;
+        document.getElementById('mgmt-device-info').textContent = `Device: ${me ? me.label : 'Phone'} (${deviceId}) · Anonymous Auth`;
+
+        const modeTextEl = document.getElementById('mgmt-active-mode-text');
+        modeTextEl.textContent = activeMode === 'family' ? 'FAMILY BUDGET' : 'PERSONAL BUDGET';
+        modeTextEl.className = activeMode === 'family'
+          ? 'font-title text-title-md text-light-on-lavender-container'
+          : 'font-title text-title-md text-light-primary';
+
+        const budgetLaari = Number(familyState.sharedBudgetLaari) || 0;
+        const spentLaari = Number(familyState.sharedSpentLaari) || 0;
+        const remainingLaari = budgetLaari - spentLaari;
+        document.getElementById('mgmt-shared-budget').textContent = `MVR ${formatMvr(budgetLaari)}`;
+        document.getElementById('mgmt-shared-remaining').textContent = `MVR ${formatMvr(remainingLaari)}`;
+
+        // Invitations (Owner only)
+        document.getElementById('owner-invite-section').hidden = !isOwner;
+        const invList = document.getElementById('invitations-list');
+        const invEmpty = document.getElementById('invitations-empty');
+        const activeInvs = (familyState.invitations || []).filter((inv) => inv.status === 'active');
+        invList.innerHTML = '';
+        invEmpty.hidden = activeInvs.length > 0;
+
+        activeInvs.forEach((inv) => {
+          const li = document.createElement('li');
+          li.className = 'rounded-xl bg-light-background border border-light-divider p-gutter-md flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = `
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg text-light-on-surface">${inv.token}</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Single-use · Expires ${inv.expiresAtLabel}</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-inv-action="show" class="px-gutter-sm py-1.5 rounded-lg bg-light-sky-container text-light-on-sky-container font-label text-label-sm">QR</button>
+              <button type="button" data-inv-action="revoke" class="px-gutter-sm py-1.5 rounded-lg bg-light-pink-container text-light-on-pink-container font-label text-label-sm">Revoke</button>
+            </div>
+          `;
+          li.querySelector('[data-inv-action="show"]').addEventListener('click', () => {
+            activeQrToken = inv.token;
+            document.getElementById('qr-token-text').textContent = inv.token;
+            document.getElementById('qr-expiry-text').textContent = `Single-use · Expires ${inv.expiresAtLabel}`;
+            openModal(document.getElementById('qr-display-modal'));
+          });
+          li.querySelector('[data-inv-action="revoke"]').addEventListener('click', () => {
+            inv.status = 'revoked';
+            saveState();
+            render();
+            showToast('Invitation revoked');
+          });
+          invList.appendChild(li);
+        });
+
+        // Members List
+        const membersList = document.getElementById('members-list');
+        document.getElementById('members-count-badge').textContent = `${familyState.members.length} Member${familyState.members.length === 1 ? '' : 's'}`;
+        membersList.innerHTML = '';
+
+        familyState.members.forEach((m) => {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm';
+          const isMe = m.deviceId === deviceId;
+          const canRemove = isOwner && m.role !== 'owner';
+          li.innerHTML = `
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-9 h-9 rounded-full ${m.role === 'owner' ? 'bg-light-lavender-container text-light-on-lavender-container' : 'bg-light-mint-container text-light-on-mint-container'} flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">${m.role === 'owner' ? 'shield_person' : 'person'}</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium member-label"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${m.deviceId} · ${m.status}</span>
+              </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-gutter-xs py-0.5 rounded-full bg-light-background border border-light-divider font-label text-label-sm text-light-on-surface-variant">${m.role === 'owner' ? 'Owner' : 'Member'}</span>
+              ${canRemove ? '<button type="button" data-remove-member class="px-gutter-sm py-1 rounded-lg bg-light-pink-container text-light-on-pink-container font-label text-label-sm">Remove</button>' : ''}
+            </div>
+          `;
+          li.querySelector('.member-label').textContent = `${m.label}${isMe ? ' (This Phone)' : ''}`;
+          const rmBtn = li.querySelector('[data-remove-member]');
+          if (rmBtn) {
+            rmBtn.addEventListener('click', () => {
+              pendingConfirmAction = { type: 'remove_member', deviceId: m.deviceId, label: m.label };
+              document.getElementById('confirm-family-title').textContent = 'Remove Member?';
+              document.getElementById('confirm-family-message').textContent =
+                `Remove "${m.label}" (${m.deviceId})? Their access to shared family data will be revoked immediately without deleting household history.`;
+              openModal(document.getElementById('confirm-family-modal'));
+            });
+          }
+          membersList.appendChild(li);
+        });
+
+        document.getElementById('btn-delete-family').hidden = !isOwner;
+        document.getElementById('btn-leave-family').hidden = isOwner;
+
+        // Shared Shopping Summary
+        const sharedShop = Array.isArray(familyState.sharedShoppingList) ? familyState.sharedShoppingList : [];
+        const pendingShop = sharedShop.filter((it) => it.status !== 'purchased');
+        const purchasedShop = sharedShop.filter((it) => it.status === 'purchased');
+        document.getElementById('mgmt-shopping-counts').textContent = `${pendingShop.length} pending · ${purchasedShop.length} purchased`;
+        const shopListEl = document.getElementById('mgmt-shopping-list');
+        const shopEmptyEl = document.getElementById('mgmt-shopping-empty');
+        shopListEl.innerHTML = '';
+        shopEmptyEl.hidden = sharedShop.length > 0;
+        sharedShop.slice(0, 6).forEach((it) => {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm';
+          const isPurchased = it.status === 'purchased';
+          const qtyStr = Number(it.qty) || 1;
+          const unitStr = it.packageSize ? `${qtyStr} ${it.unit || 'piece'} (${it.packageSize})` : `${qtyStr} ${it.unit || 'piece'}`;
+          const whoText = isPurchased
+            ? `Purchased by ${it.purchasedBy || 'Member'}`
+            : `Added by ${it.addedBy || 'Member'}`;
+          li.innerHTML = `
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate shop-item-name"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shop-item-meta"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full font-label text-label-sm shrink-0 ${isPurchased ? 'bg-light-mint-container text-light-on-mint-container' : 'bg-light-warning-container text-light-on-warning-container'}">${isPurchased ? 'Purchased' : 'Pending'}</span>
+          `;
+          li.querySelector('.shop-item-name').textContent = `${it.name || 'Item'} · ${unitStr}`;
+          li.querySelector('.shop-item-meta').textContent = whoText;
+          shopListEl.appendChild(li);
+        });
+      };
+
+      // Create Family Flow
+      document.getElementById('btn-open-create-family').addEventListener('click', () => {
+        openModal(document.getElementById('create-family-modal'));
+      });
+      document.getElementById('close-create-family-btn').addEventListener('click', closeAllModals);
+      document.getElementById('cancel-create-family-btn').addEventListener('click', closeAllModals);
+
+      let isCreatingFamily = false;
+      document.getElementById('create-family-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isCreatingFamily) return;
+        if (familyState) {
+          showToast('Already connected to a family');
+          closeAllModals();
+          return;
+        }
+        const name = document.getElementById('create-family-name').value.trim();
+        const ownerLabel = document.getElementById('create-owner-label').value.trim() || 'Owner';
+        const budgetAmt = parseFloat(document.getElementById('create-shared-budget').value);
+        if (!name || isNaN(budgetAmt) || budgetAmt < 0) return;
+
+        isCreatingFamily = true;
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Creating...';
+        }
+        try {
+          const famId = 'FAM-' + Math.floor(1000 + Math.random() * 9000);
+          familyState = {
+            familyId: famId,
+            familyName: name,
+            sharedBudgetLaari: Math.round(budgetAmt * 100),
+            sharedSpentLaari: 0,
+            members: [
+              {
+                deviceId,
+                label: ownerLabel,
+                role: 'owner',
+                status: 'Local Only (Pending Cloud Sync)',
+              },
+            ],
+            invitations: [],
+            sharedTransactions: [],
+            sharedShoppingList: [],
+          };
+          activeMode = 'family';
+          saveState();
+          closeAllModals();
+          render();
+          showToast(`${name} created`);
+        } finally {
+          isCreatingFamily = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Create Family';
+          }
+        }
+      });
+
+      // Join Family Flow
+      const resetJoinModal = () => {
+        pendingJoinPreview = null;
+        document.getElementById('join-step-scan').hidden = false;
+        document.getElementById('join-step-confirm').hidden = true;
+        document.getElementById('join-token-input').value = '';
+      };
+
+      document.getElementById('btn-open-join-family').addEventListener('click', () => {
+        resetJoinModal();
+        openModal(document.getElementById('join-family-modal'));
+      });
+      document.getElementById('close-join-family-btn').addEventListener('click', closeAllModals);
+      document.getElementById('cancel-join-confirm-btn').addEventListener('click', closeAllModals);
+
+      document.getElementById('btn-demo-scan-qr').addEventListener('click', () => {
+        document.getElementById('join-token-input').value = 'INV-8492-DEMO';
+      });
+
+      document.getElementById('join-validate-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const token = document.getElementById('join-token-input').value.trim().toUpperCase();
+        if (!token.startsWith('INV-') || token.length < 8) {
+          showToast('Invalid or expired QR token');
+          return;
+        }
+        pendingJoinPreview = {
+          token,
+          familyId: 'FAM-8492',
+          familyName: 'Family Budget',
+          ownerLabel: 'Owner',
+          sharedBudgetLaari: 0,
+          sharedSpentLaari: 0,
+        };
+        document.getElementById('join-preview-family-name').textContent = pendingJoinPreview.familyName;
+        document.getElementById('join-preview-meta').textContent = `Family ID: ${pendingJoinPreview.familyId} · Owner: ${pendingJoinPreview.ownerLabel}`;
+        document.getElementById('join-step-scan').hidden = true;
+        document.getElementById('join-step-confirm').hidden = false;
+      });
+
+      document.getElementById('confirm-join-family-btn').addEventListener('click', () => {
+        if (!pendingJoinPreview) return;
+        const memberLabel = document.getElementById('join-member-label').value.trim() || 'Member';
+        familyState = {
+          familyId: pendingJoinPreview.familyId,
+          familyName: pendingJoinPreview.familyName,
+          sharedBudgetLaari: pendingJoinPreview.sharedBudgetLaari,
+          sharedSpentLaari: pendingJoinPreview.sharedSpentLaari,
+          members: [
+            { deviceId: 'dev-OWNER1', label: pendingJoinPreview.ownerLabel, role: 'owner', status: 'Local Only (Pending Cloud Sync)' },
+            { deviceId, label: memberLabel, role: 'member', status: 'Local Only (Pending Cloud Sync)' },
+          ],
+          invitations: [],
+          sharedTransactions: [],
+          sharedShoppingList: [],
+        };
+        activeMode = 'family';
+        saveState();
+        closeAllModals();
+        render();
+        showToast(`Joined ${familyState.familyName}`);
+      });
+
+      // QR Invitation Generation
+      document.getElementById('btn-generate-qr').addEventListener('click', () => {
+        if (!familyState) return;
+        const token = 'INV-' + familyState.familyId.replace('FAM-', '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const inv = { token, status: 'active', expiresAtLabel: 'in 15 min' };
+        familyState.invitations = familyState.invitations || [];
+        familyState.invitations.unshift(inv);
+        activeQrToken = token;
+        saveState();
+        render();
+        document.getElementById('qr-token-text').textContent = token;
+        document.getElementById('qr-expiry-text').textContent = 'Single-use · Expires in 15 min';
+        openModal(document.getElementById('qr-display-modal'));
+      });
+      document.getElementById('close-qr-display-btn').addEventListener('click', closeAllModals);
+
+      document.getElementById('btn-copy-invite-token').addEventListener('click', async () => {
+        if (!activeQrToken) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(activeQrToken);
+          }
+        } catch (e) {}
+        showToast('Invite token copied');
+      });
+
+      document.getElementById('btn-simulate-member-join').addEventListener('click', () => {
+        if (!familyState || !activeQrToken) return;
+        const inv = (familyState.invitations || []).find((i) => i.token === activeQrToken && i.status === 'active');
+        if (!inv) {
+          showToast('Invitation already used or revoked');
+          return;
+        }
+        inv.status = 'used';
+        const nextName = 'Member ' + familyState.members.length;
+        familyState.members.push({
+          deviceId: 'dev-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+          label: nextName,
+          role: 'member',
+          status: 'Local Only (Pending Cloud Sync)',
+        });
+        saveState();
+        closeAllModals();
+        render();
+        showToast(`${nextName} joined via QR`);
+      });
+
+      // Mode Toggle on Management Screen
+      document.getElementById('mgmt-toggle-mode-btn').addEventListener('click', () => {
+        if (!familyState) return;
+        activeMode = activeMode === 'family' ? 'personal' : 'family';
+        saveState();
+        render();
+        showToast(activeMode === 'family' ? 'Switched to Family Budget' : 'Switched to Personal Budget');
+      });
+
+      // Update Shared Budget
+      document.getElementById('btn-edit-shared-budget').addEventListener('click', () => {
+        if (!familyState) return;
+        document.getElementById('shared-budget-input').value = ((Number(familyState.sharedBudgetLaari) || 0) / 100).toFixed(2);
+        openModal(document.getElementById('shared-budget-modal'));
+      });
+      document.getElementById('close-shared-budget-btn').addEventListener('click', closeAllModals);
+      document.getElementById('cancel-shared-budget-btn').addEventListener('click', closeAllModals);
+      let isSavingSharedBudget = false;
+      document.getElementById('shared-budget-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isSavingSharedBudget || !familyState) return;
+        const amt = parseFloat(document.getElementById('shared-budget-input').value);
+        if (isNaN(amt) || amt < 0) return;
+        isSavingSharedBudget = true;
+        const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          familyState.sharedBudgetLaari = Math.round(amt * 100);
+          saveState();
+          closeAllModals();
+          render();
+          showToast('Shared budget updated');
+        } finally {
+          isSavingSharedBudget = false;
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      // Delete / Leave Family Confirmation
+      document.getElementById('btn-delete-family').addEventListener('click', () => {
+        pendingConfirmAction = { type: 'delete_family' };
+        document.getElementById('confirm-family-title').textContent = 'Delete Family Budget?';
+        document.getElementById('confirm-family-message').textContent =
+          'This removes all shared family records, invalidates invitations, and revokes member access. Your Personal Budget stays private and untouched.';
+        openModal(document.getElementById('confirm-family-modal'));
+      });
+      document.getElementById('btn-leave-family').addEventListener('click', () => {
+        pendingConfirmAction = { type: 'leave_family' };
+        document.getElementById('confirm-family-title').textContent = 'Leave Family Budget?';
+        document.getElementById('confirm-family-message').textContent =
+          'This disconnects your phone from the shared household. Your Personal Budget remains intact.';
+        openModal(document.getElementById('confirm-family-modal'));
+      });
+      document.getElementById('close-confirm-family-btn').addEventListener('click', closeAllModals);
+      document.getElementById('cancel-confirm-family-btn').addEventListener('click', closeAllModals);
+
+      document.getElementById('execute-confirm-family-btn').addEventListener('click', () => {
+        if (!pendingConfirmAction) return;
+        if (pendingConfirmAction.type === 'remove_member' && familyState) {
+          familyState.members = familyState.members.filter((m) => m.deviceId !== pendingConfirmAction.deviceId);
+          saveState();
+          closeAllModals();
+          render();
+          showToast(`${pendingConfirmAction.label} removed`);
+        } else if (pendingConfirmAction.type === 'delete_family' || pendingConfirmAction.type === 'leave_family') {
+          familyState = null;
+          activeMode = 'personal';
+          saveState();
+          closeAllModals();
+          render();
+          showToast(pendingConfirmAction.type === 'delete_family' ? 'Family Budget deleted' : 'Left Family Budget');
+        }
+        pendingConfirmAction = null;
+      });
+
+      const FamilySyncAdapter = {
+        mode: 'local-only',
+        syncEnabled: false,
+        excludedKeys: ['mybudget_bank_accounts_v1', 'mybudget_bank_tx_v1', 'mybudget_monthly_budget_v1'],
+        pushHouseholdState: async (payload) => ({ ok: false, reason: 'Cloud sync not connected', localOnly: true, payload }),
+        pullHouseholdState: async () => ({ ok: false, reason: 'Cloud sync not connected', localOnly: true }),
+      };
+      window.MyBudgetFamilySyncAdapter = FamilySyncAdapter;
+
+      function updateStatusBarTime() {
+        const el = document.getElementById('status-bar-time');
+        if (!el) return;
+        const d = new Date();
+        el.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      updateStatusBarTime();
+      window.addEventListener('focus', () => {
+        updateStatusBarTime();
+        loadState();
+        render();
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === FAMILY_KEY || e.key === MODE_KEY) {
+          loadState();
+          render();
+        }
+      });
+
+      loadState();
+      render();
+    })();
+  </script>
+  <script>(function () {
+  const SETTINGS_KEY = 'mybudget_settings_v1';
+  const LEGACY_KEY = 'my_budget_app_settings_v1';
+
+  const DICT = {
+    // Navigation & App Shell
+    'Home': 'ހޯމް',
+    'Shopping': 'ޝޮޕިންގ',
+    'Prices': 'އަގުތައް',
+    'Setting': 'ސެޓިންގ',
+    'Settings': 'ސެޓިންގްސް',
+    'My Budget': 'މައި ބަޖެޓް',
+    'My Budget · Offline-First Edition': 'މައި ބަޖެޓް · އޮފްލައިން އެޑިޝަން',
+    'My Budget · Preferences & Controls': 'މައި ބަޖެޓް · ސެޓިންގްސް',
+    'Back': 'ފަހަތަށް',
+    'Close': 'ލައްޕާ',
+    'Cancel': 'ކެންސަލް',
+    'Confirm': 'ޔަޤީންކުރޭ',
+    'Save': 'ސޭވްކުރޭ',
+    'Delete': 'ޑިލީޓްކުރޭ',
+    'Edit': 'އެޑިޓްކުރޭ',
+    'Done': 'ނިމިއްޖެ',
+    'Add': 'އިތުރުކުރޭ',
+    'Open': 'ހުޅުވާ',
+    'Refresh': 'ރިފްރެޝް',
+    'Reset': 'ރީސެޓް',
+    'Check': 'ޗެކްކުރޭ',
+    'Restore': 'ރީސްޓޯރ',
+    'Back Up': 'ބެކަޕް',
+    'Copy Token': 'ޓޯކަން ކޮޕީ',
+
+    // Modes & Badges
+    'Personal': 'ޕާސަނަލް',
+    'Family': 'ފެމިލީ',
+    'PERSONAL': 'ޕާސަނަލް',
+    'FAMILY': 'ފެމިލީ',
+    'PERSONAL BUDGET': 'ޕާސަނަލް ބަޖެޓް',
+    'FAMILY BUDGET': 'ފެމިލީ ބަޖެޓް',
+    'Personal Budget': 'ޕާސަނަލް ބަޖެޓް',
+    'Family Budget': 'ފެމިލީ ބަޖެޓް',
+    'Shared Budget': 'ޝެއަރޑް ބަޖެޓް',
+    'Switch Mode': 'މޯޑް ބަދަލުކުރޭ',
+    'Active workspace: Personal': 'މިހާރު ބޭނުންކުރާ މޯޑް: ޕާސަނަލް',
+    'One Household, Separate Phones': 'އެއް ގެއެއް، ވަކި ފޯނުތަކެއް',
+    'This Phone\'s Active Mode': 'މި ފޯނުގެ އެކްޓިވް މޯޑް',
+
+    // Home Dashboard
+    'Remaining Monthly Budget': 'މަހު ބަޖެޓުން ބާކީ',
+    'Left of 1,000.00 Budget': '1,000.00 ބަޖެޓުން ބާކީ',
+    '20% of monthly cap used': 'މަހު ލިމިޓުގެ 20% ބޭނުންކުރެވިއްޖެ',
+    '14 days left': '14 ދުވަސް ބާކީ',
+    'Budget': 'ބަޖެޓް',
+    'Spent': 'ޚަރަދުވި',
+    'Daily Avg': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Average': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Recommended': 'ދުވާލަކަށް ލަފާދޭ',
+    'Quick Actions': 'އަވަސް ޚިދުމަތްތައް',
+    'Add Spend': 'ޚަރަދު އިތުރުކުރޭ',
+    'Scan Receipt': 'ރަސީދު ސްކޭން',
+    'Shopping List': 'ޝޮޕިންގ ލިސްޓް',
+    'Report': 'ރިޕޯޓް',
+    'Bills & Rent': 'ބިލްތަކާއި ކުލި',
+    'Plan to Do': 'ކުރަން ހުރި ކަންކަން',
+    'Bank & Savings': 'ބޭންކާއި ސޭވިންގްސް',
+    'Spending by Category': 'ކެޓަގަރީން ޚަރަދު',
+    'Recent Spending': 'ފަހުގެ ޚަރަދުތައް',
+    'Latest 8': 'ފަހު 8',
+    'All Months': 'ހުރިހާ މަހެއް',
+    'This Month': 'މި މަސް',
+    'Last Month': 'ދިޔަ މަސް',
+    'Next Month': 'އަންނަ މަސް',
+    'Today': 'މިއަދު',
+    'SMS Detection': 'އެސްއެމްއެސް ޑިޓެކްޝަން',
+    'Auto-track bank & utility SMS alerts': 'ބޭންކާއި ބިލް އެސްއެމްއެސް އޮޓޯއިން ޓްރެކްކުރޭ',
+
+    // Categories
+    'Food': 'ކާބޯތަކެތި',
+    'Transport': 'ދަތުރުފަތުރު',
+    'Bills': 'ބިލްތައް',
+    'Health': 'ޞިއްޙަތު',
+    'Pantry': 'ޕޭންޓްރީ',
+    'Dairy': 'ޑެއިރީ',
+    'Bakery': 'ބޭކަރީ',
+    'Others': 'އެހެނިހެން',
+    'Other': 'އެހެނިހެން',
+    'Electricity': 'ކަރަންޓު',
+    'Water': 'ފެން',
+    'Internet': 'އިންޓަނެޓް',
+    'Phone Bill': 'ފޯނު ބިލް',
+    'Rent': 'ކުލި',
+    'Home Repair': 'ގޭގެ މަރާމާތު',
+    'Category': 'ކެޓަގަރީ',
+
+    // Budget Modal & Budget Settings
+    'Monthly Budget': 'މަހު ބަޖެޓް',
+    'Monthly Limit': 'މަހު ލިމިޓް',
+    'Monthly Budget (MVR)': 'މަހު ބަޖެޓް (MVR)',
+    'Budget Amount (MVR)': 'ބަޖެޓް އަދަދު (MVR)',
+    'Budget Month': 'ބަޖެޓް މަސް',
+    'Start Date': 'ފެށޭ ތާރީޚު',
+    'End Date': 'ނިމޭ ތާރީޚު',
+    'Take Money From (Account)': 'ފައިސާ ނަގާ އެކައުންޓް',
+    'Manual / Cash (No bank deduction)': 'މެނުއަލް / ކޭޝް (ބޭންކުން ނުކެނޑޭ)',
+    'No bank deduction — sets budget limit only': 'ބޭންކުން ނުކެނޑޭ — ހަމައެކަނި ބަޖެޓް ލިމިޓް',
+    'Update Budget': 'ބަޖެޓް އަޕްޑޭޓްކުރޭ',
+    'Save Budget': 'ބަޖެޓް ސޭވްކުރޭ',
+    'Budget Settings': 'ބަޖެޓް ސެޓިންގްސް',
+    'Monthly': 'މަހުން މަހަށް',
+    'Bi-Weekly': 'ދެ ހަފްތާއިން',
+    'Weekly': 'ހަފްތާއިން',
+    'Category Limits': 'ކެޓަގަރީ ލިމިޓްތައް',
+    'Soft caps for each spending group': 'ކޮންމެ ބަޔަކަށް ކަނޑައެޅޭ ލިމިޓް',
+    'Alerts & Tracking': 'އެލާޓްތަކާއި ޓްރެކިންގ',
+    '80% Budget Alert': '80% ބަޖެޓް އެލާޓް',
+    'Daily Pace Warning': 'ދުވާލު ޚަރަދު އިންޒާރު',
+    'Rollover Unspent Balance': 'ބާކީ ފައިސާ އަންނަ މަހަށް',
+    'Bank SMS Auto-Track': 'ބޭންކް އެސްއެމްއެސް އޮޓޯ-ޓްރެކް',
+    'Bills & Rent SMS': 'ބިލްތަކާއި ކުލި އެސްއެމްއެސް',
+    'Android SMS Permissions': 'އެންޑްރޮއިޑް އެސްއެމްއެސް ހުއްދަތައް',
+    'Reset Month': 'މަސް ރީސެޓްކުރޭ',
+    'Clear December 2026 entries': 'ޑިސެމްބަރު 2026 ގެ ޚަރަދުތައް ފޮހެލާ',
+    'Total spending cap for December': 'ޑިސެމްބަރު މަހުގެ ޖުމްލަ ލިމިޓް',
+
+    // Add Spend Modal
+    'Amount (MVR)': 'އަދަދު (MVR)',
+    'Shop Name': 'ފިހާރައިގެ ނަން',
+    'Shop': 'ފިހާރަ',
+    'Date': 'ތާރީޚު',
+    'Note': 'ނޯޓް',
+    'Description': 'ތަފްޞީލު',
+    'Description (optional)': 'ތަފްޞީލު (އިޚްތިޔާރީ)',
+    'Save Spend': 'ޚަރަދު ސޭވްކުރޭ',
+    'Items & Units (Optional)': 'ތަކެއްޗާއި ޔުނިޓް (އިޚްތިޔާރީ)',
+    'Add Item': 'އައިޓަމް އިތުރުކުރޭ',
+    'Product Name': 'ޕްރޮޑަކްޓް ނަން',
+    'Product name': 'ޕްރޮޑަކްޓް ނަން',
+    'Qty': 'އަދަދު',
+    'Unit': 'ޔުނިޓް',
+    'Unit Price (MVR)': 'ޔުނިޓް އަގު (MVR)',
+    'Items Subtotal': 'އައިޓަމްތަކުގެ ޖުމްލަ',
+    'Auto-summed from items': 'އައިޓަމްތަކުން އޮޓޯއިން ޖުމްލަ',
+
+    // Bank & Savings
+    'All Accounts': 'ހުރިހާ އެކައުންޓެއް',
+    'Your Accounts': 'ތިބާގެ އެކައުންޓްތައް',
+    'Total Across All Accounts': 'ހުރިހާ އެކައުންޓެއްގެ ޖުމްލަ',
+    'Bank': 'ބޭންކް',
+    'Saving': 'ސޭވިންގ',
+    'Debit': 'ޑެބިޓް',
+    'Bank · Saving · Debit': 'ބޭންކް · ސޭވިންގ · ޑެބިޓް',
+    'Add Account': 'އެކައުންޓް އިތުރުކުރޭ',
+    'Add Income': 'އާމްދަނީ އިތުރުކުރޭ',
+    'Add Income to Account': 'އެކައުންޓަށް އާމްދަނީ އިތުރުކުރޭ',
+    'Bank Name (Manual)': 'ބޭންކުގެ ނަން (މެނުއަލް)',
+    'Account Type': 'އެކައުންޓްގެ ބާވަތް',
+    'Account Name': 'އެކައުންޓްގެ ނަން',
+    'Account Number': 'އެކައުންޓް ނަންބަރު',
+    'Starting Balance (MVR)': 'ފެށޭ ބެލެންސް (MVR)',
+    'Create Account': 'އެކައުންޓް ހަދާ',
+    'Current Account': 'ކަރަންޓް އެކައުންޓް',
+    'Current Account (Business)': 'ކަރަންޓް އެކައުންޓް (ބިޒްނަސް)',
+    'Wadiah Retail Current Account': 'ވަދީޢާ ރީޓެއިލް ކަރަންޓް އެކައުންޓް',
+    'Saving Account': 'ސޭވިންގ އެކައުންޓް',
+    'BML (Bank of Maldives)': 'ބީއެމްއެލް (ބޭންކް އޮފް މޯލްޑިވްސް)',
+    'MIB (Maldives Islamic Bank)': 'އެމްއައިބީ (މޯލްޑިވްސް އިސްލާމިކް ބޭންކް)',
+    'Manual': 'މެނުއަލް',
+    'Open Vault': 'ވޯލްޓް ހުޅުވާ',
+    'Current Balance': 'މިހާރުގެ ބެލެންސް',
+    'Untouched Savings': 'ނުނަގާ ހުރި ސޭވިންގްސް',
+    'Untouched Account Savings': 'އެކައުންޓުގައި ހުރި ސޭވިންގްސް',
+    'Vault': 'ވޯލްޓް',
+    'Income': 'އާމްދަނީ',
+    'To Budget': 'ބަޖެޓަށް',
+    'Withdraw': 'ފައިސާ ނަގާ',
+    'Withdrawn': 'ނެގުނު',
+    'Funded': 'ފަންޑުކުރެވުނު',
+    'Unspent': 'ޚަރަދުނުވެ ބާކީ',
+    'Move to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Move to Budget': 'ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Return to Bank': 'ބޭންކަށް އަނބުރާ',
+    'Return to Account': 'އެކައުންޓަށް އަނބުރާ',
+    'Return Unspent to Account': 'ބާކީ ފައިސާ އެކައުންޓަށް',
+    'Vanishing-Cent Check': 'ބެލެންސް ޗެކް',
+    'Compare calculated balance with real bank app': 'ބޭންކް އެޕާ ބެލެންސް އަޅާކިޔާ',
+    'Actual Account Balance (MVR)': 'އަސްލު ބޭންކް ބެލެންސް (MVR)',
+    'Financial Overview': 'މާލީ ޚުލާޞާ',
+    'Transaction History': 'ޓްރާންސެކްޝަން ތާރީޚު',
+    'Total Income': 'ޖުމްލަ އާމްދަނީ',
+    'Total Budget Funded': 'ބަޖެޓަށް ލެވުނު ޖުމްލަ',
+    'Total Direct Withdrawals': 'ސީދާ ނެގުނު ޖުމްލަ',
+    'Total Returned Savings': 'އަނބުރާ ލެވުނު ޖުމްލަ',
+    'Delete Account?': 'އެކައުންޓް ފޮހެލަންވީތަ؟',
+    'Delete Transaction?': 'ޓްރާންސެކްޝަން ފޮހެލަންވީތަ؟',
+    'Edit Transaction': 'ޓްރާންސެކްޝަން އެޑިޓް',
+    'Record Withdrawal': 'ފައިސާ ނެގުން ރެކޯޑްކުރޭ',
+    'Record Balance Adjustment': 'ބެލެންސް އެޖަސްޓްމަންޓް',
+    'Edit Account': 'އެކައުންޓް އެޑިޓްކުރޭ',
+    'Save Changes': 'ބަދަލުތައް ސޭވްކުރޭ',
+    'No accounts yet. Tap Add Account to create one.': 'އަދި އެކައުންޓެއް ނެތް. އެކައުންޓް އިތުރުކުރޭ އަށް ފިތާލާ.',
+    'Funded once from account · Spending stays in budget': 'އެކައުންޓުން އެއްފަހަރު ފަންޑުކުރެވޭ · ޚަރަދުތައް ބަޖެޓުގައި',
+    'Not Funded': 'ފަންޑުނުކުރެވޭ',
+    'Total Budget Funded (All Accounts)': 'ޖުމްލަ ބަޖެޓް ފަންޑު (ހުރިހާ އެކައުންޓް)',
+    'Funded from This Account': 'މި އެކައުންޓުން ފަންޑުކުރެވުނު',
+    'Total Actual Spending': 'ޖުމްލަ ޚަރަދު',
+    'Exact Match · No missing cents': 'ބަރާބަރު · އެއްވެސް ފައިސާއެއް މަދެއްނޫން',
+    'Investigate & Record Adjustment': 'ބަލައި އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'No matching transactions for this account.': 'މި އެކައުންޓާ ގުޅޭ ޓްރާންސެކްޝަނެއް ނެތް.',
+    'Search income, withdrawal, adjustment...': 'އާމްދަނީ، ނެގުން، އެޖަސްޓްމަންޓް ހޯދާ...',
+    'e.g. SBI, MCB, Cash Wallet': 'މިސާލު: އެސްބީއައި، އެމްސީބީ، ކޭޝް',
+    'e.g. HASN.SOBAAH': 'މިސާލު: HASN.SOBAAH',
+    'e.g. 7720475828001': 'މިސާލު: 7720475828001',
+    'e.g. December salary deposit': 'މިސާލު: މަހު މުސާރަ ޖަމާ',
+    'e.g. Clinic emergency bill': 'މިސާލު: ކުލިނިކް އެމަޖެންސީ ބިލް',
+    'e.g. Monthly SMS alert fee': 'މިސާލު: މަހު އެސްއެމްއެސް ފީ',
+    'Income Type': 'އާމްދަނީގެ ބާވަތް',
+    'Monthly Salary': 'މަހު މުސާރަ',
+    'Overtime': 'އޯވަޓައިމް',
+    'Bonus': 'ބޯނަސް',
+    'Allowance': 'އެލަވަންސް',
+    'Freelance Income': 'ފްރީލާންސް އާމްދަނީ',
+    'Other Income': 'އެހެނިހެން އާމްދަނީ',
+    'Withdrawal Reason': 'ފައިސާ ނެގި ސަބަބު',
+    'Emergency payment': 'އެމަޖެންސީ ޚަރަދު',
+    'Bank transfer': 'ބޭންކް ޓްރާންސްފަރ',
+    'ATM withdrawal': 'އޭޓީއެމް އިން ނެގުން',
+    'Personal purchase': 'އަމިއްލަ ގަތުމެއް',
+    'Likely Cause': 'ސަބަބުކަމަށް ލަފާކުރެވޭ',
+    'Unrecorded bank charge (SMS / card fee)': 'ރެކޯޑްނުވާ ބޭންކް ފީ (އެސްއެމްއެސް / ކާޑު)',
+    'Unaccounted / missing money': 'ހިސާބުނުވާ / މަދުވާ ފައިސާ',
+    'Forgotten withdrawal': 'ހަނދާންނެތިފައިވާ ނެގުމެއް',
+    'Correction for manual entry': 'މެނުއަލް އެންޓްރީ އިޞްލާޙު',
+    'Record Adjustment': 'އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'Save & Recalculate': 'ސޭވްކޮށް އަލުން ހިސާބުކުރޭ',
+    'Amount to Return (MVR)': 'އަނބުރާ ލާ އަދަދު (MVR)',
+    'Budget Synced': 'ބަޖެޓާ ގުޅިފައި',
+    'Budget Fund': 'ބަޖެޓް ފަންޑު',
+    'Budget Return': 'ބަޖެޓް އަނބުރާ',
+    'Withdrawal': 'ފައިސާ ނެގުން',
+    'Adjustment': 'އެޖަސްޓްމަންޓް',
+    'Saved': 'ސޭވްވެއްޖެ',
+    'Are you sure you want to delete this account? The account will be removed, while its transaction history will be kept.': 'މި އެކައުންޓް ފޮހެލަން ޔަޤީންތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.',
+    'Are you sure you want to delete this transaction?': 'މި ޓްރާންސެކްޝަން ފޮހެލަން ޔަޤީންތަ؟',
+    // Bank & Savings Errors & Toasts
+    'Device storage is unavailable. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖް ލިބެން ނެތް. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to access device storage. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖަށް ނުވަދެވުނު. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to read saved accounts (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ އެކައުންޓްތައް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to read saved monthly budget (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ މަހު ބަޖެޓް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to save. Check device storage.': 'ސޭވް ނުކުރެވުނު. ޑިވައިސް ސްޓޯރޭޖް ޗެކްކުރޭ.',
+    'Unable to archive transactions (corrupted archive). Account was not deleted.': 'ޓްރާންސެކްޝަންތައް އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Unable to archive transaction history. Account was not deleted.': 'ޓްރާންސެކްޝަން ތާރީޚު އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Account removed (transaction history kept)': 'އެކައުންޓް ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)',
+    'Deleting this transaction would make the account balance negative.': 'މި ޓްރާންސެކްޝަން ފޮހެލައިފިނަމަ ބެލެންސް މައިނަސްވާނެ.',
+    'Cannot make account balance negative': 'އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ',
+    'Transaction deleted & balances recalculated': 'ޓްރާންސެކްޝަން ފޮހެލައި ބެލެންސް އަލުން ހިސާބުކުރެވިއްޖެ',
+    'Enter bank name for Manual option.': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ.',
+    'Enter bank name for Manual option': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ',
+    'Enter an account name.': 'އެކައުންޓްގެ ނަން ޖަހާ.',
+    'Enter an account number.': 'އެކައުންޓް ނަންބަރު ޖަހާ.',
+    'Enter a valid starting balance (0 or more).': 'ޞައްޙަ ފެށޭ ބެލެންސެއް (0 ނުވަތަ އެއަށްވުރެ މަތި) ޖަހާ.',
+    'Enter account name, account number, and balance': 'އެކައުންޓްގެ ނަން، ނަންބަރު އަދި ބެލެންސް ޖަހާ',
+    'Balance is too large.': 'ބެލެންސް މާ ބޮޑު.',
+    'Balance is too large': 'ބެލެންސް މާ ބޮޑު',
+    'Starting balance is too low for existing transactions (would make balance negative).': 'ފެށޭ ބެލެންސް މާ ކުޑަ (މިހާރުގެ ޓްރާންސެކްޝަންތަކާއެކު ބެލެންސް މައިނަސްވާނެ).',
+    'No unspent budget left to return': 'އަނބުރާ ލާނެ ބާކީ ބަޖެޓެއް ނެތް',
+    'This account has no funded budget to return': 'މި އެކައުންޓުން ފަންޑުކޮށްފައިވާ ބަޖެޓެއް ނެތް',
+    'Enter a valid amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ އަދަދެއް ޖަހާ.',
+    'Enter a valid amount': 'ޞައްޙަ އަދަދެއް ޖަހާ',
+    'Income added': 'އާމްދަނީ އިތުރުކުރެވިއްޖެ',
+    'Enter a valid budget amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ބަޖެޓް އަދަދެއް ޖަހާ.',
+    'Insufficient account balance for this transfer.': 'މި ޓްރާންސްފަރަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Insufficient account balance': 'އެކައުންޓުގައި ފައިސާ މަދު',
+    'Moved to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރެވިއްޖެ',
+    'Amount exceeds unspent monthly budget.': 'މަހު ބަޖެޓުގައި ބާކީ ހުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds unspent budget': 'ބާކީ ބަޖެޓަށްވުރެ ބޮޑު',
+    'Amount exceeds budget funded from this account.': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds amount funded from this account': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު',
+    'Returned to account': 'އެކައުންޓަށް އަނބުރާ ލެވިއްޖެ',
+    'Enter a valid withdrawal amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ނެގޭ އަދަދެއް ޖަހާ.',
+    'Enter a withdrawal note.': 'ފައިސާ ނެގި ސަބަބު ޖަހާ.',
+    'Enter a valid amount and note': 'ޞައްޙަ އަދަދަކާއި ނޯޓެއް ޖަހާ',
+    'Insufficient account balance for this withdrawal.': 'މި ނެގުމަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Direct withdrawal recorded': 'ސީދާ ފައިސާ ނެގުން ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid non-negative bank balance.': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ.',
+    'Enter a valid bank balance': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ',
+    'Bank balance check saved': 'ބޭންކް ބެލެންސް ޗެކް ސޭވްވެއްޖެ',
+    'Enter the actual bank balance first': 'ފުރަތަމަ އަސްލު ބޭންކް ބެލެންސް ޖަހާ',
+    'Adjustment cannot make the account balance negative.': 'އެޖަސްޓްމަންޓުން އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ.',
+    'Please enter a reconciliation note.': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ.',
+    'Enter a reconciliation note': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ',
+    'Balance adjustment recorded': 'ބެލެންސް އެޖަސްޓްމަންޓް ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid description.': 'ޞައްޙަ ތަފްޞީލެއް ޖަހާ.',
+    'Enter a valid description and amount': 'ޞައްޙަ ތަފްޞީލަކާއި އަދަދެއް ޖަހާ',
+    'This edit would make the account balance negative.': 'މި ބަދަލުން އެކައުންޓް ބެލެންސް މައިނަސްވާނެ.',
+    'Transaction updated & recalculated': 'ޓްރާންސެކްޝަން އަޕްޑޭޓްކޮށް އަލުން ހިސާބުކުރެވިއްޖެ',
+
+    // Shopping List, Prices, Scan Receipt, Report, Bills & Rent, Plan to Do, Family Budget
+    'Add, link or mark paid': 'އިތުރުކުރޭ، ލިންކުކުރޭ ނުވަތަ ދެއްކި',
+    'Purchased': 'ގަނެވުނު',
+    'Pending': 'ބާކީ',
+    'Buy Later': 'ފަހުން ގަންނަން',
+    'Clear Picked': 'ނެގި ތަކެތި ސާފުކުރޭ',
+    'Confirm Purchase': 'ގަތުން ޔަޤީންކުރޭ',
+    'Items Picked': 'ނެގުނު ތަކެތި',
+    'Purchase Total': 'ޖުމްލަ އަގު',
+    'Price Tracker': 'އަގު ޓްރެކަރ',
+    'Price Search': 'އަގު ހޯދާ',
+    'Add Price': 'އަގު އިތުރުކުރޭ',
+    'Add Product Price': 'ޕްރޮޑަކްޓް އަގު އިތުރުކުރޭ',
+    'Save Price': 'އަގު ސޭވްކުރޭ',
+    'Best Overall Store': 'އެންމެ އަގުހެޔޮ ފިހާރަ',
+    'Cheapest Shop for List': 'ލިސްޓަށް އެންމެ ހެޔޮ ފިހާރަ',
+    'Scan Bill': 'ބިލް ސްކޭންކުރޭ',
+    'Recent Scanned Bills': 'ފަހުން ސްކޭންކުރި ބިލްތައް',
+    'Verify & Edit Bill': 'ބިލް ޗެކްކޮށް އެޑިޓްކުރޭ',
+    'Confirm Receipt Spend': 'ރަސީދު ޚަރަދު ޔަޤީންކުރޭ',
+    'Spending Report': 'ޚަރަދު ރިޕޯޓް',
+    'By Category': 'ކެޓަގަރީން',
+    'Trend': 'ޓްރެންޑް',
+    'Budget History': 'ބަޖެޓް ތާރީޚު',
+    'Export Data': 'ޑޭޓާ އެކްސްޕޯޓް',
+    'This Month Bills & Rent': 'މި މަހުގެ ބިލްތަކާއި ކުލި',
+    'Recurring Bills': 'މަހުން މަހަށް އަންނަ ބިލްތައް',
+    'Mark Paid': 'ދެއްކުނުކަމަށް',
+    'Paid': 'ދެއްކިއްޖެ',
+    'Bill Ready': 'ބިލް ތައްޔާރު',
+    'Waiting': 'އިންތިޒާރުގައި',
+    'Pend': 'ފަހަށް',
+    'Pended': 'ފަހަށް ޖެއްސުނު',
+    'Add Plan': 'ޕްލޭން އިތުރުކުރޭ',
+    'Save Plan': 'ޕްލޭން ސޭވްކުރޭ',
+    'Plan Name': 'ޕްލޭންގެ ނަން',
+    'All Plans': 'ހުރިހާ ޕްލޭންތައް',
+    'Next Month (Pended)': 'އަންނަ މަސް (ފަހަށް)',
+    'Create Family Budget': 'ފެމިލީ ބަޖެޓް ހަދާ',
+    'Join Family Budget': 'ފެމިލީ ބަޖެޓާ ގުޅޭ',
+    'Family Members': 'ފެމިލީ މެންބަރުން',
+    'Invite Member': 'މެންބަރަކަށް ދަޢުވަތުދޭ',
+    'Generate QR': 'ކިއުއާރް ހަދާ',
+    'Leave Family Budget': 'ފެމިލީ ބަޖެޓުން ވަކިވޭ',
+    'Delete Family Budget': 'ފެމިލީ ބަޖެޓް ފޮހެލާ',
+
+    // Settings Screen
+    'General': 'ޢާންމު',
+    'Currency': 'ފައިސާ',
+    'Language': 'ބަސް',
+    'App display language': 'އެޕްގައި ބޭނުންކުރާ ބަސް',
+    'English': 'އިނގިރޭސި',
+    'Dhivehi': 'ދިވެހި',
+    'Date Format': 'ތާރީޚު ފޯމެޓް',
+    'Used in receipts and reports': 'ރަސީދާއި ރިޕޯޓްތަކުގައި',
+    'Start of Financial Month': 'މާލީ މަސް ފެށޭ ދުވަސް',
+    'Aligns monthly budget cycle with salary day': 'މުސާރަ ލިބޭ ދުވަހާ ގުޅުވައި',
+    'Dark / Light Mode': 'ޑާކް / ލައިޓް މޯޑް',
+    'Monthly Budget Preferences': 'މަހު ބަޖެޓް ސެޓިންގްސް',
+    'Spending Alerts': 'ޚަރަދު އެލާޓްތައް',
+    'Manage Bank Accounts': 'ބޭންކް އެކައުންޓްތައް',
+    'Savings Goals': 'ސޭވިންގްސް ލަނޑުދަނޑި',
+    'Account Preferences': 'އެކައުންޓް ސެޓިންގްސް',
+    'Bank Transaction History': 'ބޭންކް ޓްރާންސެކްޝަން',
+    'Bills & Payments': 'ބިލްތަކާއި ފައިސާ',
+    'Manage Bill Categories': 'ބިލް ކެޓަގަރީތައް',
+    'Bill Reminders': 'ބިލް ހަނދާންކޮށްދިނުން',
+    'Payment Notifications': 'ފައިސާ ދެއްކުމުގެ ނޯޓިފިކޭޝަން',
+    'Family Sharing': 'ފެމިލީ ޝެއަރިންގ',
+    'Privacy & Security': 'ޕްރައިވެސީއާއި ސެކިއުރިޓީ',
+    'App Lock': 'އެޕް ލޮކް',
+    'Biometric Authentication': 'ބަޔޯމެޓްރިކް ލޮކް',
+    'Privacy Settings': 'ޕްރައިވެސީ ސެޓިންގްސް',
+    'Data Management': 'ޑޭޓާ މެނޭޖްމަންޓް',
+    'Backup Data': 'ޑޭޓާ ބެކަޕް',
+    'Restore Data': 'ޑޭޓާ ރީސްޓޯރ',
+    'Notifications': 'ނޯޓިފިކޭޝަން',
+    'Budget Alerts': 'ބަޖެޓް އެލާޓް',
+    'Payment Reminders': 'ފައިސާ ދެއްކުމުގެ ހަނދާން',
+    'Family Budget Updates': 'ފެމިލީ ބަޖެޓް އަޕްޑޭޓް',
+    'Manage Permissions': 'ހުއްދަތައް ބަލަހައްޓާ',
+    'SMS Settings': 'އެސްއެމްއެސް ސެޓިންގްސް',
+    'Reset Budget': 'ބަޖެޓް ރީސެޓްކުރޭ',
+    'About': 'އެޕާ ބެހޭ',
+    'App Version': 'އެޕް ވާޝަން',
+    'Storage Information': 'ސްޓޯރޭޖް މަޢުލޫމާތު',
+    'Privacy Policy': 'ޕްރައިވެސީ ޕޮލިސީ',
+    'Terms & Conditions': 'ޝަރުޠުތައް',
+    'Help & Support': 'އެހީއާއި ސަޕޯޓް',
+    'Setting saved': 'ސެޓިންގ ސޭވްވެއްޖެ'
+  };
+
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let isApplying = false;
+
+  const getLanguage = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.language === 'dv' || parsed.language === 'en')) {
+          return parsed.language;
+        }
+      }
+    } catch (_) {}
+    return 'en';
+  };
+
+  const translateDynamic = (text) => {
+    if (DICT[text]) return DICT[text];
+
+    let m;
+    if ((m = text.match(/^(\d+)\s+Accounts?$/i))) {
+      return `${m[1]} އެކައުންޓް`;
+    }
+    if ((m = text.match(/^(\d+)\s+accounts?\s*·\s*tap one to manage$/i))) {
+      return `${m[1]} އެކައުންޓް · ބެލުމަށް ފިތާލާ`;
+    }
+    if ((m = text.match(/^Daily Target \((\d+)d\)$/i))) {
+      return `ދުވާލު ޓާގެޓް (${m[1]} ދުވަސް)`;
+    }
+    if ((m = text.match(/^(\d+)% used · ([\d,.]+) MVR remaining$/i))) {
+      return `${m[1]}% ބޭނުންކުރެވިއްޖެ · ${m[2]} MVR ބާކީ`;
+    }
+    if ((m = text.match(/^([\d,.]+) MVR spent$/i))) {
+      return `${m[1]} MVR ޚަރަދުވި`;
+    }
+    if ((m = text.match(/^Deducts from (.+)$/i))) {
+      return `ފައިސާ ކެނޑޭނީ: ${m[1]}`;
+    }
+    if ((m = text.match(/^(.+) Balance$/i))) {
+      return `${m[1]} ބެލެންސް`;
+    }
+    if ((m = text.match(/^(\d+) Items?$/i))) {
+      return `${m[1]} އައިޓަމް`;
+    }
+    if ((m = text.match(/^(\d+) days? left$/i))) {
+      return `${m[1]} ދުވަސް ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+) Categories$/i))) {
+      return `${m[1]} ކެޓަގަރީ`;
+    }
+    if ((m = text.match(/^Left of ([\d,.]+) Budget$/i))) {
+      return `${m[1]} ބަޖެޓުން ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap used$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% ބޭނުންކުރެވިއްޖެ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap projected$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% އަންދާޒާކުރެވޭ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% Remaining$/i))) {
+      return `${m[1]}% ބާކީ`;
+    }
+    if ((m = text.match(/^Latest (\d+)$/i))) {
+      return `ފަހު ${m[1]}`;
+    }
+    if ((m = text.match(/^(\d+)\s+Transactions?$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^Warn when spending reaches ([\d,.]+) MVR$/i))) {
+      return `ޚަރަދު ${m[1]} MVR އަށް އެރުމުން އިންޒާރުދޭ`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*vault & cent check$/i))) {
+      return `${m[1]} · ވޯލްޓް އަދި ބެލެންސް ޗެކް`;
+    }
+    if ((m = text.match(/^(\d+)\s+tx$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^(.+)\s+Budget$/i))) {
+      return `${m[1]} ބަޖެޓް`;
+    }
+    if ((m = text.match(/^Allocating a budget transfers money from this account once for (.+)\.$/i))) {
+      return `${m[1]} އަށް ބަޖެޓް ކަނޑައެޅުމުން މި އެކައުންޓުން އެއްފަހަރު ފައިސާ ބަދަލުކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Available (?:unspent budget|to return to this account):\s*MVR\s*([\d,.-]+)$/i))) {
+      return `މި އެކައުންޓަށް އަނބުރާ ލެވޭނެ ބާކީ: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Bank Balance Mismatch:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބޭންކް ބެލެންސް ތަފާތު: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^App:\s*MVR\s*([\d,.-]+)\s*·\s*Bank:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `އެޕް: MVR ${m[1]} · ބޭންކް: MVR ${m[2]}`;
+    }
+    if ((m = text.match(/^Bal:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބެލެންސް: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Difference:\s*([+-]?MVR\s*[\d,.-]+)\s*\(App:\s*MVR\s*([\d,.-]+)\s*vs\s*Bank:\s*MVR\s*([\d,.-]+)\)$/i))) {
+      return `ތަފާތު: ${m[1]} (އެޕް: MVR ${m[2]} · ބޭންކް: MVR ${m[3]})`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*(.+)\s+(added|updated)$/i))) {
+      return `${m[1]} · ${m[2]} ${m[3] === 'added' ? 'އިތުރުކުރެވިއްޖެ' : 'އަޕްޑޭޓްކުރެވިއްޖެ'}`;
+    }
+    if ((m = text.match(/^(.+)\s+removed \(transaction history kept\)$/i))) {
+      return `${m[1]} ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \((.+), MVR ([\d,.-]+)\)\? The account will be removed, while its transaction history will be kept\.$/i))) {
+      return `"${m[1]}" (${m[2]}, MVR ${m[3]}) ފޮހެލަންވީތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \(([+-]?MVR [\d,.-]+)\)\? Your vault balance will be recalculated\.$/i))) {
+      return `"${m[1]}" (${m[2]}) ފޮހެލަންވީތަ؟ ވޯލްޓް ބެލެންސް އަލުން ހިސާބުކުރެވޭނެ.`;
+    }
+    return null;
+  };
+
+  const shouldSkipElement = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
+    if (el.classList && (
+      el.classList.contains('material-symbols-outlined') ||
+      el.classList.contains('material-symbols-rounded') ||
+      el.classList.contains('material-symbols-sharp') ||
+      el.classList.contains('material-icons')
+    )) {
+      return true;
+    }
+    return false;
+  };
+
+  const applyToSubtree = (root, lang) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement || shouldSkipElement(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const orig = originalTextMap.get(node);
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      } else {
+        const match = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!match) continue;
+        const core = match[2].replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const translated = translateDynamic(core);
+        if (translated) {
+          const nextVal = `${match[1]}${translated}${match[3]}`;
+          if (node.nodeValue !== nextVal) {
+            node.nodeValue = nextVal;
+          }
+        }
+      }
+    }
+
+    if (root.querySelectorAll) {
+      const inputs = root.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (const input of inputs) {
+        if (!originalPlaceholderMap.has(input)) {
+          originalPlaceholderMap.set(input, input.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholderMap.get(input);
+        if (lang === 'en') {
+          input.setAttribute('placeholder', origPh);
+        } else {
+          const tPh = translateDynamic(origPh.trim());
+          if (tPh) input.setAttribute('placeholder', tPh);
+        }
+      }
+    }
+  };
+
+  let bc = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel('mybudget_i18n');
+      bc.onmessage = (ev) => {
+        if (ev && ev.data && (ev.data.lang === 'dv' || ev.data.lang === 'en')) {
+          applyLanguage(ev.data.lang, true);
+        }
+      };
+    }
+  } catch (_) {}
+
+  const applyLanguage = (explicitLang, fromBroadcast) => {
+    if (isApplying) return;
+    const lang = explicitLang === 'dv' || explicitLang === 'en' ? explicitLang : getLanguage();
+    isApplying = true;
+    try {
+      document.documentElement.lang = lang === 'dv' ? 'dv' : 'en';
+      // Keep layout direction unchanged as requested
+      applyToSubtree(document.body, lang);
+      if (!fromBroadcast && explicitLang && bc) {
+        try { bc.postMessage({ lang }); } catch (_) {}
+      }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  window.myBudgetApplyLanguage = applyLanguage;
+
+  const observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    const lang = getLanguage();
+    if (lang !== 'dv') return;
+    isApplying = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.parentElement && !shouldSkipElement(m.target.parentElement)) {
+          applyToSubtree(m.target.parentElement, lang);
+          continue;
+        }
+        for (const added of m.addedNodes) {
+          if (added.nodeType === 1 && !shouldSkipElement(added)) {
+            applyToSubtree(added, lang);
+          } else if (added.nodeType === 3 && added.parentElement && !shouldSkipElement(added.parentElement)) {
+            applyToSubtree(added.parentElement, lang);
+          }
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  });
+
+  const init = () => {
+    applyLanguage();
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === SETTINGS_KEY || e.key === LEGACY_KEY) {
+      applyLanguage();
+    }
+  });
+  window.addEventListener('pageshow', () => applyLanguage());
+  window.addEventListener('focus', () => applyLanguage());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyLanguage();
+  });
+})();
+</script>
+  <script>
+    if (!window.__mbFocusinBound) {
+      window.__mbFocusinBound = true;
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        const dialog = t.closest('[role="dialog"]');
+        if (dialog && !dialog.hidden && typeof t.scrollIntoView === 'function') {
+          setTimeout(() => {
+            try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) {}
+          }, 120);
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
