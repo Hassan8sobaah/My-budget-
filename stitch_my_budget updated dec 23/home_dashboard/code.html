@@ -1,0 +1,3455 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Budget — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-gradient-start': '#EEF1F4',
+        'light-gradient-mid': '#ECEFF2',
+        'light-gradient-end': '#E8ECF0',
+        'light-background': '#ECEFF2',
+        'light-on-background': '#233042',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#233042',
+        'light-on-surface-variant': '#4B5869',
+        'light-divider': '#E0E5EC',
+        'light-primary': '#246B4D',
+        'light-on-primary': '#FFFFFF',
+        'light-mint-container': '#D6EFE3',
+        'light-on-mint-container': '#216347',
+        'light-sky-container': '#D4E6F8',
+        'light-on-sky-container': '#2A5C8A',
+        'light-pink-container': '#FBDCE6',
+        'light-on-pink-container': '#9E3A5C',
+        'light-lavender-container': '#E6DCFA',
+        'light-on-lavender-container': '#493275',
+        'light-progress-fill': '#8CCCAE',
+        'light-progress-track': '#DFECE6',
+        'light-warning-container': '#FCE8DA',
+        'light-on-warning-container': '#A34717',
+        'light-error': '#B31919',
+        'light-on-error': '#FFFFFF',
+        'light-outline': '#657487',
+        'light-outline-variant': '#E0E5EC',
+        'dark-background': '#14222B',
+        'dark-on-background': '#E8F1F7',
+        'dark-gradient-end': '#1A2640',
+        'dark-surface': '#1B2A35',
+        'dark-on-surface': '#E8F1F7',
+        'dark-on-surface-variant': '#96AABA',
+        'dark-divider': '#283A47',
+        'dark-primary': '#8FD6B4',
+        'dark-on-primary': '#003824',
+        'dark-mint-container': '#1E3F35',
+        'dark-on-mint-container': '#8FD6B4',
+        'dark-sky-container': '#1E364D',
+        'dark-on-sky-container': '#9CC9F5',
+        'dark-pink-container': '#442634',
+        'dark-on-pink-container': '#F7B2C7',
+        'dark-lavender-container': '#322A4A',
+        'dark-on-lavender-container': '#D3C2FF',
+        'dark-progress-fill': '#8FD6B4',
+        'dark-progress-track': '#233742',
+        'dark-warning-container': '#452A1D',
+        'dark-on-warning-container': '#FFB68A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-outline': '#96AABA',
+        'dark-outline-variant': '#283A47',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+        'nav-clearance': '160px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'icon-select': '200ms',
+        'nav-indicator': '280ms',
+        'screen-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'icon-select': '0ms',
+        'nav-indicator': '0ms',
+        'screen-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'icon-select': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'nav-indicator': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'screen-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="f7ef62e66ea52501===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 80vh;
+      max-height: 80dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    [role=&#34;dialog&#34;] {
+      padding-bottom: max(56px, env(safe-area-inset-bottom, 0px)) !important;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    [role=&#34;dialog&#34;] &gt; .modal-panel-responsive {
+      border-radius: 24px !important;
+    }
+">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+      .modal-panel-responsive {
+      max-height: 707px;
+      max-height: 707px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    [role="dialog"] {
+      padding-bottom: max(56px, env(safe-area-inset-bottom, 0px)) !important;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    [role="dialog"] > .modal-panel-responsive {
+      border-radius: 24px !important;
+    }
+</style>
+</head>
+<body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header (Under Top Bar) -->
+    <header class="px-page-margin pt-8 pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tracking-tight">My Budget</h1>
+        <p id="header-month-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">December 2026</p>
+      </div>
+
+      <!-- COMPONENT: chip-action -->
+      <a id="budget-chip-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="../budget-settings/BudgetSettings.html" aria-label="Open budget settings" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-mint-container text-light-on-mint-container border border-light-divider font-label text-label-sm inline-flex items-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+        <span data-design-text-token="label-sm" id="budget-chip-label" class="tabular-nums">Budget: 0.00 MVR</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-nav-clearance flex flex-col gap-gutter-lg">
+
+      <!-- Personal / Family Mode Switch & Visual Indicator -->
+      <section aria-label="Budget mode switcher" class="w-full rounded-full bg-light-surface/85 backdrop-blur-md border border-light-divider p-1 shadow-sm flex items-center justify-between gap-gutter-xs">
+        <div class="grid grid-cols-2 gap-1 flex-1" role="tablist" aria-label="Budget mode">
+          <button id="mode-btn-personal" type="button" role="tab" aria-selected="true" class="min-h-[36px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span>PERSONAL</span>
+          </button>
+          <button id="mode-btn-family" type="button" role="tab" aria-selected="false" class="min-h-[36px] px-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">family_restroom</span>
+            <span>FAMILY</span>
+          </button>
+        </div>
+        <a id="mode-status-link" href="../family-budget/FamilyBudget.html" class="px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0">
+          <span id="mode-status-pill-text" data-design-text-token="label-sm">PERSONAL BUDGET</span>
+        </a>
+      </section>
+
+      <!-- One-Tap Shopping List Shortcut -->
+      <a id="home-final-list-shortcut" href="../shopping-list/ShoppingList.html?view=final" class="w-full min-h-[44px] rounded-full bg-light-surface/85 backdrop-blur-md border border-light-primary/20 px-gutter-md py-gutter-xs shadow-sm flex items-center justify-between gap-gutter-sm transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="inline-flex items-center gap-gutter-xs text-light-primary min-w-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Shopping List</span>
+        </span>
+        <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0">
+          <span>Open</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+
+      <!-- Main Budget Summary + Trend Chart Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section aria-label="Monthly budget summary" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-2xl bg-gradient-to-br from-light-mint-container/90 via-light-surface/90 to-light-sky-container/50 backdrop-blur-md border border-light-primary/15 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <!-- Spent & Remaining Row -->
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span id="summary-left-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-mint-container">Spent</span>
+            <p data-design-text-token="display-lg-mobile" id="summary-spent" class="font-display text-display-lg-mobile text-light-primary tabular-nums">MVR 0.00</p>
+          </div>
+
+          <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+            <p data-design-text-token="title-lg" id="summary-remaining" class="font-title text-title-lg text-light-on-surface tabular-nums text-right">MVR 0.00</p>
+            <span id="summary-right-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Remains</span>
+          </div>
+        </div>
+
+        <!-- Spending Gauge Bar -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="w-full h-2 rounded-full bg-light-surface/80 overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget used">
+            <div id="budget-progress-bar" class="h-full rounded-full bg-light-primary transition-transform duration-screen-enter ease-screen-enter" style="width: 0%;"></div>
+          </div>
+          <span id="budget-progress-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">0% of monthly cap used</span>
+        </div>
+
+        <!-- Pended Bills & Plans Carryover Button (shown when bills are pended or Forecast is active) -->
+        <button id="pended-carryover-row" type="button" class="w-full flex items-center justify-between gap-gutter-sm rounded-xl bg-light-lavender-container/80 text-light-on-lavender-container px-gutter-md py-gutter-xs text-left transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container cursor-pointer" hidden>
+          <span id="pended-carryover-label" data-design-text-token="label-sm" class="font-label text-label-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+            <span>Pended to next month</span>
+          </span>
+          <span class="inline-flex items-center gap-1 shrink-0">
+            <span id="pended-carryover-val" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+MVR 0.00</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+          </span>
+        </button>
+
+        <div class="h-px w-full bg-light-primary/10"></div>
+
+        <!-- Spending Trend Chart -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Trend</h2>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-3 h-0.5 rounded-full bg-light-primary inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Spent</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-3 h-0.5 border-t-2 border-dashed border-light-on-sky-container inline-block"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Forecast</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Pill Tabs -->
+          <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Trend view">
+            <button type="button" data-dash-tab="month" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">This Month</button>
+            <button type="button" data-dash-tab="7days" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">7 Days</button>
+            <button type="button" data-dash-tab="forecast" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">Forecast</button>
+          </div>
+
+          <!-- Responsive SVG Trend Chart -->
+          <div class="w-full pt-gutter-xs">
+            <svg id="trend-chart-svg" viewBox="0 0 320 132" class="w-full h-auto overflow-visible" role="img" aria-label="Monthly cumulative spending and forecast trend chart">
+              <defs>
+                <linearGradient id="mintAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9ED8BA" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#9ED8BA" stop-opacity="0.02"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- 4 Y-axis gridlines & right-side labels -->
+              <g class="text-light-on-surface-variant fill-current" style="font-family: Rubik, sans-serif; font-size: 10px;">
+                <line x1="4" y1="14" x2="276" y2="14" stroke="#E6EDF5" stroke-width="1"></line>
+                <text id="chart-y-label-4" x="316" y="17" text-anchor="end">1,000</text>
+
+                <line x1="4" y1="39" x2="276" y2="39" stroke="#E6EDF5" stroke-width="1"></line>
+                <text id="chart-y-label-3" x="316" y="42" text-anchor="end">750</text>
+
+                <line x1="4" y1="64" x2="276" y2="64" stroke="#E6EDF5" stroke-width="1"></line>
+                <text id="chart-y-label-2" x="316" y="67" text-anchor="end">500</text>
+
+                <line x1="4" y1="89" x2="276" y2="89" stroke="#E6EDF5" stroke-width="1"></line>
+                <text id="chart-y-label-1" x="316" y="92" text-anchor="end">250</text>
+
+                <line x1="4" y1="114" x2="276" y2="114" stroke="#E6EDF5" stroke-width="1"></line>
+                <text id="chart-y-label-0" x="316" y="117" text-anchor="end">0</text>
+              </g>
+
+              <!-- Mint Gradient Area under Spent Line -->
+              <path id="chart-area" d fill="url(#mintAreaGrad)"></path>
+
+              <!-- Forecast Dashed Blue Line -->
+              <path id="chart-forecast-line" d fill="none" stroke="#34699A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" style="display: none;"></path>
+
+              <!-- Spent Solid Mint Line -->
+              <path id="chart-spent-line" d="M 4 114 L 158.1 114" fill="none" stroke="#2F7D5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- Vertical Dotted Today Indicator -->
+              <line id="chart-today-line" x1="158.1" y1="14" x2="158.1" y2="114" stroke="#2F7D5B" stroke-width="1.25" stroke-dasharray="2 3" opacity="0.7"></line>
+              <text id="chart-today-label" x="158.1" y="8" text-anchor="middle" fill="#2F7D5B" style="font-family: Rubik, sans-serif; font-size: 10px; font-weight: 500;">Today</text>
+
+              <!-- Today Dot -->
+              <circle id="chart-today-dot" cx="158.1" cy="114" r="4.5" fill="#FFFFFF" stroke="#2F7D5B" stroke-width="2.5"></circle>
+
+              <!-- X-axis date labels -->
+              <g id="chart-x-labels" class="text-light-on-surface-variant fill-current" style="font-family: Rubik, sans-serif; font-size: 10px;">
+                <text x="4" y="128" text-anchor="start">1</text>
+                <text x="94.7" y="128" text-anchor="middle">11</text>
+                <text x="185.3" y="128" text-anchor="middle">21</text>
+                <text x="276" y="128" text-anchor="end">31</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-light-divider"></div>
+
+        <!-- Daily Statistics (Inside Frosted Card, Aligned to Inner Left & Right Edges) -->
+        <div aria-label="Daily statistics" class="grid grid-cols-2 items-start gap-gutter-lg">
+          <!-- LEFT: Daily Average -->
+          <div class="flex flex-col items-start text-left gap-gutter-xs">
+            <p data-design-text-token="title-md" id="daily-average-val" class="font-title text-title-md text-light-on-surface tabular-nums">MVR 0.00</p>
+            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Daily Average</h2>
+          </div>
+
+          <!-- RIGHT: Daily Recommended -->
+          <div class="flex flex-col items-end text-right gap-gutter-xs">
+            <p data-design-text-token="title-md" id="daily-recommended-val" class="font-title text-title-md text-light-on-surface tabular-nums">MVR 0.00</p>
+            <h2 data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Daily Recommended</h2>
+            <p id="daily-days-left" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">0 days left</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions (7 Pastel Tiles) -->
+      <section aria-label="Quick actions" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface px-gutter-xs">Quick Actions</h2>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <!-- Row 1: Add Spend (Pink), Scan Bill (Sky blue), Paid SMS (Mint) -->
+          <button id="qa-add-spend" type="button" class="min-h-[76px] rounded-lg bg-light-pink-container text-light-on-pink-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-pink-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Spend</span>
+          </button>
+
+          <a id="qa-scan-bill" href="../scan-receipt/ScanReceipt.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Scan Bill</span>
+          </a>
+
+          <button id="qa-paid-sms" type="button" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sms</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Paid SMS</span>
+          </button>
+
+          <!-- Row 2: Price Search (Sky blue), Shopping List (Lavender), Budget (Mint) -->
+          <a id="qa-price-search" href="../prices/Prices.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">manage_search</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Price Search</span>
+          </a>
+
+          <a id="qa-shopping-list" href="../shopping-list/ShoppingList.html?view=final" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping List</span>
+          </a>
+
+          <a id="qa-budget-btn" href="../budget-settings/BudgetSettings.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
+          </a>
+
+          <!-- Row 3: Report (Sky blue), Utilities (Lavender), Plan to Do (Mint) -->
+          <a id="qa-report" href="../report/Report.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Report</span>
+          </a>
+
+          <a id="qa-utilities" href="../utilities/Utilities.html" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bills &amp; Rent</span>
+          </a>
+
+          <a id="qa-plan-to-do" href="../planned-maintenance/PlannedMaintenance.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">handyman</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Plan to Do</span>
+          </a>
+
+          <!-- Row 4: Bank & Savings (Sky blue) + Family Budget (Lavender) -->
+          <div class="col-span-3 grid grid-cols-2 gap-gutter-sm">
+            <a id="qa-bank-savings" href="../bank-savings/BankSavings.html" class="min-h-[56px] rounded-lg bg-light-sky-container text-light-on-sky-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Bank &amp; Savings</span>
+            </a>
+            <a id="qa-family-budget" href="../family-budget/FamilyBudget.html" class="min-h-[56px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">family_restroom</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Family Budget</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spending by Category -->
+      <section aria-label="Spending by category" class="w-full rounded-2xl bg-light-surface/75 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Spending by Category</h2>
+          <button id="open-add-category-btn" type="button" class="min-h-[36px] px-gutter-sm rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span>Add</span>
+          </button>
+        </div>
+
+        <ul id="category-list" class="flex flex-col gap-gutter-md">
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-mint-container text-light-on-mint-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Food</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-progress-track overflow-hidden">
+              <div class="h-full rounded-full bg-light-progress-fill" style="width: 0%;"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-sky-container text-light-on-sky-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bus</span>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Transport</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-progress-track overflow-hidden">
+              <div class="h-full rounded-full bg-light-on-sky-container" style="width: 0%;"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-lavender-container text-light-on-lavender-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bills</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-progress-track overflow-hidden">
+              <div class="h-full rounded-full bg-light-on-lavender-container" style="width: 0%;"></div>
+            </div>
+          </li>
+
+          <li class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-pink-container text-light-on-pink-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Health</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0.00 MVR</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-progress-track overflow-hidden">
+              <div class="h-full rounded-full bg-light-on-pink-container" style="width: 0%;"></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Spending (Latest 8 Transactions) -->
+      <section aria-label="Recent spending" class="w-full rounded-2xl bg-light-surface/75 backdrop-blur-md border border-light-divider p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent Spending</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Latest 8</span>
+        </div>
+
+        <ul id="recent-transactions-list" class="divide-y divide-light-divider">
+          <li class="py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant">No transactions recorded yet.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Center FAB Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-[max(52px,env(safe-area-inset-bottom,0px))] left-0 right-0 max-w-[390px] mx-auto px-gutter-md z-30 pointer-events-none">
+      <div class="pointer-events-auto h-[66px] rounded-2xl bg-white/10 backdrop-blur-[3px] border border-white/45 shadow-[0_8px_28px_rgba(35,48,66,0.08)] px-gutter-sm grid grid-cols-5 items-center relative">
+        <!-- 1. Home (Selected) -->
+        <a href="#home" aria-current="page" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <!-- 2. Shopping -->
+        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+        </a>
+
+        <!-- 3. Center + FAB (Add Spend) -->
+        <div class="flex flex-col items-center justify-center">
+          <button id="fab-add-spend" type="button" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- 4. Prices -->
+        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
+        </a>
+
+        <!-- 5. Setting -->
+        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Manual Spending Bottom Sheet (Hidden by default) -->
+    <div id="add-spend-modal" class="overflow-y-auto fixed inset-0 z-40 flex items-end justify-center bg-light-on-background/25 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="add-spend-modal-title" hidden>
+      <div class="modal-panel-responsive modal-animate w-full max-w-[390px] overflow-y-auto overscroll-contain rounded-t-2xl bg-light-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <h2 id="add-spend-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Spend</h2>
+            <span id="spend-mode-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm">PERSONAL BUDGET</span>
+          </div>
+          <button id="close-spend-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-spend-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Amount (MVR)</span>
+              <span id="spend-amount-auto-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary" hidden>Auto-summed from items</span>
+            </div>
+            <input id="spend-amount-input" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-headline text-headline-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shop Name</span>
+            <input id="spend-shop-input" type="text" required placeholder="Enter shop or merchant" list="shop-suggestions" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <datalist id="shop-suggestions"></datalist>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+              <button id="spend-add-category-btn" type="button" class="px-gutter-sm py-0.5 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center gap-0.5">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                <span>New Category</span>
+              </button>
+            </div>
+            <select id="spend-category-input" aria-label="Category" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Optional Line Items Builder -->
+          <div class="rounded-xl border border-light-divider bg-light-background/60 p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Items &amp; Units (Optional)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Add products to auto-sum total</span>
+              </div>
+              <button id="add-spend-item-btn" type="button" class="min-h-[36px] px-gutter-sm rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center gap-1 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span>Add Item</span>
+              </button>
+            </div>
+            <div id="spend-items-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <p id="spend-form-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error" hidden></p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-spend-btn" type="button" class="min-h-[48px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button id="save-spend-btn" type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-60">
+              <span data-design-text-token="label-lg">Save Spend</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../scan-receipt/ScanReceipt.html" class="min-h-[48px] w-full rounded-lg bg-light-sky-container text-light-on-sky-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-lg">Scan Receipt</span>
+            </a>
+            <div class="grid grid-cols-3 gap-gutter-xs" aria-label="Scan receipt mode">
+              <a href="../scan-receipt/ScanReceipt.html?mode=single" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">photo_camera</span>
+                <span>Single</span>
+              </a>
+              <a href="../scan-receipt/ScanReceipt.html?mode=multi" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+                <span class="material-symbols-outlined text-body-md text-light-on-sky-container" aria-hidden="true">burst_mode</span>
+                <span>Multi-Photo</span>
+              </a>
+              <a href="../scan-receipt/ScanReceipt.html?mode=panorama" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+                <span class="material-symbols-outlined text-body-md text-light-on-lavender-container" aria-hidden="true">panorama_vertical</span>
+                <span>Panorama</span>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Budget Editor Bottom Sheet (Hidden by default) -->
+    <div id="budget-modal" class="overflow-y-auto fixed inset-0 z-40 flex items-end justify-center bg-light-on-background/25 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-t-2xl bg-light-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="budget-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Monthly Budget</h2>
+          <button id="close-budget-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="budget-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Budget Month</span>
+              <input id="budget-month-input" type="month" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Start Date</span>
+              <input id="budget-start-date-input" type="date" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="budget-modal-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monthly Budget (MVR)</span>
+            <input id="budget-amount-input" type="number" step="0.01" min="1" placeholder="0.00" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-headline text-headline-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Take Money From (Account)</span>
+            <div class="relative">
+              <select id="budget-account-select" class="w-full appearance-none bg-none rounded-lg border border-light-divider bg-light-background pl-gutter-md pr-9 py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value>Manual / Cash (No bank deduction)</option>
+              </select>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+            </div>
+            <span id="budget-account-balance" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">No bank deduction — sets budget limit only</span>
+          </label>
+          <p id="budget-form-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error" hidden></p>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-budget-btn" type="button" class="min-h-[48px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button id="save-budget-btn" type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-60">
+              <span data-design-text-token="label-lg">Update Budget</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SMS Detection Bottom Sheet (Hidden by default) -->
+    <div id="sms-modal" class="overflow-y-auto fixed inset-0 z-40 flex items-end justify-center bg-light-on-background/25 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sms-modal-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-t-2xl bg-light-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <h2 id="sms-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">SMS Detection</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Auto-track bank &amp; utility SMS alerts</span>
+          </div>
+          <button id="close-sms-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul class="divide-y divide-light-divider">
+          <li class="py-gutter-md first:pt-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bank SMS Auto-Track</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Log BML &amp; MIB card/transfer SMS</span>
+            </div>
+            <button id="dash-bank-sms-switch" type="button" role="switch" aria-checked="true" aria-label="Bank SMS Auto-Track" class="w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-sm"></span>
+            </button>
+          </li>
+
+          <li class="py-gutter-md last:pb-0 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bills &amp; Rent SMS</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Detect MWSC, STELCO, Dhiraagu &amp; Ooredoo</span>
+            </div>
+            <button id="dash-utility-sms-switch" type="button" role="switch" aria-checked="true" aria-label="Bills and Rent SMS" class="w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-icon-select ease-icon-select shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-sm"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <a href="../budget-settings/BudgetSettings.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center">
+            <span data-design-text-token="label-lg">SMS Settings</span>
+          </a>
+          <a href="../utilities/Utilities.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center">
+            <span data-design-text-token="label-lg">Open Bills &amp; Rent</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carryover & Plans Details Sheet (Hidden by default) -->
+    <div id="carryover-details-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="carryover-modal-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="carryover-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Carryover &amp; Plans</h2>
+            <span id="carryover-modal-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Items added to next month&#39;s budget</span>
+          </div>
+          <button id="close-carryover-modal-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul id="carryover-details-list" class="divide-y divide-light-divider"></ul>
+
+        <div id="carryover-details-empty" class="py-gutter-lg text-center flex flex-col items-center gap-gutter-xs" hidden>
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">event_available</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No pended bills or plans for next month yet.</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm rounded-xl bg-light-lavender-container/70 text-light-on-lavender-container px-gutter-md py-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Total Added to Next Month</span>
+          <span id="carryover-details-total" data-design-text-token="title-md" class="font-title text-title-md tabular-nums">+MVR 0.00</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../utilities/Utilities.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Bills &amp; Rent</span>
+          </a>
+          <a href="../planned-maintenance/PlannedMaintenance.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">handyman</span>
+            <span data-design-text-token="label-lg">Plan to Do</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Category Modal (Hidden by default) -->
+    <div id="add-category-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="add-category-modal-title" hidden>
+      <div class="modal-panel-responsive overflow-y-auto overscroll-contain modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="add-category-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">New Category</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Available across dashboard, budget &amp; receipts</span>
+          </div>
+          <button id="close-add-category-modal-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-category-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category Name</span>
+            <input id="new-category-name" type="text" maxlength="28" required placeholder="e.g. Coffee, Kids, Fuel" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Icon</span>
+            <div id="new-category-icon-grid" class="flex flex-wrap gap-gutter-xs">
+              <button type="button" data-cat-icon="category" class="cat-icon-btn w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center" aria-label="Category"><span class="material-symbols-outlined text-title-md">category</span></button>
+              <button type="button" data-cat-icon="restaurant" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Food"><span class="material-symbols-outlined text-title-md">restaurant</span></button>
+              <button type="button" data-cat-icon="shopping_bag" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Shopping"><span class="material-symbols-outlined text-title-md">shopping_bag</span></button>
+              <button type="button" data-cat-icon="directions_bus" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Transport"><span class="material-symbols-outlined text-title-md">directions_bus</span></button>
+              <button type="button" data-cat-icon="local_cafe" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Cafe"><span class="material-symbols-outlined text-title-md">local_cafe</span></button>
+              <button type="button" data-cat-icon="home" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Home"><span class="material-symbols-outlined text-title-md">home</span></button>
+              <button type="button" data-cat-icon="school" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Education"><span class="material-symbols-outlined text-title-md">school</span></button>
+              <button type="button" data-cat-icon="medical_services" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Health"><span class="material-symbols-outlined text-title-md">medical_services</span></button>
+              <button type="button" data-cat-icon="flight" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Travel"><span class="material-symbols-outlined text-title-md">flight</span></button>
+              <button type="button" data-cat-icon="savings" class="cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center" aria-label="Savings"><span class="material-symbols-outlined text-title-md">savings</span></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Color</span>
+            <div id="new-category-tone-grid" class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" data-cat-tone="mint" class="cat-tone-btn min-h-[36px] rounded-full bg-light-mint-container text-light-on-mint-container ring-2 ring-light-primary font-label text-label-sm">Mint</button>
+              <button type="button" data-cat-tone="sky" class="cat-tone-btn min-h-[36px] rounded-full bg-light-sky-container text-light-on-sky-container font-label text-label-sm">Sky</button>
+              <button type="button" data-cat-tone="lavender" class="cat-tone-btn min-h-[36px] rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm">Lavender</button>
+              <button type="button" data-cat-tone="pink" class="cat-tone-btn min-h-[36px] rounded-full bg-light-pink-container text-light-on-pink-container font-label text-label-sm">Pink</button>
+            </div>
+          </div>
+
+          <p id="add-category-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error" hidden></p>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            Save Category
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Transaction Details Sheet (Hidden by default) -->
+    <div id="tx-details-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="tx-details-title" hidden>
+      <div class="modal-panel-responsive modal-animate w-full max-w-[390px] overflow-y-auto overscroll-contain rounded-t-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <span id="tx-details-source" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-sm bg-light-mint-container text-light-on-mint-container font-label text-label-sm">CASH</span>
+              <span id="tx-details-who-pill" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm" hidden></span>
+            </div>
+            <h2 id="tx-details-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">Transaction</h2>
+            <span id="tx-details-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Date · Category</span>
+          </div>
+          <button id="close-tx-details-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-light-background border border-light-divider px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Total Paid</span>
+          <span id="tx-details-amount" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">-0.00 MVR</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Purchased Items</span>
+          <ul id="tx-details-items-list" class="divide-y divide-light-divider"></ul>
+          <p id="tx-details-items-empty" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant py-gutter-sm" hidden>No itemized breakdown recorded for this spend.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Toast (Hidden by default) -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-md font-label text-label-sm" role="status" hidden>
+      <span data-design-text-token="label-sm" id="toast-text">Spend saved</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let budgetLaari = 0;
+      let spentLaari = 0;
+      let pendedLaari = 0;
+      let pendedCount = 0;
+      let plannedNextLaari = 0;
+      let plannedNextCount = 0;
+      let activeDashTab = 'month';
+      const isDemoMode = new URLSearchParams(window.location.search).get('demo') === '1';
+
+      const updateStatusBarTime = () => {
+        const el = document.getElementById('status-bar-time');
+        if (!el) return;
+        const now = new Date();
+        el.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      };
+      updateStatusBarTime();
+      setInterval(updateStatusBarTime, 30000);
+
+      const parseStrictMvrToLaari = (raw) => {
+        const s = String(raw == null ? '' : raw).trim();
+        if (!/^\d+(?:\.\d{1,2})?$/.test(s)) return NaN;
+        const [whole, frac = ''] = s.split('.');
+        return Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+      };
+
+      const getCurrentMonthKey = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      };
+
+      const getMonthDayMetrics = () => {
+        const now = new Date();
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const passed = Math.max(1, now.getDate());
+        const left = Math.max(1, daysInMonth - now.getDate() + 1);
+        return { passed, left };
+      };
+
+      const safeParseJson = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      };
+
+      const safeSetJson = (key, value) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      };
+
+      const parseTxDate = (tx) => {
+        if (!tx) return NaN;
+        if (tx.timestamp) {
+          const ts = Date.parse(tx.timestamp);
+          if (!Number.isNaN(ts)) return ts;
+        }
+        if (tx.date) {
+          const ts = Date.parse(tx.date);
+          if (!Number.isNaN(ts)) return ts;
+        }
+        return NaN;
+      };
+
+      const getTxMonthKey = (tx) => {
+        const explicitMonth = tx && (tx.monthKey || tx.month);
+        if (typeof explicitMonth === 'string' && /^\d{4}-\d{2}$/.test(explicitMonth)) {
+          return explicitMonth;
+        }
+        const ts = parseTxDate(tx);
+        if (Number.isNaN(ts)) return '';
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      };
+
+      const isActiveTx = (tx) => {
+        if (!tx || typeof tx !== 'object') return false;
+        if (tx.reversed === true || tx.cancelled === true) return false;
+        const st = String(tx.status || '').toLowerCase();
+        if (st === 'reversed' || st === 'cancelled' || st === 'void') return false;
+        const amt = Number(tx.amountLaari);
+        return Number.isFinite(amt) && amt > 0;
+      };
+
+      const dedupeTransactions = (list) => {
+        if (!Array.isArray(list)) return [];
+        const seen = new Set();
+        const out = [];
+        list.forEach((tx) => {
+          if (!tx || typeof tx !== 'object') return;
+          const id = tx.id ? String(tx.id) : '';
+          if (id) {
+            if (seen.has(id)) return;
+            seen.add(id);
+          }
+          out.push(tx);
+        });
+        return out;
+      };
+
+      const formatMvr = (laari) => {
+        const safe = Number.isFinite(Number(laari)) ? Number(laari) : 0;
+        const abs = (Math.abs(safe) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return safe < 0 ? `-${abs}` : abs;
+      };
+
+      const FAMILY_KEY = 'mybudget_family_state_v1';
+      const MODE_KEY = 'mybudget_active_mode_v1';
+      const DEVICE_KEY = 'mybudget_device_id_v1';
+      const TX_KEY = 'mybudget_transactions_v1';
+      const SETTINGS_KEY = 'mybudget_settings_v1';
+      let activeMode = 'personal';
+      let familyState = null;
+
+      const syncModeUI = () => {
+        const pBtn = document.getElementById('mode-btn-personal');
+        const fBtn = document.getElementById('mode-btn-family');
+        const pillLink = document.getElementById('mode-status-link');
+        const pillText = document.getElementById('mode-status-pill-text');
+        const spendBadge = document.getElementById('spend-mode-badge');
+        const isFamily = activeMode === 'family' && familyState;
+
+        if (pBtn && fBtn) {
+          pBtn.setAttribute('aria-selected', String(!isFamily));
+          fBtn.setAttribute('aria-selected', String(isFamily));
+          pBtn.className = !isFamily
+            ? 'min-h-[36px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors'
+            : 'min-h-[36px] px-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors';
+          fBtn.className = isFamily
+            ? 'min-h-[36px] px-gutter-sm rounded-full bg-light-on-lavender-container text-light-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors'
+            : 'min-h-[36px] px-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1 transition-colors';
+        }
+        if (pillText && pillLink) {
+          pillText.textContent = isFamily ? 'FAMILY BUDGET' : 'PERSONAL BUDGET';
+          pillLink.className = isFamily
+            ? 'px-gutter-sm py-1 rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm shrink-0'
+            : 'px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0';
+        }
+        if (spendBadge) {
+          spendBadge.textContent = isFamily ? 'FAMILY BUDGET' : 'PERSONAL BUDGET';
+          spendBadge.className = isFamily
+            ? 'px-gutter-sm py-0.5 rounded-full bg-light-lavender-container text-light-on-lavender-container font-label text-label-sm'
+            : 'px-gutter-sm py-0.5 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm';
+        }
+      };
+
+      const getActiveTransactions = () => {
+        if (activeMode === 'family') {
+          if (!familyState || !Array.isArray(familyState.sharedTransactions)) return [];
+          return dedupeTransactions(familyState.sharedTransactions);
+        }
+        const saved = safeParseJson(TX_KEY, null);
+        if (Array.isArray(saved) && saved.length > 0) {
+          const LEGACY_TX_IDS = new Set(['seed-1', 'seed-2', 'seed-3', 'seed-4', 'seed-5', 'seed-6', 'seed-7', 'seed-8']);
+          const cleaned = saved.filter((t) => t && !LEGACY_TX_IDS.has(t.id));
+          if (cleaned.length !== saved.length) {
+            safeSetJson(TX_KEY, cleaned);
+          }
+          return dedupeTransactions(cleaned);
+        }
+        return [];
+      };
+
+      const loadPendedCarryover = () => {
+        pendedLaari = 0;
+        pendedCount = 0;
+        plannedNextLaari = 0;
+        plannedNextCount = 0;
+
+        const utilState = safeParseJson('mybudget_utilities_state_v1', null);
+        if (utilState && typeof utilState === 'object') {
+          Object.values(utilState).forEach((entry) => {
+            if (entry && entry.status === 'Pended') {
+              pendedLaari += Math.max(0, Math.round((Number(entry.amount) || 0) * 100));
+              pendedCount += 1;
+            }
+          });
+        } else {
+          const data = safeParseJson('mybudget_pended_bills_v1', null);
+          if (data && typeof data === 'object') {
+            pendedLaari = Math.max(0, Math.round((Number(data.totalMvr) || 0) * 100));
+            pendedCount = Math.max(0, Number(data.count) || 0);
+          }
+        }
+
+        const plannedItems = safeParseJson('mybudget_planned_items_v1', null);
+        if (Array.isArray(plannedItems)) {
+          const seenPlans = new Set();
+          plannedItems.forEach((plan) => {
+            if (plan && plan.inNextMonth) {
+              const pid = plan.id ? String(plan.id) : '';
+              if (pid && seenPlans.has(pid)) return;
+              if (pid) seenPlans.add(pid);
+              plannedNextLaari += Math.max(0, Math.round((Number(plan.price) || 0) * 100));
+              plannedNextCount += 1;
+            }
+          });
+        } else {
+          const plannedData = safeParseJson('mybudget_planned_next_month_v1', null);
+          if (plannedData && typeof plannedData === 'object') {
+            plannedNextLaari = Math.max(0, Math.round((Number(plannedData.totalMvr) || 0) * 100));
+            plannedNextCount = Math.max(0, Number(plannedData.count) || 0);
+          }
+        }
+
+        const savedFamily = safeParseJson(FAMILY_KEY, null);
+        familyState = savedFamily && typeof savedFamily === 'object' && savedFamily.familyId ? savedFamily : null;
+        let savedMode = 'personal';
+        try {
+          savedMode = localStorage.getItem(MODE_KEY) || 'personal';
+        } catch (e) {}
+        activeMode = savedMode === 'family' && familyState ? 'family' : 'personal';
+
+        const currentMonthKey = getCurrentMonthKey();
+
+        if (activeMode === 'family' && familyState) {
+          budgetLaari = Math.max(0, Number(familyState.sharedBudgetLaari) || 0);
+          const famTxs = dedupeTransactions(Array.isArray(familyState.sharedTransactions) ? familyState.sharedTransactions : []);
+          const monthSum = famTxs
+            .filter((t) => isActiveTx(t) && (!getTxMonthKey(t) || getTxMonthKey(t) === currentMonthKey))
+            .reduce((sum, t) => sum + (Number(t.amountLaari) || 0), 0);
+          spentLaari = famTxs.length > 0 ? monthSum : Math.max(0, Number(familyState.sharedSpentLaari) || 0);
+        } else {
+          budgetLaari = 0;
+          spentLaari = 0;
+
+          const mb = safeParseJson('mybudget_monthly_budget_v1', null);
+          const settings = safeParseJson(SETTINGS_KEY, null);
+          const mbMonth = mb && typeof mb === 'object' ? (mb.month || mb.monthKey) : '';
+
+          if (mb && typeof mb === 'object' && (!mbMonth || mbMonth === currentMonthKey)) {
+            if (typeof mb.fundedLaari === 'number') {
+              budgetLaari = Math.max(0, (Number(mb.fundedLaari) || 0) - (Number(mb.returnedLaari) || 0));
+            } else if (typeof mb.budgetLimitLaari === 'number') {
+              budgetLaari = Math.max(0, Number(mb.budgetLimitLaari) || 0);
+            }
+          }
+          if (budgetLaari === 0 && settings && typeof settings === 'object') {
+            if (typeof settings.monthlyLimitMvr === 'number' && settings.monthlyLimitMvr > 0) {
+              budgetLaari = Math.round(settings.monthlyLimitMvr * 100);
+            } else if (typeof settings.budgetLimitLaari === 'number' && settings.budgetLimitLaari > 0) {
+              budgetLaari = Math.round(settings.budgetLimitLaari);
+            }
+          }
+          if (budgetLaari === 0 && isDemoMode) {
+            budgetLaari = 100000;
+          }
+
+          const txs = getActiveTransactions();
+          if (txs.length > 0) {
+            spentLaari = txs
+              .filter((t) => isActiveTx(t) && (!getTxMonthKey(t) || getTxMonthKey(t) === currentMonthKey))
+              .reduce((sum, t) => sum + (Number(t.amountLaari) || 0), 0);
+          } else if (mb && typeof mb === 'object' && mbMonth === currentMonthKey && typeof mb.spentLaari === 'number') {
+            spentLaari = Math.max(0, mb.spentLaari);
+          }
+        }
+        syncModeUI();
+      };
+
+      const computeSevenDaysLaari = () => {
+        const txs = getActiveTransactions();
+        if (txs.length === 0) return 0;
+        const now = new Date();
+        const startOfWindow = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6).getTime();
+        const endOfWindow = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+        let sum = 0;
+        txs.forEach((t) => {
+          if (!isActiveTx(t)) return;
+          const ts = parseTxDate(t);
+          if (!Number.isNaN(ts) && ts >= startOfWindow && ts <= endOfWindow) {
+            sum += Number(t.amountLaari) || 0;
+          }
+        });
+        return sum;
+      };
+
+      const niceChartMaxMvr = (rawMax) => {
+        if (!Number.isFinite(rawMax) || rawMax <= 0) return 1000;
+        const target = rawMax * 1.15;
+        const exp = Math.pow(10, Math.floor(Math.log10(target)));
+        const norm = target / exp;
+        let stepMult = 10;
+        if (norm <= 1.2) stepMult = 1.2;
+        else if (norm <= 2) stepMult = 2;
+        else if (norm <= 4) stepMult = 4;
+        else if (norm <= 6) stepMult = 6;
+        else if (norm <= 8) stepMult = 8;
+        let nice = Math.ceil(stepMult * exp);
+        if (nice < 40) nice = Math.ceil(target / 4) * 4;
+        if (nice <= 0) nice = 40;
+        return Math.ceil(nice / 4) * 4;
+      };
+
+      const renderTrendChart = () => {
+        const spentLine = document.getElementById('chart-spent-line');
+        const areaPath = document.getElementById('chart-area');
+        const forecastLine = document.getElementById('chart-forecast-line');
+        const todayLine = document.getElementById('chart-today-line');
+        const todayLabel = document.getElementById('chart-today-label');
+        const todayDot = document.getElementById('chart-today-dot');
+        const xLabelsGroup = document.getElementById('chart-x-labels');
+        if (!spentLine || !areaPath || !forecastLine || !todayLine || !todayLabel || !todayDot) return;
+
+        const X_LEFT = 4;
+        const X_RIGHT = 276;
+        const PLOT_W = X_RIGHT - X_LEFT;
+        const Y_TOP = 14;
+        const Y_BOTTOM = 114;
+        const PLOT_H = Y_BOTTOM - Y_TOP;
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const todayDate = now.getDate();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const currentMonthKey = getCurrentMonthKey();
+
+        const txs = getActiveTransactions().filter(isActiveTx);
+        const startOfLocalDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        const todayStartMs = startOfLocalDay(now);
+
+        let spentPoints = [];
+        let todayX = X_LEFT;
+        let todayValMvr = 0;
+        let forecastEndMvr = 0;
+        let hasForecast = false;
+        let xTicks = [];
+
+        if (activeDashTab === '7days') {
+          const dayTotals = new Array(7).fill(0);
+          txs.forEach((t) => {
+            const ts = parseTxDate(t);
+            let idx = -1;
+            if (!Number.isNaN(ts)) {
+              const txDayStart = startOfLocalDay(new Date(ts));
+              const diffDays = Math.round((txDayStart - todayStartMs) / 86400000);
+              if (diffDays >= -6 && diffDays <= 0) {
+                idx = diffDays + 6;
+              }
+            } else if (String(t.date || '').toLowerCase() === 'today') {
+              idx = 6;
+            }
+            if (idx >= 0 && idx < 7) {
+              dayTotals[idx] += (Number(t.amountLaari) || 0) / 100;
+            }
+          });
+
+          const cum7 = [];
+          let running = 0;
+          for (let i = 0; i < 7; i += 1) {
+            running += dayTotals[i];
+            cum7.push(running);
+          }
+
+          const totalSpan = 13; // 7 past days (0..6) + 7 forecast days (6..13)
+          todayX = X_LEFT + (6 / totalSpan) * PLOT_W;
+          todayValMvr = cum7[6] || 0;
+          const avg7 = todayValMvr / 7;
+          forecastEndMvr = todayValMvr + avg7 * 7;
+          hasForecast = todayValMvr > 0;
+
+          spentPoints = cum7.map((val, i) => ({
+            x: X_LEFT + (i / totalSpan) * PLOT_W,
+            val,
+          }));
+
+          const fmtShortDay = (offsetDays) => {
+            const d = new Date(year, month, todayDate + offsetDays);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          };
+          xTicks = [
+            { x: X_LEFT, anchor: 'start', text: fmtShortDay(-6) },
+            { x: X_LEFT + (4 / totalSpan) * PLOT_W, anchor: 'middle', text: fmtShortDay(-2) },
+            { x: X_LEFT + (9 / totalSpan) * PLOT_W, anchor: 'middle', text: fmtShortDay(3) },
+            { x: X_RIGHT, anchor: 'end', text: fmtShortDay(7) },
+          ];
+        } else {
+          const dailyMvr = new Array(todayDate + 1).fill(0);
+          let matchedMonthTx = 0;
+          txs.forEach((t) => {
+            const mk = getTxMonthKey(t);
+            if (mk && mk !== currentMonthKey) return;
+            const ts = parseTxDate(t);
+            let day = todayDate;
+            if (!Number.isNaN(ts)) {
+              const dt = new Date(ts);
+              if (dt.getFullYear() === year && dt.getMonth() === month) {
+                day = Math.min(todayDate, Math.max(1, dt.getDate()));
+              }
+            }
+            dailyMvr[day] += (Number(t.amountLaari) || 0) / 100;
+            matchedMonthTx += 1;
+          });
+          if (matchedMonthTx === 0 && spentLaari > 0) {
+            dailyMvr[todayDate] = spentLaari / 100;
+          }
+
+          const cumMonth = [];
+          let running = 0;
+          for (let d = 1; d <= todayDate; d += 1) {
+            running += dailyMvr[d];
+            cumMonth.push({ day: d, val: running });
+          }
+
+          const denom = Math.max(1, daysInMonth - 1);
+          todayX = X_LEFT + ((todayDate - 1) / denom) * PLOT_W;
+          todayValMvr = running;
+
+          const carryoverMvr = activeDashTab === 'forecast' ? (pendedLaari + plannedNextLaari) / 100 : 0;
+          const dailyPace = todayValMvr / Math.max(1, todayDate);
+          forecastEndMvr = todayValMvr + dailyPace * (daysInMonth - todayDate) + carryoverMvr;
+          hasForecast = todayValMvr > 0 || carryoverMvr > 0;
+
+          spentPoints = cumMonth.map((pt) => ({
+            x: X_LEFT + ((pt.day - 1) / denom) * PLOT_W,
+            val: pt.val,
+          }));
+
+          xTicks = [
+            { x: X_LEFT, anchor: 'start', text: '1' },
+            { x: X_LEFT + (10 / denom) * PLOT_W, anchor: 'middle', text: '11' },
+            { x: X_LEFT + (20 / denom) * PLOT_W, anchor: 'middle', text: '21' },
+            { x: X_RIGHT, anchor: 'end', text: String(daysInMonth) },
+          ];
+        }
+
+        const rawMax = Math.max(
+          todayValMvr,
+          hasForecast ? forecastEndMvr : 0,
+          ...spentPoints.map((p) => p.val)
+        );
+        const yMax = rawMax > 0 ? niceChartMaxMvr(rawMax) : (budgetLaari > 0 ? niceChartMaxMvr(budgetLaari / 100) : 1000);
+
+        const valToY = (v) => {
+          const clamped = Math.max(0, Math.min(yMax, v));
+          return Y_BOTTOM - (clamped / yMax) * PLOT_H;
+        };
+
+        // Update Y-axis labels
+        const yTickVals = [0, 0.25 * yMax, 0.5 * yMax, 0.75 * yMax, yMax];
+        yTickVals.forEach((v, idx) => {
+          const lbl = document.getElementById(`chart-y-label-${idx}`);
+          if (lbl) lbl.textContent = Math.round(v).toLocaleString('en-US');
+        });
+
+        // Update X-axis labels
+        if (xLabelsGroup) {
+          xLabelsGroup.innerHTML = '';
+          xTicks.forEach((tick) => {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            el.setAttribute('x', tick.x.toFixed(1));
+            el.setAttribute('y', '128');
+            el.setAttribute('text-anchor', tick.anchor);
+            el.textContent = tick.text;
+            xLabelsGroup.appendChild(el);
+          });
+        }
+
+        // Build spent polyline
+        if (spentPoints.length === 1) {
+          spentPoints.push({ x: todayX, val: spentPoints[0].val });
+        }
+        const lineD = spentPoints
+          .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${valToY(p.val).toFixed(1)}`)
+          .join(' ');
+        spentLine.setAttribute('d', lineD);
+
+        const todayY = valToY(todayValMvr);
+        if (todayValMvr > 0) {
+          areaPath.setAttribute('d', `${lineD} L ${todayX.toFixed(1)} ${Y_BOTTOM} L ${X_LEFT} ${Y_BOTTOM} Z`);
+        } else {
+          areaPath.setAttribute('d', '');
+        }
+
+        // Forecast dashed line
+        if (hasForecast) {
+          const forecastEndY = valToY(forecastEndMvr);
+          forecastLine.setAttribute('d', `M ${todayX.toFixed(1)} ${todayY.toFixed(1)} L ${X_RIGHT} ${forecastEndY.toFixed(1)}`);
+          forecastLine.style.display = '';
+        } else {
+          forecastLine.setAttribute('d', '');
+          forecastLine.style.display = 'none';
+        }
+
+        // Today marker
+        const txStr = todayX.toFixed(1);
+        const tyStr = todayY.toFixed(1);
+        todayLine.setAttribute('x1', txStr);
+        todayLine.setAttribute('x2', txStr);
+        todayLabel.setAttribute('x', txStr);
+        todayDot.setAttribute('cx', txStr);
+        todayDot.setAttribute('cy', tyStr);
+      };
+
+      const refreshSummary = () => {
+        const remainingLaari = budgetLaari - spentLaari + pendedLaari;
+        const usedPct = budgetLaari > 0 ? Math.round((spentLaari / budgetLaari) * 100) : (spentLaari > 0 ? 100 : 0);
+        const remPct = budgetLaari > 0 ? Math.round((remainingLaari / budgetLaari) * 100) : 0;
+        const { passed: daysPassed, left: daysLeft } = getMonthDayMetrics();
+        const currentMonthLabel = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        const headerMonthEl = document.getElementById('header-month-label');
+        if (headerMonthEl) {
+          headerMonthEl.textContent = currentMonthLabel;
+        }
+        const chartSvgEl = document.getElementById('trend-chart-svg');
+        if (chartSvgEl) {
+          chartSvgEl.setAttribute('aria-label', `${currentMonthLabel} cumulative spending and forecast trend chart`);
+        }
+        const budgetModalLabelEl = document.getElementById('budget-modal-label');
+        if (budgetModalLabelEl) {
+          budgetModalLabelEl.textContent = `${currentMonthLabel} Budget (MVR)`;
+        }
+
+        document.getElementById('budget-chip-label').textContent = `Budget: ${formatMvr(budgetLaari)} MVR`;
+
+        const leftLabel = document.getElementById('summary-left-label');
+        const rightLabel = document.getElementById('summary-right-label');
+        const spentEl = document.getElementById('summary-spent');
+        const remEl = document.getElementById('summary-remaining');
+        const progressLabel = document.getElementById('budget-progress-label');
+        const carryoverRow = document.getElementById('pended-carryover-row');
+        const carryoverLabel = document.getElementById('pended-carryover-label');
+        const carryoverVal = document.getElementById('pended-carryover-val');
+        const bar = document.getElementById('budget-progress-bar');
+        const progressTrack = bar ? bar.parentElement : null;
+
+        if (activeDashTab === 'forecast') {
+          const forecastAddedLaari = pendedLaari + plannedNextLaari;
+          const forecastTotalLaari = spentLaari + forecastAddedLaari;
+          const forecastPct = budgetLaari > 0 ? Math.round((forecastTotalLaari / budgetLaari) * 100) : (forecastTotalLaari > 0 ? 100 : 0);
+          leftLabel.textContent = 'Next Month Forecast';
+          rightLabel.textContent = 'Added';
+          spentEl.textContent = `MVR ${formatMvr(forecastTotalLaari)}`;
+          remEl.textContent = `+MVR ${formatMvr(forecastAddedLaari)}`;
+
+          const parts = [];
+          if (pendedCount > 0) parts.push(`${pendedCount} pended bill${pendedCount === 1 ? '' : 's'}`);
+          if (plannedNextCount > 0) parts.push(`${plannedNextCount} plan${plannedNextCount === 1 ? '' : 's'}`);
+          progressLabel.textContent = parts.length > 0
+            ? `${forecastPct}% of cap · includes ${parts.join(' + ')}`
+            : `${forecastPct}% of monthly cap projected`;
+          const clampedForecast = Math.min(100, Math.max(0, forecastPct));
+          bar.style.width = `${clampedForecast}%`;
+          if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(clampedForecast));
+          carryoverRow.hidden = false;
+          carryoverLabel.querySelector('span:last-child').textContent = parts.length > 0
+            ? `Carryover & plans (${parts.join(', ')})`
+            : 'No pended bills or plans yet';
+          carryoverVal.textContent = `+MVR ${formatMvr(forecastAddedLaari)}`;
+        } else if (activeDashTab === '7days') {
+          leftLabel.textContent = 'Last 7 Days';
+          rightLabel.textContent = 'Remains';
+          spentEl.textContent = `MVR ${formatMvr(computeSevenDaysLaari())}`;
+          remEl.textContent = `MVR ${formatMvr(remainingLaari)}`;
+          progressLabel.textContent = `${usedPct}% of monthly cap used`;
+          const clampedUsed = Math.min(100, Math.max(0, usedPct));
+          bar.style.width = `${clampedUsed}%`;
+          if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(clampedUsed));
+          carryoverRow.hidden = pendedCount === 0;
+          carryoverLabel.querySelector('span:last-child').textContent = `Pended to next month (${pendedCount})`;
+          carryoverVal.textContent = `+MVR ${formatMvr(pendedLaari)} freed`;
+        } else {
+          leftLabel.textContent = 'Spent';
+          rightLabel.textContent = 'Remains';
+          spentEl.textContent = `MVR ${formatMvr(spentLaari)}`;
+          remEl.textContent = `MVR ${formatMvr(remainingLaari)}`;
+          progressLabel.textContent = `${usedPct}% of monthly cap used`;
+          const clampedUsed = Math.min(100, Math.max(0, usedPct));
+          bar.style.width = `${clampedUsed}%`;
+          if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(clampedUsed));
+          carryoverRow.hidden = pendedCount === 0;
+          carryoverLabel.querySelector('span:last-child').textContent = `Pended to next month (${pendedCount})`;
+          carryoverVal.textContent = `+MVR ${formatMvr(pendedLaari)} freed`;
+        }
+
+        const badge = document.getElementById('remaining-badge');
+        const badgeText = document.getElementById('remaining-badge-text');
+
+        if (remainingLaari < 0) {
+          if (badgeText) badgeText.textContent = `${remPct}% Overspent`;
+          if (badge) badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm inline-flex items-center tabular-nums';
+          if (bar) bar.className = 'h-full rounded-full bg-light-on-warning-container transition-transform duration-screen-enter ease-screen-enter';
+        } else if (usedPct >= 80 && budgetLaari > 0) {
+          if (badgeText) badgeText.textContent = `${remPct}% Remaining`;
+          if (badge) badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm inline-flex items-center tabular-nums';
+          if (bar) bar.className = 'h-full rounded-full bg-light-on-warning-container transition-transform duration-screen-enter ease-screen-enter';
+        } else {
+          if (badgeText) badgeText.textContent = `${remPct}% Remaining`;
+          if (badge) badge.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm inline-flex items-center tabular-nums';
+          if (bar) bar.className = 'h-full rounded-full bg-light-primary transition-transform duration-screen-enter ease-screen-enter';
+        }
+
+        const avgEl = document.getElementById('daily-average-val');
+        const recEl = document.getElementById('daily-recommended-val');
+        const daysLeftEl = document.getElementById('daily-days-left');
+        if (avgEl) avgEl.textContent = `MVR ${formatMvr(Math.round(spentLaari / daysPassed))}`;
+        if (recEl) recEl.textContent = `MVR ${formatMvr(Math.max(0, Math.round(remainingLaari / daysLeft)))}`;
+        if (daysLeftEl) daysLeftEl.textContent = `${daysLeft} day${daysLeft === 1 ? '' : 's'} left`;
+
+        renderTrendChart();
+      };
+
+      document.querySelectorAll('.dash-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDashTab = btn.dataset.dashTab;
+          document.querySelectorAll('.dash-tab-btn').forEach((b) => {
+            const isSel = b === btn;
+            b.className = isSel
+              ? 'dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm';
+          });
+          refreshSummary();
+        });
+      });
+
+      const DEFAULT_TRANSACTIONS = [];
+
+      const getSourceBadgeCls = (src) => {
+        const s = String(src || 'CASH').toUpperCase();
+        if (s === 'SMS') return 'bg-light-sky-container text-light-on-sky-container';
+        if (s === 'BILL' || s === 'SCAN') return 'bg-light-mint-container text-light-on-mint-container';
+        if (s === 'CASH') return 'bg-light-pink-container text-light-on-pink-container';
+        return 'bg-light-lavender-container text-light-on-lavender-container';
+      };
+
+      const STANDARD_UNITS = ['piece', 'tray', 'kg', 'g', 'L', 'ml', 'packet', 'box', 'case', 'bottle', 'dozen', 'bag', 'pack'];
+      const formatQty = (q) => {
+        const num = Number(q) || 0;
+        return Number.isInteger(num) ? String(num) : String(parseFloat(num.toFixed(2)));
+      };
+
+      const renderRecentTransactions = () => {
+        const list = document.getElementById('recent-transactions-list');
+        if (!list) return;
+        let items = [];
+        if (activeMode === 'family') {
+          if (familyState && Array.isArray(familyState.sharedTransactions)) {
+            items = dedupeTransactions(familyState.sharedTransactions)
+              .filter(isActiveTx)
+              .map((t) => ({
+                id: t.id,
+                source: (t.source || t.who || 'FAMILY').toUpperCase(),
+                who: t.who || '',
+                shop: t.shop || 'Spend',
+                category: t.cat || t.category || 'Other',
+                amountLaari: Number(t.amountLaari) || 0,
+                date: t.date || 'Today',
+                billLinked: Boolean(t.billLinked),
+                items: Array.isArray(t.items) ? t.items : [],
+              }));
+          }
+        } else {
+          items = getActiveTransactions().filter(isActiveTx);
+        }
+
+        const top8 = items.slice(0, 8);
+        list.innerHTML = '';
+        if (top8.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant';
+          emptyLi.textContent = 'No transactions recorded yet.';
+          list.appendChild(emptyLi);
+          return;
+        }
+        top8.forEach((tx, idx) => {
+          const li = document.createElement('li');
+          li.className = `py-gutter-md ${idx === 0 ? 'first:pt-0' : ''} ${idx === top8.length - 1 ? 'last:pb-0' : ''} flex items-center justify-between gap-gutter-sm cursor-pointer rounded-lg px-gutter-xs -mx-gutter-xs hover:bg-light-background/70 transition-colors`;
+          li.setAttribute('tabindex', '0');
+          li.setAttribute('role', 'button');
+          const src = String(tx.source || 'CASH').toUpperCase();
+          const txItems = Array.isArray(tx.items) ? tx.items : [];
+          const previewText = txItems.length > 0
+            ? `${txItems.length} item${txItems.length === 1 ? '' : 's'} · ${txItems.slice(0, 2).map((it) => `${it.name || 'Item'} ${formatQty(it.qty || 1)} ${it.unit || 'piece'}`).join(', ')}${txItems.length > 2 ? '…' : ''}`
+            : '';
+
+          li.innerHTML = `
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm ${getSourceBadgeCls(src)} font-label text-label-sm tx-src"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate tx-shop"></span>
+                ${tx.billLinked ? '<span class="material-symbols-outlined text-body-md text-light-primary" title="Bill linked" aria-label="Bill linked">receipt</span>' : ''}
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tx-meta"></span>
+              ${previewText ? '<span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-full bg-light-mint-container/70 text-light-on-mint-container font-label text-label-sm truncate max-w-full tx-items-badge"></span>' : ''}
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">-${formatMvr(tx.amountLaari || 0)} MVR</span>
+          `;
+          li.querySelector('.tx-src').textContent = src;
+          li.querySelector('.tx-shop').textContent = tx.shop || 'Spend';
+          li.querySelector('.tx-meta').textContent = `${tx.date || 'Today'} · ${tx.category || 'Other'}`;
+          if (previewText) {
+            li.querySelector('.tx-items-badge').textContent = previewText;
+          }
+          li.addEventListener('click', () => openTxDetails(tx));
+          li.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openTxDetails(tx);
+            }
+          });
+          list.appendChild(li);
+        });
+      };
+
+      const CATEGORIES_KEY = 'mybudget_categories_v1';
+      const DEFAULT_CATEGORIES = [
+        { name: 'Food', icon: 'restaurant', tone: 'mint' },
+        { name: 'Transport', icon: 'directions_bus', tone: 'sky' },
+        { name: 'Bills', icon: 'receipt_long', tone: 'lavender' },
+        { name: 'Health', icon: 'medical_services', tone: 'pink' },
+        { name: 'Shopping', icon: 'shopping_bag', tone: 'mint' },
+        { name: 'Other', icon: 'category', tone: 'sky' },
+      ];
+      const CAT_TONE_STYLES = {
+        mint: {
+          badge: 'bg-light-mint-container text-light-on-mint-container',
+          bar: 'bg-light-progress-fill',
+        },
+        sky: {
+          badge: 'bg-light-sky-container text-light-on-sky-container',
+          bar: 'bg-light-on-sky-container',
+        },
+        lavender: {
+          badge: 'bg-light-lavender-container text-light-on-lavender-container',
+          bar: 'bg-light-on-lavender-container',
+        },
+        pink: {
+          badge: 'bg-light-pink-container text-light-on-pink-container',
+          bar: 'bg-light-on-pink-container',
+        },
+      };
+
+      const getCategories = () => {
+        const saved = safeParseJson(CATEGORIES_KEY, null);
+        if (Array.isArray(saved) && saved.length > 0) {
+          const list = saved.filter((c) => c && typeof c.name === 'string' && c.name.trim());
+          if (list.length > 0) {
+            const byLower = new Map(list.map((c) => [c.name.trim().toLowerCase(), c]));
+            const defaultLowers = new Set(DEFAULT_CATEGORIES.map((d) => d.name.toLowerCase()));
+            const merged = DEFAULT_CATEGORIES.map((d) => byLower.get(d.name.toLowerCase()) || { ...d });
+            list.forEach((c) => {
+              if (!defaultLowers.has(c.name.trim().toLowerCase())) merged.push(c);
+            });
+            if (merged.length !== list.length || merged.some((c, i) => list[i]?.name !== c.name)) {
+              safeSetJson(CATEGORIES_KEY, merged);
+            }
+            return merged;
+          }
+        }
+        safeSetJson(CATEGORIES_KEY, DEFAULT_CATEGORIES);
+        return DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+      };
+
+      const saveCategories = (cats) => safeSetJson(CATEGORIES_KEY, cats);
+
+      const populateCategorySelect = (selectedName) => {
+        const sel = document.getElementById('spend-category-input');
+        if (!sel) return;
+        const cats = getCategories();
+        const prev = selectedName || sel.value;
+        sel.innerHTML = '';
+        cats.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = c.name;
+          sel.appendChild(opt);
+        });
+        if (prev && cats.some((c) => c.name === prev)) {
+          sel.value = prev;
+        }
+      };
+
+      const renderCategoryList = () => {
+        const list = document.getElementById('category-list');
+        if (!list) return;
+        const cats = getCategories();
+        const txs = getActiveTransactions().filter(isActiveTx);
+        const currentMonthKey = getCurrentMonthKey();
+        const spentByCat = new Map();
+        let totalMonthSpent = 0;
+
+        txs.forEach((t) => {
+          const mk = getTxMonthKey(t);
+          if (mk && mk !== currentMonthKey) return;
+          const catName = String(t.category || t.cat || 'Other').trim() || 'Other';
+          const amt = Number(t.amountLaari) || 0;
+          spentByCat.set(catName.toLowerCase(), (spentByCat.get(catName.toLowerCase()) || 0) + amt);
+          totalMonthSpent += amt;
+        });
+
+        const settings = safeParseJson(SETTINGS_KEY, null);
+        const catLimits = settings && settings.categoryLimits ? settings.categoryLimits : {};
+
+        const DEFAULT_CAT_NAMES = new Set(DEFAULT_CATEGORIES.map((d) => d.name.toLowerCase()));
+
+        list.innerHTML = '';
+        cats.forEach((cat, idx) => {
+          const keyLower = cat.name.toLowerCase();
+          const isCustomCat = !DEFAULT_CAT_NAMES.has(keyLower);
+          const catSpentLaari = spentByCat.get(keyLower) || 0;
+          const limitMvr = Number(catLimits[cat.name]) || 0;
+          const denomLaari = limitMvr > 0 ? limitMvr * 100 : Math.max(budgetLaari, totalMonthSpent, 1);
+          const pct = catSpentLaari > 0 ? Math.min(100, Math.round((catSpentLaari / denomLaari) * 100)) : 0;
+          const toneKey = CAT_TONE_STYLES[cat.tone] ? cat.tone : ['mint', 'sky', 'lavender', 'pink'][idx % 4];
+          const tone = CAT_TONE_STYLES[toneKey];
+
+          const li = document.createElement('li');
+          li.className = 'flex flex-col gap-gutter-xs';
+          li.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-8 h-8 rounded-full ${tone.badge} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md cat-icon-glyph" aria-hidden="true"></span>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface truncate cat-name"></span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">${formatMvr(catSpentLaari)} MVR</span>
+                ${isCustomCat ? '<button type="button" class="cat-delete-btn bg-transparent border-0 p-1 text-light-on-surface-variant/70 hover:text-light-error transition-colors inline-flex items-center justify-center" aria-label="Delete category"><span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">delete</span></button>' : ''}
+              </div>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-progress-track overflow-hidden">
+              <div class="h-full rounded-full ${tone.bar}" style="width: ${pct}%;"></div>
+            </div>
+          `;
+          li.querySelector('.cat-icon-glyph').textContent = cat.icon || 'category';
+          li.querySelector('.cat-name').textContent = cat.name;
+          const delBtn = li.querySelector('.cat-delete-btn');
+          if (delBtn) {
+            delBtn.setAttribute('aria-label', `Delete ${cat.name}`);
+            delBtn.addEventListener('click', () => {
+              const current = getCategories();
+              const next = current.filter((c) => c.name.toLowerCase() !== keyLower);
+              saveCategories(next);
+              const savedSettings = safeParseJson(SETTINGS_KEY, null);
+              if (savedSettings && savedSettings.categoryLimits && Object.prototype.hasOwnProperty.call(savedSettings.categoryLimits, cat.name)) {
+                delete savedSettings.categoryLimits[cat.name];
+                safeSetJson(SETTINGS_KEY, savedSettings);
+              }
+              renderCategoryList();
+              populateCategorySelect();
+              showToast(`Category "${cat.name}" removed`);
+            });
+          }
+          list.appendChild(li);
+        });
+      };
+
+      window.addEventListener('focus', () => {
+        loadPendedCarryover();
+        refreshSummary();
+        renderRecentTransactions();
+        renderCategoryList();
+        populateCategorySelect();
+      });
+      window.addEventListener('storage', (e) => {
+        if (['mybudget_pended_bills_v1', 'mybudget_planned_next_month_v1', 'mybudget_utilities_state_v1', 'mybudget_planned_items_v1', 'mybudget_monthly_budget_v1', CATEGORIES_KEY, SETTINGS_KEY, TX_KEY, FAMILY_KEY, MODE_KEY].includes(e.key)) {
+          loadPendedCarryover();
+          refreshSummary();
+          renderRecentTransactions();
+          renderCategoryList();
+          populateCategorySelect();
+        }
+      });
+
+      loadPendedCarryover();
+      refreshSummary();
+      renderRecentTransactions();
+      renderCategoryList();
+      populateCategorySelect();
+
+      let toastTimer = null;
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast-banner');
+        document.getElementById('toast-text').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+      };
+
+      const spendModal = document.getElementById('add-spend-modal');
+      const budgetModal = document.getElementById('budget-modal');
+      const smsModal = document.getElementById('sms-modal');
+      const carryoverModal = document.getElementById('carryover-details-modal');
+      const addCategoryModal = document.getElementById('add-category-modal');
+      const txDetailsModal = document.getElementById('tx-details-modal');
+      const allDashModals = [spendModal, budgetModal, smsModal, carryoverModal, addCategoryModal, txDetailsModal].filter(Boolean);
+      let lastTriggerEl = null;
+
+      const closeAllDashModals = (fromPopstate = false) => {
+        const hadOpen = allDashModals.some((m) => !m.hidden);
+        allDashModals.forEach((m) => { m.hidden = true; });
+        if (hadOpen && !fromPopstate && window.history.state && window.history.state.dashModalOpen) {
+          try { window.history.back(); } catch (e) {}
+        }
+        if (hadOpen && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+          lastTriggerEl = null;
+        }
+      };
+
+      const openDashModal = (modalEl, focusSelector) => {
+        if (!modalEl) return;
+        lastTriggerEl = document.activeElement;
+        allDashModals.forEach((m) => { if (m !== modalEl) m.hidden = true; });
+        modalEl.hidden = false;
+        try {
+          if (!window.history.state || !window.history.state.dashModalOpen) {
+            window.history.pushState({ dashModalOpen: true }, '');
+          }
+        } catch (e) {}
+        if (focusSelector) {
+          const target = modalEl.querySelector(focusSelector);
+          if (target) setTimeout(() => target.focus(), 40);
+        }
+      };
+
+      const openTxDetails = (tx) => {
+        if (!txDetailsModal) return;
+        const src = String(tx.source || 'CASH').toUpperCase();
+        const srcEl = document.getElementById('tx-details-source');
+        srcEl.textContent = src;
+        srcEl.className = `px-gutter-sm py-0.5 rounded-sm ${getSourceBadgeCls(src)} font-label text-label-sm`;
+
+        const whoPill = document.getElementById('tx-details-who-pill');
+        if (tx.who) {
+          whoPill.textContent = `By ${tx.who}`;
+          whoPill.hidden = false;
+        } else {
+          whoPill.hidden = true;
+        }
+
+        document.getElementById('tx-details-title').textContent = tx.shop || 'Spend';
+        document.getElementById('tx-details-meta').textContent = `${tx.date || 'Today'} · ${tx.category || 'Other'}`;
+        document.getElementById('tx-details-amount').textContent = `-${formatMvr(tx.amountLaari || 0)} MVR`;
+
+        const itemsList = document.getElementById('tx-details-items-list');
+        const emptyEl = document.getElementById('tx-details-items-empty');
+        itemsList.innerHTML = '';
+        const txItems = Array.isArray(tx.items) ? tx.items : [];
+        emptyEl.hidden = txItems.length > 0;
+
+        txItems.forEach((item) => {
+          const qty = Number(item.qty) || 1;
+          const unit = item.unit || 'piece';
+          const pkg = item.packageSize ? ` (${item.packageSize})` : '';
+          const unitLaari = Number(item.unitPriceLaari) || 0;
+          const lineLaari = Number(item.lineTotalLaari) || Math.round(qty * unitLaari);
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = `
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium truncate detail-item-name"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant detail-item-meta"></span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">${lineLaari > 0 ? `${formatMvr(lineLaari)} MVR` : '—'}</span>
+          `;
+          li.querySelector('.detail-item-name').textContent = item.name || 'Item';
+          li.querySelector('.detail-item-meta').textContent = `${formatQty(qty)} ${unit}${pkg}${unitLaari > 0 ? ` · ${formatMvr(unitLaari)}/${unit}` : ''}`;
+          itemsList.appendChild(li);
+        });
+
+        openDashModal(txDetailsModal, '#close-tx-details-btn');
+      };
+
+      document.getElementById('close-tx-details-btn').addEventListener('click', () => closeAllDashModals());
+
+      let selectedCatIcon = 'category';
+      let selectedCatTone = 'mint';
+      let returnToSpendAfterCategory = false;
+
+      const syncCategoryPickerUI = () => {
+        document.querySelectorAll('.cat-icon-btn').forEach((btn) => {
+          const isSel = btn.dataset.catIcon === selectedCatIcon;
+          btn.className = isSel
+            ? 'cat-icon-btn w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center'
+            : 'cat-icon-btn w-10 h-10 rounded-full bg-light-background border border-light-divider text-light-on-surface flex items-center justify-center';
+        });
+        const toneBase = {
+          mint: 'bg-light-mint-container text-light-on-mint-container',
+          sky: 'bg-light-sky-container text-light-on-sky-container',
+          lavender: 'bg-light-lavender-container text-light-on-lavender-container',
+          pink: 'bg-light-pink-container text-light-on-pink-container',
+        };
+        document.querySelectorAll('.cat-tone-btn').forEach((btn) => {
+          const t = btn.dataset.catTone;
+          const isSel = t === selectedCatTone;
+          btn.className = `cat-tone-btn min-h-[36px] rounded-full ${toneBase[t] || toneBase.mint} font-label text-label-sm ${isSel ? 'ring-2 ring-light-primary' : ''}`;
+        });
+      };
+
+      document.querySelectorAll('.cat-icon-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCatIcon = btn.dataset.catIcon || 'category';
+          syncCategoryPickerUI();
+        });
+      });
+
+      document.querySelectorAll('.cat-tone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCatTone = btn.dataset.catTone || 'mint';
+          syncCategoryPickerUI();
+        });
+      });
+
+      const openAddCategoryModal = (fromSpend = false) => {
+        returnToSpendAfterCategory = fromSpend;
+        const nameInput = document.getElementById('new-category-name');
+        const errEl = document.getElementById('add-category-error');
+        if (nameInput) nameInput.value = '';
+        if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+        selectedCatIcon = 'category';
+        selectedCatTone = 'mint';
+        syncCategoryPickerUI();
+        openDashModal(addCategoryModal, '#new-category-name');
+      };
+
+      const openAddCatBtn = document.getElementById('open-add-category-btn');
+      if (openAddCatBtn) {
+        openAddCatBtn.addEventListener('click', () => openAddCategoryModal(false));
+      }
+      const spendAddCatBtn = document.getElementById('spend-add-category-btn');
+      if (spendAddCatBtn) {
+        spendAddCatBtn.addEventListener('click', () => openAddCategoryModal(true));
+      }
+      const closeAddCatBtn = document.getElementById('close-add-category-modal-btn');
+      if (closeAddCatBtn) {
+        closeAddCatBtn.addEventListener('click', () => {
+          if (returnToSpendAfterCategory) {
+            returnToSpendAfterCategory = false;
+            openDashModal(spendModal, '#spend-category-input');
+          } else {
+            closeAllDashModals();
+          }
+        });
+      }
+
+      const addCatForm = document.getElementById('add-category-form');
+      if (addCatForm) {
+        addCatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('new-category-name');
+          const errEl = document.getElementById('add-category-error');
+          const rawName = (nameInput ? nameInput.value : '').trim();
+          if (!rawName) {
+            if (errEl) { errEl.textContent = 'Please enter a category name.'; errEl.hidden = false; }
+            return;
+          }
+          const cats = getCategories();
+          if (cats.some((c) => c.name.toLowerCase() === rawName.toLowerCase())) {
+            if (errEl) { errEl.textContent = 'That category already exists.'; errEl.hidden = false; }
+            return;
+          }
+          cats.push({ name: rawName, icon: selectedCatIcon, tone: selectedCatTone });
+          if (!saveCategories(cats)) {
+            if (errEl) { errEl.textContent = 'Could not save category.'; errEl.hidden = false; }
+            return;
+          }
+          renderCategoryList();
+          populateCategorySelect(rawName);
+          if (returnToSpendAfterCategory) {
+            returnToSpendAfterCategory = false;
+            openDashModal(spendModal, '#spend-category-input');
+          } else {
+            closeAllDashModals();
+          }
+          showToast(`Category "${rawName}" added`);
+        });
+      }
+
+      // Optional line-items builder for #add-spend-modal
+      let draftSpendItems = [];
+      const spendItemsListEl = document.getElementById('spend-items-list');
+      const spendAmountInput = document.getElementById('spend-amount-input');
+      const spendAutoHint = document.getElementById('spend-amount-auto-hint');
+
+      const syncSpendTotalFromItems = () => {
+        if (draftSpendItems.length === 0) {
+          spendAutoHint.hidden = true;
+          return;
+        }
+        let sumLaari = 0;
+        let hasPriced = false;
+        draftSpendItems.forEach((it) => {
+          const qty = Math.max(0, parseFloat(it.qty) || 0);
+          const up = Math.max(0, parseFloat(it.unitPrice) || 0);
+          if (qty > 0 && up > 0) {
+            hasPriced = true;
+            sumLaari += Math.round(qty * up * 100);
+          }
+        });
+        if (hasPriced && sumLaari > 0) {
+          spendAmountInput.value = (sumLaari / 100).toFixed(2);
+          spendAutoHint.hidden = false;
+        } else {
+          spendAutoHint.hidden = true;
+        }
+      };
+
+      const renderSpendItemsBuilder = () => {
+        spendItemsListEl.innerHTML = '';
+        draftSpendItems.forEach((item, idx) => {
+          const isCustom = item.unit && !STANDARD_UNITS.includes(item.unit);
+          const row = document.createElement('div');
+          row.className = 'rounded-lg bg-light-surface border border-light-divider p-gutter-sm flex flex-col gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center gap-gutter-xs">
+              <input type="text" placeholder="Item name (e.g. Eggs)" class="item-name-in flex-1 min-w-0 rounded-md border border-light-divider bg-light-background px-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface" />
+              <button type="button" aria-label="Remove item" class="remove-item-btn w-8 h-8 rounded-full bg-light-background text-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <input type="number" step="0.01" min="0.01" placeholder="Qty" class="item-qty-in rounded-md border border-light-divider bg-light-background px-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface tabular-nums" />
+              <select class="item-unit-sel rounded-md border border-light-divider bg-light-background px-gutter-xs py-1.5 font-body text-body-sm text-light-on-surface">
+                ${STANDARD_UNITS.map((u) => `<option value="${u}">${u}</option>`).join('')}
+                <option value="__custom__">custom...</option>
+              </select>
+              <input type="number" step="0.01" min="0" placeholder="Unit MVR" class="item-price-in rounded-md border border-light-divider bg-light-background px-gutter-sm py-1.5 font-body text-body-sm text-light-on-surface tabular-nums" />
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <input type="text" placeholder="Custom unit" class="item-custom-unit-in rounded-md border border-light-divider bg-light-background px-gutter-sm py-1 font-body text-body-sm text-light-on-surface" ${isCustom || item.unitMode === 'custom' ? '' : 'hidden'} />
+              <input type="text" placeholder="Package size (optional)" class="item-pkg-in rounded-md border border-light-divider bg-light-background px-gutter-sm py-1 font-body text-body-sm text-light-on-surface ${isCustom || item.unitMode === 'custom' ? '' : 'col-span-2'}" />
+            </div>
+          `;
+
+          const nameIn = row.querySelector('.item-name-in');
+          const qtyIn = row.querySelector('.item-qty-in');
+          const unitSel = row.querySelector('.item-unit-sel');
+          const customUnitIn = row.querySelector('.item-custom-unit-in');
+          const priceIn = row.querySelector('.item-price-in');
+          const pkgIn = row.querySelector('.item-pkg-in');
+
+          nameIn.value = item.name || '';
+          qtyIn.value = item.qty || '1';
+          if (isCustom || item.unitMode === 'custom') {
+            unitSel.value = '__custom__';
+            customUnitIn.value = item.unit || '';
+          } else {
+            unitSel.value = item.unit || 'piece';
+          }
+          priceIn.value = item.unitPrice || '';
+          pkgIn.value = item.packageSize || '';
+
+          nameIn.addEventListener('input', (e) => { draftSpendItems[idx].name = e.target.value; });
+          qtyIn.addEventListener('input', (e) => {
+            draftSpendItems[idx].qty = e.target.value;
+            syncSpendTotalFromItems();
+          });
+          unitSel.addEventListener('change', (e) => {
+            if (e.target.value === '__custom__') {
+              draftSpendItems[idx].unitMode = 'custom';
+              draftSpendItems[idx].unit = customUnitIn.value.trim() || 'unit';
+              customUnitIn.hidden = false;
+              pkgIn.classList.remove('col-span-2');
+              customUnitIn.focus();
+            } else {
+              draftSpendItems[idx].unitMode = 'std';
+              draftSpendItems[idx].unit = e.target.value;
+              customUnitIn.hidden = true;
+              pkgIn.classList.add('col-span-2');
+            }
+          });
+          customUnitIn.addEventListener('input', (e) => {
+            draftSpendItems[idx].unit = e.target.value.trim() || 'unit';
+          });
+          priceIn.addEventListener('input', (e) => {
+            draftSpendItems[idx].unitPrice = e.target.value;
+            syncSpendTotalFromItems();
+          });
+          pkgIn.addEventListener('input', (e) => { draftSpendItems[idx].packageSize = e.target.value; });
+
+          row.querySelector('.remove-item-btn').addEventListener('click', () => {
+            draftSpendItems.splice(idx, 1);
+            renderSpendItemsBuilder();
+            syncSpendTotalFromItems();
+          });
+
+          spendItemsListEl.appendChild(row);
+        });
+        syncSpendTotalFromItems();
+      };
+
+      document.getElementById('add-spend-item-btn').addEventListener('click', () => {
+        draftSpendItems.push({ name: '', qty: '1', unit: 'piece', unitMode: 'std', packageSize: '', unitPrice: '' });
+        renderSpendItemsBuilder();
+      });
+
+      const resetSpendModalDraft = () => {
+        draftSpendItems = [];
+        renderSpendItemsBuilder();
+      };
+
+      const ACCOUNTS_KEY = 'mybudget_accounts_v2';
+      const DEFAULT_BANK_ACCOUNTS = [];
+      const isBankAccount = (acc) => {
+        if (!acc || !acc.id) return false;
+        const t = acc.accountType || 'Bank';
+        return t !== 'Saving Account' && t !== 'Debit';
+      };
+      const getOrSeedAccounts = () => {
+        const stored = safeParseJson(ACCOUNTS_KEY, null);
+        if (Array.isArray(stored) && stored.length > 0) {
+          return stored;
+        }
+        return [];
+      };
+      const getAccountBalanceLaari = (acc) => {
+        if (!acc || typeof acc !== 'object') return 0;
+        const start = Number(acc.startingBalanceLaari) || 0;
+        const txs = Array.isArray(acc.transactions) ? acc.transactions : [];
+        return start + txs.reduce((sum, t) => sum + (Number(t && t.deltaLaari) || 0), 0);
+      };
+
+      const updateBudgetAccountBalanceNote = () => {
+        const sel = document.getElementById('budget-account-select');
+        const note = document.getElementById('budget-account-balance');
+        if (!sel || !note) return;
+        const accId = sel.value;
+        if (!accId) {
+          note.textContent = 'No bank deduction — sets budget limit only';
+          return;
+        }
+        const accounts = getOrSeedAccounts();
+        const acc = Array.isArray(accounts) ? accounts.find((a) => a && a.id === accId && isBankAccount(a)) : null;
+        if (!acc) {
+          note.textContent = 'Selected bank account not found';
+          return;
+        }
+        const bankPrefix = acc.bankName ? `${acc.bankName} · ` : '';
+        note.textContent = `Deducts from ${bankPrefix}${acc.name || acc.id}`;
+      };
+
+      const budgetAccountSelectEl = document.getElementById('budget-account-select');
+      if (budgetAccountSelectEl) {
+        budgetAccountSelectEl.addEventListener('change', updateBudgetAccountBalanceNote);
+      }
+
+      const openBudgetModal = (e) => {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        const titleEl = document.getElementById('budget-modal-title');
+        const monthIn = document.getElementById('budget-month-input');
+        const startIn = document.getElementById('budget-start-date-input');
+        const budgetIn = document.getElementById('budget-amount-input');
+        const accSel = document.getElementById('budget-account-select');
+        const budgetErr = document.getElementById('budget-form-error');
+        if (budgetErr) budgetErr.hidden = true;
+
+        const currentMonthKey = getCurrentMonthKey();
+        const mb = safeParseJson('mybudget_monthly_budget_v1', null);
+        const settings = safeParseJson(SETTINGS_KEY, null);
+        const isFam = activeMode === 'family' && familyState;
+
+        if (titleEl) {
+          titleEl.textContent = isFam ? 'Family Monthly Budget' : 'Monthly Budget';
+        }
+
+        const activeMonth = isFam
+          ? (familyState.sharedBudgetMonth || currentMonthKey)
+          : ((mb && (mb.month || mb.monthKey)) || currentMonthKey);
+        const activeStart = isFam
+          ? (familyState.sharedBudgetStartDate || `${activeMonth}-01`)
+          : ((mb && mb.startDate) || (settings && settings.startDate) || `${activeMonth}-01`);
+        const activeSourceAccId = isFam
+          ? (familyState.sharedSourceAccountId || '')
+          : ((mb && mb.sourceAccountId) || (settings && settings.sourceAccountId) || '');
+
+        if (monthIn) monthIn.value = activeMonth;
+        if (startIn) startIn.value = activeStart;
+        if (budgetIn) {
+          budgetIn.value = budgetLaari > 0 ? (budgetLaari / 100).toFixed(2) : '';
+        }
+
+        if (accSel) {
+          accSel.innerHTML = '<option value="">Manual / Cash (No bank deduction)</option>';
+          const accounts = getOrSeedAccounts();
+          if (Array.isArray(accounts)) {
+            accounts.forEach((acc) => {
+              if (!isBankAccount(acc)) return;
+              const opt = document.createElement('option');
+              opt.value = acc.id;
+              const bankPrefix = acc.bankName ? `${acc.bankName} · ` : '';
+              const typeSuffix = acc.accountType ? ` (${acc.accountType})` : '';
+              opt.textContent = `${bankPrefix}${acc.name || acc.id}${typeSuffix}`;
+              accSel.appendChild(opt);
+            });
+          }
+          accSel.value = activeSourceAccId;
+        }
+        updateBudgetAccountBalanceNote();
+        openDashModal(budgetModal, '#budget-amount-input');
+      };
+
+      const budgetChipBtn = document.getElementById('budget-chip-btn');
+      if (budgetChipBtn) {
+        budgetChipBtn.addEventListener('click', openBudgetModal);
+      }
+      const qaBudgetBtn = document.getElementById('qa-budget-btn');
+      if (qaBudgetBtn) {
+        qaBudgetBtn.addEventListener('click', openBudgetModal);
+      }
+
+      document.getElementById('qa-add-spend').addEventListener('click', () => { openDashModal(spendModal, '#spend-amount-input'); });
+      const fabAddSpend = document.getElementById('fab-add-spend');
+      if (fabAddSpend) {
+        fabAddSpend.addEventListener('click', () => { openDashModal(spendModal, '#spend-amount-input'); });
+      }
+      document.getElementById('close-spend-btn').addEventListener('click', () => { resetSpendModalDraft(); closeAllDashModals(); });
+      document.getElementById('cancel-spend-btn').addEventListener('click', () => { resetSpendModalDraft(); closeAllDashModals(); });
+
+      document.getElementById('close-budget-btn').addEventListener('click', () => closeAllDashModals());
+      document.getElementById('cancel-budget-btn').addEventListener('click', () => closeAllDashModals());
+
+      document.getElementById('qa-paid-sms').addEventListener('click', () => { openDashModal(smsModal, '#close-sms-btn'); });
+      document.getElementById('close-sms-btn').addEventListener('click', () => closeAllDashModals());
+
+      allDashModals.forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeAllDashModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && allDashModals.some((m) => !m.hidden)) {
+          closeAllDashModals();
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        if (allDashModals.some((m) => !m.hidden)) {
+          closeAllDashModals(true);
+        }
+      });
+
+      document.getElementById('mode-btn-personal').addEventListener('click', () => {
+        activeMode = 'personal';
+        try { localStorage.setItem(MODE_KEY, 'personal'); } catch (e) {}
+        loadPendedCarryover();
+        refreshSummary();
+        renderRecentTransactions();
+        showToast('Switched to Personal Budget');
+      });
+
+      document.getElementById('mode-btn-family').addEventListener('click', () => {
+        if (!familyState) {
+          showToast('Tap PERSONAL BUDGET pill or Family Budget tile to set up');
+          const link = document.getElementById('mode-status-link');
+          if (link) link.focus();
+          return;
+        }
+        activeMode = 'family';
+        try { localStorage.setItem(MODE_KEY, 'family'); } catch (e) {}
+        loadPendedCarryover();
+        refreshSummary();
+        renderRecentTransactions();
+        showToast(`Switched to ${familyState.familyName}`);
+      });
+
+      let isSavingSpend = false;
+      const saveSpendBtn = document.getElementById('save-spend-btn');
+      const spendFormError = document.getElementById('spend-form-error');
+      const resetSaveSpendBtn = () => {
+        isSavingSpend = false;
+        if (saveSpendBtn) {
+          saveSpendBtn.disabled = false;
+          saveSpendBtn.querySelector('span').textContent = 'Save Spend';
+        }
+      };
+
+      document.getElementById('add-spend-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isSavingSpend) return;
+        if (spendFormError) spendFormError.hidden = true;
+        const rawAmt = document.getElementById('spend-amount-input').value;
+        const addLaari = parseStrictMvrToLaari(rawAmt);
+        const shop = document.getElementById('spend-shop-input').value.trim();
+        const cat = document.getElementById('spend-category-input').value;
+        if (!Number.isFinite(addLaari) || addLaari <= 0 || !shop || !cat) {
+          if (spendFormError) {
+            spendFormError.textContent = 'Please enter a valid amount (up to 2 decimals), shop name, and category.';
+            spendFormError.hidden = false;
+          }
+          return;
+        }
+
+        const cleanItems = draftSpendItems
+          .filter((it) => String(it.name || '').trim().length > 0)
+          .map((it) => {
+            const qty = Math.max(0.01, parseFloat(it.qty) || 1);
+            const unitPriceLaari = Math.max(0, Math.round((parseFloat(it.unitPrice) || 0) * 100));
+            return {
+              name: String(it.name).trim(),
+              qty,
+              unit: String(it.unit || 'piece').trim() || 'piece',
+              packageSize: String(it.packageSize || '').trim(),
+              unitPriceLaari,
+              lineTotalLaari: unitPriceLaari > 0 ? Math.round(qty * unitPriceLaari) : 0,
+            };
+          });
+
+        isSavingSpend = true;
+        if (saveSpendBtn) {
+          saveSpendBtn.disabled = true;
+          saveSpendBtn.querySelector('span').textContent = 'Saving...';
+        }
+        const prevSpentLaari = spentLaari;
+        const nextSpentLaari = prevSpentLaari + addLaari;
+        const now = new Date();
+        const currentMonthKey = getCurrentMonthKey();
+        const formattedDate = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const isoTs = now.toISOString();
+        const uniqueSuffix = Math.random().toString(36).slice(2, 6);
+
+        let savedOk = false;
+        if (activeMode === 'family' && familyState) {
+          let devId = '';
+          try { devId = localStorage.getItem(DEVICE_KEY) || ''; } catch (err) {}
+          const me = (familyState.members || []).find((m) => m.deviceId === devId) || (familyState.members || [])[0];
+          const who = me ? me.label : 'Member';
+          const prevSharedSpent = familyState.sharedSpentLaari;
+          const prevSharedTxs = Array.isArray(familyState.sharedTransactions) ? [...familyState.sharedTransactions] : [];
+          const nextFamilyTx = {
+            id: `ftx-${Date.now()}-${uniqueSuffix}`,
+            who,
+            source: 'CASH',
+            cat,
+            shop,
+            amountLaari: addLaari,
+            month: currentMonthKey,
+            monthKey: currentMonthKey,
+            date: formattedDate,
+            timestamp: isoTs,
+            items: cleanItems,
+          };
+          familyState.sharedSpentLaari = nextSpentLaari;
+          familyState.sharedTransactions = [nextFamilyTx, ...prevSharedTxs];
+          savedOk = safeSetJson(FAMILY_KEY, familyState);
+          if (!savedOk) {
+            familyState.sharedSpentLaari = prevSharedSpent;
+            familyState.sharedTransactions = prevSharedTxs;
+          }
+        } else {
+          const existingMb = safeParseJson('mybudget_monthly_budget_v1', null);
+          const mb = existingMb && typeof existingMb === 'object' ? { ...existingMb } : {
+            month: currentMonthKey,
+            monthKey: currentMonthKey,
+            fundedLaari: budgetLaari,
+            spentLaari: 0,
+            returnedLaari: 0,
+          };
+          const prevMbMonth = mb.month || mb.monthKey || '';
+          if (prevMbMonth && prevMbMonth !== currentMonthKey) {
+            mb.history = mb.history && typeof mb.history === 'object' ? { ...mb.history } : {};
+            mb.history[prevMbMonth] = {
+              fundedLaari: Number(mb.fundedLaari) || 0,
+              spentLaari: Number(mb.spentLaari) || 0,
+              returnedLaari: Number(mb.returnedLaari) || 0,
+              budgetLimitLaari: Number(mb.budgetLimitLaari) || Number(mb.fundedLaari) || 0,
+              archivedAt: isoTs,
+            };
+            mb.month = currentMonthKey;
+            mb.monthKey = currentMonthKey;
+            mb.returnedLaari = 0;
+            mb.fundedLaari = budgetLaari;
+          } else {
+            mb.month = currentMonthKey;
+            mb.monthKey = currentMonthKey;
+          }
+          mb.spentLaari = nextSpentLaari;
+
+          const existingTx = safeParseJson(TX_KEY, null);
+          const txList = Array.isArray(existingTx) ? [...existingTx] : [];
+          txList.unshift({
+            id: `tx-${Date.now()}-${uniqueSuffix}`,
+            source: 'CASH',
+            shop,
+            category: cat,
+            amountLaari: addLaari,
+            month: currentMonthKey,
+            monthKey: currentMonthKey,
+            date: formattedDate,
+            timestamp: isoTs,
+            billLinked: false,
+            items: cleanItems,
+          });
+
+          const txSaved = safeSetJson(TX_KEY, txList);
+          const mbSaved = txSaved ? safeSetJson('mybudget_monthly_budget_v1', mb) : false;
+          if (!txSaved) {
+            savedOk = false;
+          } else if (!mbSaved) {
+            safeSetJson(TX_KEY, Array.isArray(existingTx) ? existingTx : []);
+            savedOk = false;
+          } else {
+            savedOk = true;
+          }
+        }
+
+        if (!savedOk) {
+          spentLaari = prevSpentLaari;
+          if (spendFormError) {
+            spendFormError.textContent = 'Could not save spend. Storage may be full or unavailable.';
+            spendFormError.hidden = false;
+          }
+          resetSaveSpendBtn();
+          return;
+        }
+
+        spentLaari = nextSpentLaari;
+        renderRecentTransactions();
+        renderCategoryList();
+        refreshSummary();
+        closeAllDashModals();
+        e.target.reset();
+        resetSpendModalDraft();
+        showToast(activeMode === 'family' ? 'Family spend saved' : 'Personal spend saved');
+        setTimeout(resetSaveSpendBtn, 350);
+      });
+
+      let isSavingBudget = false;
+      const saveBudgetBtn = document.getElementById('save-budget-btn');
+      const budgetFormError = document.getElementById('budget-form-error');
+      const resetSaveBudgetBtn = () => {
+        isSavingBudget = false;
+        if (saveBudgetBtn) {
+          saveBudgetBtn.disabled = false;
+          saveBudgetBtn.querySelector('span').textContent = 'Update Budget';
+        }
+      };
+
+      document.getElementById('budget-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isSavingBudget) return;
+        if (budgetFormError) budgetFormError.hidden = true;
+        const monthVal = (document.getElementById('budget-month-input')?.value || '').trim() || getCurrentMonthKey();
+        const startDateVal = (document.getElementById('budget-start-date-input')?.value || '').trim() || `${monthVal}-01`;
+        const rawAmt = document.getElementById('budget-amount-input').value;
+        const nextBudgetLaari = parseStrictMvrToLaari(rawAmt);
+        const selectedAccId = (document.getElementById('budget-account-select')?.value || '').trim();
+
+        if (!Number.isFinite(nextBudgetLaari) || nextBudgetLaari <= 0) {
+          if (budgetFormError) {
+            budgetFormError.textContent = 'Please enter a valid positive budget amount (up to 2 decimals).';
+            budgetFormError.hidden = false;
+          }
+          return;
+        }
+        if (!/^\d{4}-\d{2}$/.test(monthVal) || !/^\d{4}-\d{2}-\d{2}$/.test(startDateVal)) {
+          if (budgetFormError) {
+            budgetFormError.textContent = 'Please select a valid budget month and start date.';
+            budgetFormError.hidden = false;
+          }
+          return;
+        }
+
+        const prevBudgetLaari = budgetLaari;
+        const amt = nextBudgetLaari / 100;
+        const isFam = activeMode === 'family' && familyState;
+
+        let selectedAccName = '';
+        let prevAccountsRaw = null;
+        let accountsUpdated = false;
+        const existingAccounts = selectedAccId ? getOrSeedAccounts() : null;
+        if (selectedAccId && Array.isArray(existingAccounts)) {
+          prevAccountsRaw = JSON.parse(JSON.stringify(existingAccounts));
+          const accIdx = existingAccounts.findIndex((a) => a && a.id === selectedAccId);
+          if (accIdx !== -1) {
+            const acc = existingAccounts[accIdx];
+            selectedAccName = acc.name || selectedAccId;
+            const prevSourceId = isFam
+              ? (familyState.sharedSourceAccountId || '')
+              : ((safeParseJson('mybudget_monthly_budget_v1', null) || {}).sourceAccountId || '');
+            const fundDeltaLaari = prevSourceId === selectedAccId
+              ? Math.max(0, nextBudgetLaari - prevBudgetLaari)
+              : nextBudgetLaari;
+
+            if (fundDeltaLaari > 0) {
+              const availableLaari = getAccountBalanceLaari(acc);
+              if (availableLaari < fundDeltaLaari) {
+                if (budgetFormError) {
+                  budgetFormError.textContent = `Insufficient balance in ${selectedAccName} (${formatMvr(availableLaari)} MVR available).`;
+                  budgetFormError.hidden = false;
+                }
+                return;
+              }
+              const now = new Date();
+              const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+              acc.transactions = Array.isArray(acc.transactions) ? acc.transactions : [];
+              acc.transactions.unshift({
+                id: `tx-fund-${Date.now()}`,
+                month: monthVal,
+                monthKey: monthVal,
+                timestamp: ts,
+                type: 'budget_fund',
+                subType: isFam ? 'Family Budget' : 'Monthly Budget',
+                description: `${monthVal} ${isFam ? 'Family' : 'Monthly'} Budget`,
+                deltaLaari: -fundDeltaLaari,
+              });
+              accountsUpdated = true;
+            }
+          }
+        }
+
+        isSavingBudget = true;
+        if (saveBudgetBtn) {
+          saveBudgetBtn.disabled = true;
+          saveBudgetBtn.querySelector('span').textContent = 'Saving...';
+        }
+
+        if (accountsUpdated) {
+          const accSaved = safeSetJson(ACCOUNTS_KEY, existingAccounts);
+          if (!accSaved) {
+            if (budgetFormError) {
+              budgetFormError.textContent = 'Could not update bank account balance. Storage may be full.';
+              budgetFormError.hidden = false;
+            }
+            resetSaveBudgetBtn();
+            return;
+          }
+        }
+
+        if (isFam) {
+          const prevFam = JSON.parse(JSON.stringify(familyState));
+          familyState.sharedBudgetLaari = nextBudgetLaari;
+          familyState.sharedBudgetMonth = monthVal;
+          familyState.sharedBudgetStartDate = startDateVal;
+          familyState.sharedSourceAccountId = selectedAccId;
+          familyState.sharedSourceAccountName = selectedAccName;
+          const famSaved = safeSetJson(FAMILY_KEY, familyState);
+          if (!famSaved) {
+            familyState = prevFam;
+            if (accountsUpdated && prevAccountsRaw) safeSetJson(ACCOUNTS_KEY, prevAccountsRaw);
+            budgetLaari = prevBudgetLaari;
+            if (budgetFormError) {
+              budgetFormError.textContent = 'Could not update Family Budget. Storage may be full or unavailable.';
+              budgetFormError.hidden = false;
+            }
+            resetSaveBudgetBtn();
+            return;
+          }
+        } else {
+          const existingMb = safeParseJson('mybudget_monthly_budget_v1', null);
+          const mb = existingMb && typeof existingMb === 'object' ? { ...existingMb } : {
+            month: monthVal,
+            monthKey: monthVal,
+            fundedLaari: nextBudgetLaari,
+            spentLaari: spentLaari,
+            returnedLaari: 0,
+          };
+          const prevMbMonth = mb.month || mb.monthKey || '';
+          if (prevMbMonth && prevMbMonth !== monthVal) {
+            mb.history = mb.history && typeof mb.history === 'object' ? { ...mb.history } : {};
+            mb.history[prevMbMonth] = {
+              fundedLaari: Number(mb.fundedLaari) || 0,
+              spentLaari: Number(mb.spentLaari) || 0,
+              returnedLaari: Number(mb.returnedLaari) || 0,
+              budgetLimitLaari: Number(mb.budgetLimitLaari) || Number(mb.fundedLaari) || 0,
+              archivedAt: new Date().toISOString(),
+            };
+            mb.month = monthVal;
+            mb.monthKey = monthVal;
+            mb.spentLaari = spentLaari;
+            mb.returnedLaari = 0;
+          } else {
+            mb.month = monthVal;
+            mb.monthKey = monthVal;
+            if (typeof mb.spentLaari !== 'number') mb.spentLaari = spentLaari;
+            if (typeof mb.returnedLaari !== 'number') mb.returnedLaari = 0;
+          }
+          mb.startDate = startDateVal;
+          mb.sourceAccountId = selectedAccId;
+          mb.sourceAccountName = selectedAccName;
+          mb.fundedLaari = nextBudgetLaari + (Number(mb.returnedLaari) || 0);
+          mb.budgetLimitLaari = nextBudgetLaari;
+
+          const existingSettings = safeParseJson(SETTINGS_KEY, null);
+          const settings = existingSettings && typeof existingSettings === 'object' ? { ...existingSettings } : {};
+          settings.monthlyLimitMvr = amt;
+          settings.budgetLimitLaari = nextBudgetLaari;
+          settings.startDate = startDateVal;
+          settings.sourceAccountId = selectedAccId;
+
+          const mbSaved = safeSetJson('mybudget_monthly_budget_v1', mb);
+          const settingsSaved = mbSaved ? safeSetJson(SETTINGS_KEY, settings) : false;
+          if (!mbSaved || !settingsSaved) {
+            if (mbSaved && !settingsSaved) {
+              if (existingMb) safeSetJson('mybudget_monthly_budget_v1', existingMb);
+              else { try { localStorage.removeItem('mybudget_monthly_budget_v1'); } catch (err) {} }
+            }
+            if (accountsUpdated && prevAccountsRaw) safeSetJson(ACCOUNTS_KEY, prevAccountsRaw);
+            budgetLaari = prevBudgetLaari;
+            if (budgetFormError) {
+              budgetFormError.textContent = 'Could not update budget. Storage may be full or unavailable.';
+              budgetFormError.hidden = false;
+            }
+            resetSaveBudgetBtn();
+            return;
+          }
+        }
+
+        budgetLaari = nextBudgetLaari;
+        refreshSummary();
+        closeAllDashModals();
+        showToast(selectedAccName ? `Budget updated from ${selectedAccName}` : 'Budget updated');
+        setTimeout(resetSaveBudgetBtn, 350);
+      });
+
+      const toggleSwitchBtn = (btn, label, settingKey) => {
+        const isOn = btn.getAttribute('aria-checked') !== 'true';
+        btn.setAttribute('aria-checked', String(isOn));
+        btn.classList.toggle('bg-light-primary', isOn);
+        btn.classList.toggle('justify-end', isOn);
+        btn.classList.toggle('bg-light-divider', !isOn);
+        btn.classList.toggle('justify-start', !isOn);
+        try {
+          const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null') || {};
+          settings.alerts = settings.alerts || {};
+          settings.alerts[settingKey] = isOn;
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+        showToast(`${label} ${isOn ? 'enabled' : 'paused'}`);
+      };
+
+      document.getElementById('dash-bank-sms-switch').addEventListener('click', function () {
+        toggleSwitchBtn(this, 'Bank SMS', 'bankSms');
+      });
+      document.getElementById('dash-utility-sms-switch').addEventListener('click', function () {
+        toggleSwitchBtn(this, 'Utility Bill SMS', 'billsSms');
+      });
+
+      const carryoverList = document.getElementById('carryover-details-list');
+      const carryoverEmpty = document.getElementById('carryover-details-empty');
+      const carryoverTotalEl = document.getElementById('carryover-details-total');
+
+      const utilityLabelMap = {
+        electricity: 'Electricity',
+        water: 'Water',
+        internet: 'Internet',
+        phone: 'Phone Bill',
+        rent: 'Rent',
+        others: 'Others',
+      };
+
+      const renderCarryoverDetails = () => {
+        const items = [];
+        try {
+          const utilState = safeParseJson('mybudget_utilities_state_v1', null);
+          if (utilState && typeof utilState === 'object') {
+            Object.entries(utilState).forEach(([id, entry]) => {
+              if (entry && entry.status === 'Pended') {
+                items.push({
+                  name: utilityLabelMap[id] || id,
+                  badge: 'Pended Bill',
+                  badgeCls: 'bg-light-lavender-container text-light-on-lavender-container',
+                  amountLaari: Math.round((Number(entry.amount) || 0) * 100),
+                });
+              }
+            });
+          } else if (pendedCount > 0 || pendedLaari > 0) {
+            items.push({
+              name: `Pended bills (${pendedCount})`,
+              badge: 'Pended Bill',
+              badgeCls: 'bg-light-lavender-container text-light-on-lavender-container',
+              amountLaari: pendedLaari,
+            });
+          }
+
+          const plannedItems = safeParseJson('mybudget_planned_items_v1', null);
+          if (Array.isArray(plannedItems)) {
+            const seenPlanIds = new Set();
+            plannedItems.forEach((plan) => {
+              if (plan && plan.inNextMonth) {
+                const key = plan.id ? String(plan.id) : `${plan.name || ''}|${plan.price || 0}|${plan.category || ''}`;
+                if (seenPlanIds.has(key)) return;
+                seenPlanIds.add(key);
+                items.push({
+                  name: plan.name || 'Planned item',
+                  badge: plan.category || 'Next Month Plan',
+                  badgeCls: 'bg-light-mint-container text-light-on-mint-container',
+                  amountLaari: Math.round((Number(plan.price) || 0) * 100),
+                });
+              }
+            });
+          } else if (plannedNextCount > 0 || plannedNextLaari > 0) {
+            items.push({
+              name: `Next month plans (${plannedNextCount})`,
+              badge: 'Plan to Do',
+              badgeCls: 'bg-light-mint-container text-light-on-mint-container',
+              amountLaari: plannedNextLaari,
+            });
+          }
+        } catch (e) {}
+
+        carryoverList.innerHTML = '';
+        carryoverEmpty.hidden = items.length > 0;
+
+        let totalLaari = 0;
+        items.forEach((item) => {
+          totalLaari += item.amountLaari;
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm';
+          li.innerHTML = `
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium carryover-item-name"></span>
+              <span data-design-text-token="label-sm" class="self-start px-gutter-xs py-0.5 rounded-full font-label text-label-sm ${item.badgeCls} carryover-item-badge"></span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">+MVR ${formatMvr(item.amountLaari)}</span>
+          `;
+          li.querySelector('.carryover-item-name').textContent = item.name;
+          li.querySelector('.carryover-item-badge').textContent = item.badge;
+          carryoverList.appendChild(li);
+        });
+
+        carryoverTotalEl.textContent = `+MVR ${formatMvr(totalLaari)}`;
+      };
+
+      document.getElementById('pended-carryover-row').addEventListener('click', () => {
+        loadPendedCarryover();
+        renderCarryoverDetails();
+        openDashModal(carryoverModal, '#close-carryover-modal-btn');
+      });
+      document.getElementById('close-carryover-modal-btn').addEventListener('click', () => {
+        closeAllDashModals();
+      });
+
+      if (new URLSearchParams(window.location.search).get('add') === '1') {
+        openDashModal(spendModal, '#spend-amount-input');
+      }
+    })();
+  </script>
+  <script>(function () {
+  const SETTINGS_KEY = 'mybudget_settings_v1';
+  const LEGACY_KEY = 'my_budget_app_settings_v1';
+
+  const DICT = {
+    // Navigation & App Shell
+    'Home': 'ހޯމް',
+    'Shopping': 'ޝޮޕިންގ',
+    'Prices': 'އަގުތައް',
+    'Setting': 'ސެޓިންގ',
+    'Settings': 'ސެޓިންގްސް',
+    'My Budget': 'މައި ބަޖެޓް',
+    'My Budget · Offline-First Edition': 'މައި ބަޖެޓް · އޮފްލައިން އެޑިޝަން',
+    'My Budget · Preferences & Controls': 'މައި ބަޖެޓް · ސެޓިންގްސް',
+    'Back': 'ފަހަތަށް',
+    'Close': 'ލައްޕާ',
+    'Cancel': 'ކެންސަލް',
+    'Confirm': 'ޔަޤީންކުރޭ',
+    'Save': 'ސޭވްކުރޭ',
+    'Delete': 'ޑިލީޓްކުރޭ',
+    'Edit': 'އެޑިޓްކުރޭ',
+    'Done': 'ނިމިއްޖެ',
+    'Add': 'އިތުރުކުރޭ',
+    'Open': 'ހުޅުވާ',
+    'Refresh': 'ރިފްރެޝް',
+    'Reset': 'ރީސެޓް',
+    'Check': 'ޗެކްކުރޭ',
+    'Restore': 'ރީސްޓޯރ',
+    'Back Up': 'ބެކަޕް',
+    'Copy Token': 'ޓޯކަން ކޮޕީ',
+
+    // Modes & Badges
+    'Personal': 'ޕާސަނަލް',
+    'Family': 'ފެމިލީ',
+    'PERSONAL': 'ޕާސަނަލް',
+    'FAMILY': 'ފެމިލީ',
+    'PERSONAL BUDGET': 'ޕާސަނަލް ބަޖެޓް',
+    'FAMILY BUDGET': 'ފެމިލީ ބަޖެޓް',
+    'Personal Budget': 'ޕާސަނަލް ބަޖެޓް',
+    'Family Budget': 'ފެމިލީ ބަޖެޓް',
+    'Shared Budget': 'ޝެއަރޑް ބަޖެޓް',
+    'Switch Mode': 'މޯޑް ބަދަލުކުރޭ',
+    'Active workspace: Personal': 'މިހާރު ބޭނުންކުރާ މޯޑް: ޕާސަނަލް',
+    'One Household, Separate Phones': 'އެއް ގެއެއް، ވަކި ފޯނުތަކެއް',
+    'This Phone\'s Active Mode': 'މި ފޯނުގެ އެކްޓިވް މޯޑް',
+
+    // Home Dashboard
+    'Remaining Monthly Budget': 'މަހު ބަޖެޓުން ބާކީ',
+    'Left of 1,000.00 Budget': '1,000.00 ބަޖެޓުން ބާކީ',
+    '20% of monthly cap used': 'މަހު ލިމިޓުގެ 20% ބޭނުންކުރެވިއްޖެ',
+    '14 days left': '14 ދުވަސް ބާކީ',
+    'Budget': 'ބަޖެޓް',
+    'Spent': 'ޚަރަދުވި',
+    'Daily Avg': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Average': 'ދުވާލަކަށް އެވްރެޖް',
+    'Daily Recommended': 'ދުވާލަކަށް ލަފާދޭ',
+    'Quick Actions': 'އަވަސް ޚިދުމަތްތައް',
+    'Add Spend': 'ޚަރަދު އިތުރުކުރޭ',
+    'Scan Receipt': 'ރަސީދު ސްކޭން',
+    'Shopping List': 'ޝޮޕިންގ ލިސްޓް',
+    'Report': 'ރިޕޯޓް',
+    'Bills & Rent': 'ބިލްތަކާއި ކުލި',
+    'Plan to Do': 'ކުރަން ހުރި ކަންކަން',
+    'Bank & Savings': 'ބޭންކާއި ސޭވިންގްސް',
+    'Spending by Category': 'ކެޓަގަރީން ޚަރަދު',
+    'Recent Spending': 'ފަހުގެ ޚަރަދުތައް',
+    'Latest 8': 'ފަހު 8',
+    'All Months': 'ހުރިހާ މަހެއް',
+    'This Month': 'މި މަސް',
+    'Last Month': 'ދިޔަ މަސް',
+    'Next Month': 'އަންނަ މަސް',
+    'Today': 'މިއަދު',
+    'SMS Detection': 'އެސްއެމްއެސް ޑިޓެކްޝަން',
+    'Auto-track bank & utility SMS alerts': 'ބޭންކާއި ބިލް އެސްއެމްއެސް އޮޓޯއިން ޓްރެކްކުރޭ',
+
+    // Categories
+    'Food': 'ކާބޯތަކެތި',
+    'Transport': 'ދަތުރުފަތުރު',
+    'Bills': 'ބިލްތައް',
+    'Health': 'ޞިއްޙަތު',
+    'Pantry': 'ޕޭންޓްރީ',
+    'Dairy': 'ޑެއިރީ',
+    'Bakery': 'ބޭކަރީ',
+    'Others': 'އެހެނިހެން',
+    'Other': 'އެހެނިހެން',
+    'Electricity': 'ކަރަންޓު',
+    'Water': 'ފެން',
+    'Internet': 'އިންޓަނެޓް',
+    'Phone Bill': 'ފޯނު ބިލް',
+    'Rent': 'ކުލި',
+    'Home Repair': 'ގޭގެ މަރާމާތު',
+    'Category': 'ކެޓަގަރީ',
+
+    // Budget Modal & Budget Settings
+    'Monthly Budget': 'މަހު ބަޖެޓް',
+    'Monthly Limit': 'މަހު ލިމިޓް',
+    'Monthly Budget (MVR)': 'މަހު ބަޖެޓް (MVR)',
+    'Budget Amount (MVR)': 'ބަޖެޓް އަދަދު (MVR)',
+    'Budget Month': 'ބަޖެޓް މަސް',
+    'Start Date': 'ފެށޭ ތާރީޚު',
+    'End Date': 'ނިމޭ ތާރީޚު',
+    'Take Money From (Account)': 'ފައިސާ ނަގާ އެކައުންޓް',
+    'Manual / Cash (No bank deduction)': 'މެނުއަލް / ކޭޝް (ބޭންކުން ނުކެނޑޭ)',
+    'No bank deduction — sets budget limit only': 'ބޭންކުން ނުކެނޑޭ — ހަމައެކަނި ބަޖެޓް ލިމިޓް',
+    'Update Budget': 'ބަޖެޓް އަޕްޑޭޓްކުރޭ',
+    'Save Budget': 'ބަޖެޓް ސޭވްކުރޭ',
+    'Budget Settings': 'ބަޖެޓް ސެޓިންގްސް',
+    'Monthly': 'މަހުން މަހަށް',
+    'Bi-Weekly': 'ދެ ހަފްތާއިން',
+    'Weekly': 'ހަފްތާއިން',
+    'Category Limits': 'ކެޓަގަރީ ލިމިޓްތައް',
+    'Soft caps for each spending group': 'ކޮންމެ ބަޔަކަށް ކަނޑައެޅޭ ލިމިޓް',
+    'Alerts & Tracking': 'އެލާޓްތަކާއި ޓްރެކިންގ',
+    '80% Budget Alert': '80% ބަޖެޓް އެލާޓް',
+    'Daily Pace Warning': 'ދުވާލު ޚަރަދު އިންޒާރު',
+    'Rollover Unspent Balance': 'ބާކީ ފައިސާ އަންނަ މަހަށް',
+    'Bank SMS Auto-Track': 'ބޭންކް އެސްއެމްއެސް އޮޓޯ-ޓްރެކް',
+    'Bills & Rent SMS': 'ބިލްތަކާއި ކުލި އެސްއެމްއެސް',
+    'Android SMS Permissions': 'އެންޑްރޮއިޑް އެސްއެމްއެސް ހުއްދަތައް',
+    'Reset Month': 'މަސް ރީސެޓްކުރޭ',
+    'Clear December 2026 entries': 'ޑިސެމްބަރު 2026 ގެ ޚަރަދުތައް ފޮހެލާ',
+    'Total spending cap for December': 'ޑިސެމްބަރު މަހުގެ ޖުމްލަ ލިމިޓް',
+
+    // Add Spend Modal
+    'Amount (MVR)': 'އަދަދު (MVR)',
+    'Shop Name': 'ފިހާރައިގެ ނަން',
+    'Shop': 'ފިހާރަ',
+    'Date': 'ތާރީޚު',
+    'Note': 'ނޯޓް',
+    'Description': 'ތަފްޞީލު',
+    'Description (optional)': 'ތަފްޞީލު (އިޚްތިޔާރީ)',
+    'Save Spend': 'ޚަރަދު ސޭވްކުރޭ',
+    'Items & Units (Optional)': 'ތަކެއްޗާއި ޔުނިޓް (އިޚްތިޔާރީ)',
+    'Add Item': 'އައިޓަމް އިތުރުކުރޭ',
+    'Product Name': 'ޕްރޮޑަކްޓް ނަން',
+    'Product name': 'ޕްރޮޑަކްޓް ނަން',
+    'Qty': 'އަދަދު',
+    'Unit': 'ޔުނިޓް',
+    'Unit Price (MVR)': 'ޔުނިޓް އަގު (MVR)',
+    'Items Subtotal': 'އައިޓަމްތަކުގެ ޖުމްލަ',
+    'Auto-summed from items': 'އައިޓަމްތަކުން އޮޓޯއިން ޖުމްލަ',
+
+    // Bank & Savings
+    'All Accounts': 'ހުރިހާ އެކައުންޓެއް',
+    'Your Accounts': 'ތިބާގެ އެކައުންޓްތައް',
+    'Total Across All Accounts': 'ހުރިހާ އެކައުންޓެއްގެ ޖުމްލަ',
+    'Bank': 'ބޭންކް',
+    'Saving': 'ސޭވިންގ',
+    'Debit': 'ޑެބިޓް',
+    'Bank · Saving · Debit': 'ބޭންކް · ސޭވިންގ · ޑެބިޓް',
+    'Add Account': 'އެކައުންޓް އިތުރުކުރޭ',
+    'Add Income': 'އާމްދަނީ އިތުރުކުރޭ',
+    'Add Income to Account': 'އެކައުންޓަށް އާމްދަނީ އިތުރުކުރޭ',
+    'Bank Name (Manual)': 'ބޭންކުގެ ނަން (މެނުއަލް)',
+    'Account Type': 'އެކައުންޓްގެ ބާވަތް',
+    'Account Name': 'އެކައުންޓްގެ ނަން',
+    'Account Number': 'އެކައުންޓް ނަންބަރު',
+    'Starting Balance (MVR)': 'ފެށޭ ބެލެންސް (MVR)',
+    'Create Account': 'އެކައުންޓް ހަދާ',
+    'Current Account': 'ކަރަންޓް އެކައުންޓް',
+    'Current Account (Business)': 'ކަރަންޓް އެކައުންޓް (ބިޒްނަސް)',
+    'Wadiah Retail Current Account': 'ވަދީޢާ ރީޓެއިލް ކަރަންޓް އެކައުންޓް',
+    'Saving Account': 'ސޭވިންގ އެކައުންޓް',
+    'BML (Bank of Maldives)': 'ބީއެމްއެލް (ބޭންކް އޮފް މޯލްޑިވްސް)',
+    'MIB (Maldives Islamic Bank)': 'އެމްއައިބީ (މޯލްޑިވްސް އިސްލާމިކް ބޭންކް)',
+    'Manual': 'މެނުއަލް',
+    'Open Vault': 'ވޯލްޓް ހުޅުވާ',
+    'Current Balance': 'މިހާރުގެ ބެލެންސް',
+    'Untouched Savings': 'ނުނަގާ ހުރި ސޭވިންގްސް',
+    'Untouched Account Savings': 'އެކައުންޓުގައި ހުރި ސޭވިންގްސް',
+    'Vault': 'ވޯލްޓް',
+    'Income': 'އާމްދަނީ',
+    'To Budget': 'ބަޖެޓަށް',
+    'Withdraw': 'ފައިސާ ނަގާ',
+    'Withdrawn': 'ނެގުނު',
+    'Funded': 'ފަންޑުކުރެވުނު',
+    'Unspent': 'ޚަރަދުނުވެ ބާކީ',
+    'Move to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Move to Budget': 'ބަޖެޓަށް ބަދަލުކުރޭ',
+    'Return to Bank': 'ބޭންކަށް އަނބުރާ',
+    'Return to Account': 'އެކައުންޓަށް އަނބުރާ',
+    'Return Unspent to Account': 'ބާކީ ފައިސާ އެކައުންޓަށް',
+    'Vanishing-Cent Check': 'ބެލެންސް ޗެކް',
+    'Compare calculated balance with real bank app': 'ބޭންކް އެޕާ ބެލެންސް އަޅާކިޔާ',
+    'Actual Account Balance (MVR)': 'އަސްލު ބޭންކް ބެލެންސް (MVR)',
+    'Financial Overview': 'މާލީ ޚުލާޞާ',
+    'Transaction History': 'ޓްރާންސެކްޝަން ތާރީޚު',
+    'Total Income': 'ޖުމްލަ އާމްދަނީ',
+    'Total Budget Funded': 'ބަޖެޓަށް ލެވުނު ޖުމްލަ',
+    'Total Direct Withdrawals': 'ސީދާ ނެގުނު ޖުމްލަ',
+    'Total Returned Savings': 'އަނބުރާ ލެވުނު ޖުމްލަ',
+    'Delete Account?': 'އެކައުންޓް ފޮހެލަންވީތަ؟',
+    'Delete Transaction?': 'ޓްރާންސެކްޝަން ފޮހެލަންވީތަ؟',
+    'Edit Transaction': 'ޓްރާންސެކްޝަން އެޑިޓް',
+    'Record Withdrawal': 'ފައިސާ ނެގުން ރެކޯޑްކުރޭ',
+    'Record Balance Adjustment': 'ބެލެންސް އެޖަސްޓްމަންޓް',
+    'Edit Account': 'އެކައުންޓް އެޑިޓްކުރޭ',
+    'Save Changes': 'ބަދަލުތައް ސޭވްކުރޭ',
+    'No accounts yet. Tap Add Account to create one.': 'އަދި އެކައުންޓެއް ނެތް. އެކައުންޓް އިތުރުކުރޭ އަށް ފިތާލާ.',
+    'Funded once from account · Spending stays in budget': 'އެކައުންޓުން އެއްފަހަރު ފަންޑުކުރެވޭ · ޚަރަދުތައް ބަޖެޓުގައި',
+    'Not Funded': 'ފަންޑުނުކުރެވޭ',
+    'Total Budget Funded (All Accounts)': 'ޖުމްލަ ބަޖެޓް ފަންޑު (ހުރިހާ އެކައުންޓް)',
+    'Funded from This Account': 'މި އެކައުންޓުން ފަންޑުކުރެވުނު',
+    'Total Actual Spending': 'ޖުމްލަ ޚަރަދު',
+    'Exact Match · No missing cents': 'ބަރާބަރު · އެއްވެސް ފައިސާއެއް މަދެއްނޫން',
+    'Investigate & Record Adjustment': 'ބަލައި އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'No matching transactions for this account.': 'މި އެކައުންޓާ ގުޅޭ ޓްރާންސެކްޝަނެއް ނެތް.',
+    'Search income, withdrawal, adjustment...': 'އާމްދަނީ، ނެގުން، އެޖަސްޓްމަންޓް ހޯދާ...',
+    'e.g. SBI, MCB, Cash Wallet': 'މިސާލު: އެސްބީއައި، އެމްސީބީ، ކޭޝް',
+    'e.g. HASN.SOBAAH': 'މިސާލު: HASN.SOBAAH',
+    'e.g. 7720475828001': 'މިސާލު: 7720475828001',
+    'e.g. December salary deposit': 'މިސާލު: މަހު މުސާރަ ޖަމާ',
+    'e.g. Clinic emergency bill': 'މިސާލު: ކުލިނިކް އެމަޖެންސީ ބިލް',
+    'e.g. Monthly SMS alert fee': 'މިސާލު: މަހު އެސްއެމްއެސް ފީ',
+    'Income Type': 'އާމްދަނީގެ ބާވަތް',
+    'Monthly Salary': 'މަހު މުސާރަ',
+    'Overtime': 'އޯވަޓައިމް',
+    'Bonus': 'ބޯނަސް',
+    'Allowance': 'އެލަވަންސް',
+    'Freelance Income': 'ފްރީލާންސް އާމްދަނީ',
+    'Other Income': 'އެހެނިހެން އާމްދަނީ',
+    'Withdrawal Reason': 'ފައިސާ ނެގި ސަބަބު',
+    'Emergency payment': 'އެމަޖެންސީ ޚަރަދު',
+    'Bank transfer': 'ބޭންކް ޓްރާންސްފަރ',
+    'ATM withdrawal': 'އޭޓީއެމް އިން ނެގުން',
+    'Personal purchase': 'އަމިއްލަ ގަތުމެއް',
+    'Likely Cause': 'ސަބަބުކަމަށް ލަފާކުރެވޭ',
+    'Unrecorded bank charge (SMS / card fee)': 'ރެކޯޑްނުވާ ބޭންކް ފީ (އެސްއެމްއެސް / ކާޑު)',
+    'Unaccounted / missing money': 'ހިސާބުނުވާ / މަދުވާ ފައިސާ',
+    'Forgotten withdrawal': 'ހަނދާންނެތިފައިވާ ނެގުމެއް',
+    'Correction for manual entry': 'މެނުއަލް އެންޓްރީ އިޞްލާޙު',
+    'Record Adjustment': 'އެޖަސްޓްމަންޓް ރެކޯޑްކުރޭ',
+    'Save & Recalculate': 'ސޭވްކޮށް އަލުން ހިސާބުކުރޭ',
+    'Amount to Return (MVR)': 'އަނބުރާ ލާ އަދަދު (MVR)',
+    'Budget Synced': 'ބަޖެޓާ ގުޅިފައި',
+    'Budget Fund': 'ބަޖެޓް ފަންޑު',
+    'Budget Return': 'ބަޖެޓް އަނބުރާ',
+    'Withdrawal': 'ފައިސާ ނެގުން',
+    'Adjustment': 'އެޖަސްޓްމަންޓް',
+    'Saved': 'ސޭވްވެއްޖެ',
+    'Are you sure you want to delete this account? The account will be removed, while its transaction history will be kept.': 'މި އެކައުންޓް ފޮހެލަން ޔަޤީންތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.',
+    'Are you sure you want to delete this transaction?': 'މި ޓްރާންސެކްޝަން ފޮހެލަން ޔަޤީންތަ؟',
+    // Bank & Savings Errors & Toasts
+    'Device storage is unavailable. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖް ލިބެން ނެތް. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to access device storage. Existing data was not modified.': 'ޑިވައިސް ސްޓޯރޭޖަށް ނުވަދެވުނު. ކުރީގެ ޑޭޓާއަށް ބަދަލެއް ނާދޭ.',
+    'Unable to read saved accounts (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ އެކައުންޓްތައް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to read saved monthly budget (corrupted storage). Existing data was not overwritten.': 'ސޭވްކޮށްފައިވާ މަހު ބަޖެޓް ނުކިޔުނު. ކުރީގެ ޑޭޓާ ރައްކާތެރިކުރެވިފައި.',
+    'Unable to save. Check device storage.': 'ސޭވް ނުކުރެވުނު. ޑިވައިސް ސްޓޯރޭޖް ޗެކްކުރޭ.',
+    'Unable to archive transactions (corrupted archive). Account was not deleted.': 'ޓްރާންސެކްޝަންތައް އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Unable to archive transaction history. Account was not deleted.': 'ޓްރާންސެކްޝަން ތާރީޚު އާކައިވް ނުކުރެވުނު. އެކައުންޓް ފޮހެނުލެވޭ.',
+    'Account removed (transaction history kept)': 'އެކައުންޓް ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)',
+    'Deleting this transaction would make the account balance negative.': 'މި ޓްރާންސެކްޝަން ފޮހެލައިފިނަމަ ބެލެންސް މައިނަސްވާނެ.',
+    'Cannot make account balance negative': 'އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ',
+    'Transaction deleted & balances recalculated': 'ޓްރާންސެކްޝަން ފޮހެލައި ބެލެންސް އަލުން ހިސާބުކުރެވިއްޖެ',
+    'Enter bank name for Manual option.': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ.',
+    'Enter bank name for Manual option': 'މެނުއަލް ބޭންކުގެ ނަން ޖަހާ',
+    'Enter an account name.': 'އެކައުންޓްގެ ނަން ޖަހާ.',
+    'Enter an account number.': 'އެކައުންޓް ނަންބަރު ޖަހާ.',
+    'Enter a valid starting balance (0 or more).': 'ޞައްޙަ ފެށޭ ބެލެންސެއް (0 ނުވަތަ އެއަށްވުރެ މަތި) ޖަހާ.',
+    'Enter account name, account number, and balance': 'އެކައުންޓްގެ ނަން، ނަންބަރު އަދި ބެލެންސް ޖަހާ',
+    'Balance is too large.': 'ބެލެންސް މާ ބޮޑު.',
+    'Balance is too large': 'ބެލެންސް މާ ބޮޑު',
+    'Starting balance is too low for existing transactions (would make balance negative).': 'ފެށޭ ބެލެންސް މާ ކުޑަ (މިހާރުގެ ޓްރާންސެކްޝަންތަކާއެކު ބެލެންސް މައިނަސްވާނެ).',
+    'No unspent budget left to return': 'އަނބުރާ ލާނެ ބާކީ ބަޖެޓެއް ނެތް',
+    'This account has no funded budget to return': 'މި އެކައުންޓުން ފަންޑުކޮށްފައިވާ ބަޖެޓެއް ނެތް',
+    'Enter a valid amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ އަދަދެއް ޖަހާ.',
+    'Enter a valid amount': 'ޞައްޙަ އަދަދެއް ޖަހާ',
+    'Income added': 'އާމްދަނީ އިތުރުކުރެވިއްޖެ',
+    'Enter a valid budget amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ބަޖެޓް އަދަދެއް ޖަހާ.',
+    'Insufficient account balance for this transfer.': 'މި ޓްރާންސްފަރަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Insufficient account balance': 'އެކައުންޓުގައި ފައިސާ މަދު',
+    'Moved to Monthly Budget': 'މަހު ބަޖެޓަށް ބަދަލުކުރެވިއްޖެ',
+    'Amount exceeds unspent monthly budget.': 'މަހު ބަޖެޓުގައި ބާކީ ހުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds unspent budget': 'ބާކީ ބަޖެޓަށްވުރެ ބޮޑު',
+    'Amount exceeds budget funded from this account.': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު.',
+    'Exceeds amount funded from this account': 'މި އެކައުންޓުން ފަންޑުކުރި އަދަދަށްވުރެ ބޮޑު',
+    'Returned to account': 'އެކައުންޓަށް އަނބުރާ ލެވިއްޖެ',
+    'Enter a valid withdrawal amount greater than 0.': '0 އަށްވުރެ ބޮޑު ޞައްޙަ ނެގޭ އަދަދެއް ޖަހާ.',
+    'Enter a withdrawal note.': 'ފައިސާ ނެގި ސަބަބު ޖަހާ.',
+    'Enter a valid amount and note': 'ޞައްޙަ އަދަދަކާއި ނޯޓެއް ޖަހާ',
+    'Insufficient account balance for this withdrawal.': 'މި ނެގުމަށް އެކައުންޓުގައި ފައިސާ މަދު.',
+    'Direct withdrawal recorded': 'ސީދާ ފައިސާ ނެގުން ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid non-negative bank balance.': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ.',
+    'Enter a valid bank balance': 'ޞައްޙަ ބޭންކް ބެލެންސެއް ޖަހާ',
+    'Bank balance check saved': 'ބޭންކް ބެލެންސް ޗެކް ސޭވްވެއްޖެ',
+    'Enter the actual bank balance first': 'ފުރަތަމަ އަސްލު ބޭންކް ބެލެންސް ޖަހާ',
+    'Adjustment cannot make the account balance negative.': 'އެޖަސްޓްމަންޓުން އެކައުންޓް ބެލެންސް މައިނަސްއެއް ނުކުރެވޭނެ.',
+    'Please enter a reconciliation note.': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ.',
+    'Enter a reconciliation note': 'ރިކޮންސިލިއޭޝަން ނޯޓެއް ޖަހާ',
+    'Balance adjustment recorded': 'ބެލެންސް އެޖަސްޓްމަންޓް ރެކޯޑްކުރެވިއްޖެ',
+    'Enter a valid description.': 'ޞައްޙަ ތަފްޞީލެއް ޖަހާ.',
+    'Enter a valid description and amount': 'ޞައްޙަ ތަފްޞީލަކާއި އަދަދެއް ޖަހާ',
+    'This edit would make the account balance negative.': 'މި ބަދަލުން އެކައުންޓް ބެލެންސް މައިނަސްވާނެ.',
+    'Transaction updated & recalculated': 'ޓްރާންސެކްޝަން އަޕްޑޭޓްކޮށް އަލުން ހިސާބުކުރެވިއްޖެ',
+
+    // Shopping List, Prices, Scan Receipt, Report, Bills & Rent, Plan to Do, Family Budget
+    'Add, link or mark paid': 'އިތުރުކުރޭ، ލިންކުކުރޭ ނުވަތަ ދެއްކި',
+    'Purchased': 'ގަނެވުނު',
+    'Pending': 'ބާކީ',
+    'Buy Later': 'ފަހުން ގަންނަން',
+    'Clear Picked': 'ނެގި ތަކެތި ސާފުކުރޭ',
+    'Confirm Purchase': 'ގަތުން ޔަޤީންކުރޭ',
+    'Items Picked': 'ނެގުނު ތަކެތި',
+    'Purchase Total': 'ޖުމްލަ އަގު',
+    'Price Tracker': 'އަގު ޓްރެކަރ',
+    'Price Search': 'އަގު ހޯދާ',
+    'Add Price': 'އަގު އިތުރުކުރޭ',
+    'Add Product Price': 'ޕްރޮޑަކްޓް އަގު އިތުރުކުރޭ',
+    'Save Price': 'އަގު ސޭވްކުރޭ',
+    'Best Overall Store': 'އެންމެ އަގުހެޔޮ ފިހާރަ',
+    'Cheapest Shop for List': 'ލިސްޓަށް އެންމެ ހެޔޮ ފިހާރަ',
+    'Scan Bill': 'ބިލް ސްކޭންކުރޭ',
+    'Recent Scanned Bills': 'ފަހުން ސްކޭންކުރި ބިލްތައް',
+    'Verify & Edit Bill': 'ބިލް ޗެކްކޮށް އެޑިޓްކުރޭ',
+    'Confirm Receipt Spend': 'ރަސީދު ޚަރަދު ޔަޤީންކުރޭ',
+    'Spending Report': 'ޚަރަދު ރިޕޯޓް',
+    'By Category': 'ކެޓަގަރީން',
+    'Trend': 'ޓްރެންޑް',
+    'Budget History': 'ބަޖެޓް ތާރީޚު',
+    'Export Data': 'ޑޭޓާ އެކްސްޕޯޓް',
+    'This Month Bills & Rent': 'މި މަހުގެ ބިލްތަކާއި ކުލި',
+    'Recurring Bills': 'މަހުން މަހަށް އަންނަ ބިލްތައް',
+    'Mark Paid': 'ދެއްކުނުކަމަށް',
+    'Paid': 'ދެއްކިއްޖެ',
+    'Bill Ready': 'ބިލް ތައްޔާރު',
+    'Waiting': 'އިންތިޒާރުގައި',
+    'Pend': 'ފަހަށް',
+    'Pended': 'ފަހަށް ޖެއްސުނު',
+    'Add Plan': 'ޕްލޭން އިތުރުކުރޭ',
+    'Save Plan': 'ޕްލޭން ސޭވްކުރޭ',
+    'Plan Name': 'ޕްލޭންގެ ނަން',
+    'All Plans': 'ހުރިހާ ޕްލޭންތައް',
+    'Next Month (Pended)': 'އަންނަ މަސް (ފަހަށް)',
+    'Create Family Budget': 'ފެމިލީ ބަޖެޓް ހަދާ',
+    'Join Family Budget': 'ފެމިލީ ބަޖެޓާ ގުޅޭ',
+    'Family Members': 'ފެމިލީ މެންބަރުން',
+    'Invite Member': 'މެންބަރަކަށް ދަޢުވަތުދޭ',
+    'Generate QR': 'ކިއުއާރް ހަދާ',
+    'Leave Family Budget': 'ފެމިލީ ބަޖެޓުން ވަކިވޭ',
+    'Delete Family Budget': 'ފެމިލީ ބަޖެޓް ފޮހެލާ',
+
+    // Settings Screen
+    'General': 'ޢާންމު',
+    'Currency': 'ފައިސާ',
+    'Language': 'ބަސް',
+    'App display language': 'އެޕްގައި ބޭނުންކުރާ ބަސް',
+    'English': 'އިނގިރޭސި',
+    'Dhivehi': 'ދިވެހި',
+    'Date Format': 'ތާރީޚު ފޯމެޓް',
+    'Used in receipts and reports': 'ރަސީދާއި ރިޕޯޓްތަކުގައި',
+    'Start of Financial Month': 'މާލީ މަސް ފެށޭ ދުވަސް',
+    'Aligns monthly budget cycle with salary day': 'މުސާރަ ލިބޭ ދުވަހާ ގުޅުވައި',
+    'Dark / Light Mode': 'ޑާކް / ލައިޓް މޯޑް',
+    'Monthly Budget Preferences': 'މަހު ބަޖެޓް ސެޓިންގްސް',
+    'Spending Alerts': 'ޚަރަދު އެލާޓްތައް',
+    'Manage Bank Accounts': 'ބޭންކް އެކައުންޓްތައް',
+    'Savings Goals': 'ސޭވިންގްސް ލަނޑުދަނޑި',
+    'Account Preferences': 'އެކައުންޓް ސެޓިންގްސް',
+    'Bank Transaction History': 'ބޭންކް ޓްރާންސެކްޝަން',
+    'Bills & Payments': 'ބިލްތަކާއި ފައިސާ',
+    'Manage Bill Categories': 'ބިލް ކެޓަގަރީތައް',
+    'Bill Reminders': 'ބިލް ހަނދާންކޮށްދިނުން',
+    'Payment Notifications': 'ފައިސާ ދެއްކުމުގެ ނޯޓިފިކޭޝަން',
+    'Family Sharing': 'ފެމިލީ ޝެއަރިންގ',
+    'Privacy & Security': 'ޕްރައިވެސީއާއި ސެކިއުރިޓީ',
+    'App Lock': 'އެޕް ލޮކް',
+    'Biometric Authentication': 'ބަޔޯމެޓްރިކް ލޮކް',
+    'Privacy Settings': 'ޕްރައިވެސީ ސެޓިންގްސް',
+    'Data Management': 'ޑޭޓާ މެނޭޖްމަންޓް',
+    'Backup Data': 'ޑޭޓާ ބެކަޕް',
+    'Restore Data': 'ޑޭޓާ ރީސްޓޯރ',
+    'Notifications': 'ނޯޓިފިކޭޝަން',
+    'Budget Alerts': 'ބަޖެޓް އެލާޓް',
+    'Payment Reminders': 'ފައިސާ ދެއްކުމުގެ ހަނދާން',
+    'Family Budget Updates': 'ފެމިލީ ބަޖެޓް އަޕްޑޭޓް',
+    'Manage Permissions': 'ހުއްދަތައް ބަލަހައްޓާ',
+    'SMS Settings': 'އެސްއެމްއެސް ސެޓިންގްސް',
+    'Reset Budget': 'ބަޖެޓް ރީސެޓްކުރޭ',
+    'About': 'އެޕާ ބެހޭ',
+    'App Version': 'އެޕް ވާޝަން',
+    'Storage Information': 'ސްޓޯރޭޖް މަޢުލޫމާތު',
+    'Privacy Policy': 'ޕްރައިވެސީ ޕޮލިސީ',
+    'Terms & Conditions': 'ޝަރުޠުތައް',
+    'Help & Support': 'އެހީއާއި ސަޕޯޓް',
+    'Setting saved': 'ސެޓިންގ ސޭވްވެއްޖެ'
+  };
+
+  const originalTextMap = new WeakMap();
+  const originalPlaceholderMap = new WeakMap();
+  let isApplying = false;
+
+  const getLanguage = () => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.language === 'dv' || parsed.language === 'en')) {
+          return parsed.language;
+        }
+      }
+    } catch (_) {}
+    return 'en';
+  };
+
+  const translateDynamic = (text) => {
+    if (DICT[text]) return DICT[text];
+
+    let m;
+    if ((m = text.match(/^(\d+)\s+Accounts?$/i))) {
+      return `${m[1]} އެކައުންޓް`;
+    }
+    if ((m = text.match(/^(\d+)\s+accounts?\s*·\s*tap one to manage$/i))) {
+      return `${m[1]} އެކައުންޓް · ބެލުމަށް ފިތާލާ`;
+    }
+    if ((m = text.match(/^Daily Target \((\d+)d\)$/i))) {
+      return `ދުވާލު ޓާގެޓް (${m[1]} ދުވަސް)`;
+    }
+    if ((m = text.match(/^(\d+)% used · ([\d,.]+) MVR remaining$/i))) {
+      return `${m[1]}% ބޭނުންކުރެވިއްޖެ · ${m[2]} MVR ބާކީ`;
+    }
+    if ((m = text.match(/^([\d,.]+) MVR spent$/i))) {
+      return `${m[1]} MVR ޚަރަދުވި`;
+    }
+    if ((m = text.match(/^Deducts from (.+)$/i))) {
+      return `ފައިސާ ކެނޑޭނީ: ${m[1]}`;
+    }
+    if ((m = text.match(/^(.+) Balance$/i))) {
+      return `${m[1]} ބެލެންސް`;
+    }
+    if ((m = text.match(/^(\d+) Items?$/i))) {
+      return `${m[1]} އައިޓަމް`;
+    }
+    if ((m = text.match(/^(\d+) days? left$/i))) {
+      return `${m[1]} ދުވަސް ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+) Categories$/i))) {
+      return `${m[1]} ކެޓަގަރީ`;
+    }
+    if ((m = text.match(/^Left of ([\d,.]+) Budget$/i))) {
+      return `${m[1]} ބަޖެޓުން ބާކީ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap used$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% ބޭނުންކުރެވިއްޖެ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% of monthly cap projected$/i))) {
+      return `މަހު ލިމިޓުގެ ${m[1]}% އަންދާޒާކުރެވޭ`;
+    }
+    if ((m = text.match(/^(\d+(?:\.\d+)?)% Remaining$/i))) {
+      return `${m[1]}% ބާކީ`;
+    }
+    if ((m = text.match(/^Latest (\d+)$/i))) {
+      return `ފަހު ${m[1]}`;
+    }
+    if ((m = text.match(/^(\d+)\s+Transactions?$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^Warn when spending reaches ([\d,.]+) MVR$/i))) {
+      return `ޚަރަދު ${m[1]} MVR އަށް އެރުމުން އިންޒާރުދޭ`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*vault & cent check$/i))) {
+      return `${m[1]} · ވޯލްޓް އަދި ބެލެންސް ޗެކް`;
+    }
+    if ((m = text.match(/^(\d+)\s+tx$/i))) {
+      return `${m[1]} ޓްރާންސެކްޝަން`;
+    }
+    if ((m = text.match(/^(.+)\s+Budget$/i))) {
+      return `${m[1]} ބަޖެޓް`;
+    }
+    if ((m = text.match(/^Allocating a budget transfers money from this account once for (.+)\.$/i))) {
+      return `${m[1]} އަށް ބަޖެޓް ކަނޑައެޅުމުން މި އެކައުންޓުން އެއްފަހަރު ފައިސާ ބަދަލުކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Available (?:unspent budget|to return to this account):\s*MVR\s*([\d,.-]+)$/i))) {
+      return `މި އެކައުންޓަށް އަނބުރާ ލެވޭނެ ބާކީ: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Bank Balance Mismatch:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބޭންކް ބެލެންސް ތަފާތު: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^App:\s*MVR\s*([\d,.-]+)\s*·\s*Bank:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `އެޕް: MVR ${m[1]} · ބޭންކް: MVR ${m[2]}`;
+    }
+    if ((m = text.match(/^Bal:\s*MVR\s*([\d,.-]+)$/i))) {
+      return `ބެލެންސް: MVR ${m[1]}`;
+    }
+    if ((m = text.match(/^Difference:\s*([+-]?MVR\s*[\d,.-]+)\s*\(App:\s*MVR\s*([\d,.-]+)\s*vs\s*Bank:\s*MVR\s*([\d,.-]+)\)$/i))) {
+      return `ތަފާތު: ${m[1]} (އެޕް: MVR ${m[2]} · ބޭންކް: MVR ${m[3]})`;
+    }
+    if ((m = text.match(/^(.+)\s*·\s*(.+)\s+(added|updated)$/i))) {
+      return `${m[1]} · ${m[2]} ${m[3] === 'added' ? 'އިތުރުކުރެވިއްޖެ' : 'އަޕްޑޭޓްކުރެވިއްޖެ'}`;
+    }
+    if ((m = text.match(/^(.+)\s+removed \(transaction history kept\)$/i))) {
+      return `${m[1]} ފޮހެލެވިއްޖެ (ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވިފައި)`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \((.+), MVR ([\d,.-]+)\)\? The account will be removed, while its transaction history will be kept\.$/i))) {
+      return `"${m[1]}" (${m[2]}, MVR ${m[3]}) ފޮހެލަންވީތަ؟ އެކައުންޓް ފޮހެވުނަސް ޓްރާންސެކްޝަން ތާރީޚު ރައްކާކުރެވޭނެ.`;
+    }
+    if ((m = text.match(/^Delete "(.+)" \(([+-]?MVR [\d,.-]+)\)\? Your vault balance will be recalculated\.$/i))) {
+      return `"${m[1]}" (${m[2]}) ފޮހެލަންވީތަ؟ ވޯލްޓް ބެލެންސް އަލުން ހިސާބުކުރެވޭނެ.`;
+    }
+    return null;
+  };
+
+  const shouldSkipElement = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
+    if (el.classList && (
+      el.classList.contains('material-symbols-outlined') ||
+      el.classList.contains('material-symbols-rounded') ||
+      el.classList.contains('material-symbols-sharp') ||
+      el.classList.contains('material-icons')
+    )) {
+      return true;
+    }
+    return false;
+  };
+
+  const applyToSubtree = (root, lang) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.parentElement || shouldSkipElement(node.parentElement)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const orig = originalTextMap.get(node);
+      if (lang === 'en') {
+        if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      } else {
+        const match = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!match) continue;
+        const core = match[2].replace(/\s+/g, ' ').trim();
+        if (!core) continue;
+        const translated = translateDynamic(core);
+        if (translated) {
+          const nextVal = `${match[1]}${translated}${match[3]}`;
+          if (node.nodeValue !== nextVal) {
+            node.nodeValue = nextVal;
+          }
+        }
+      }
+    }
+
+    if (root.querySelectorAll) {
+      const inputs = root.querySelectorAll('input[placeholder], textarea[placeholder]');
+      for (const input of inputs) {
+        if (!originalPlaceholderMap.has(input)) {
+          originalPlaceholderMap.set(input, input.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholderMap.get(input);
+        if (lang === 'en') {
+          input.setAttribute('placeholder', origPh);
+        } else {
+          const tPh = translateDynamic(origPh.trim());
+          if (tPh) input.setAttribute('placeholder', tPh);
+        }
+      }
+    }
+  };
+
+  let bc = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel('mybudget_i18n');
+      bc.onmessage = (ev) => {
+        if (ev && ev.data && (ev.data.lang === 'dv' || ev.data.lang === 'en')) {
+          applyLanguage(ev.data.lang, true);
+        }
+      };
+    }
+  } catch (_) {}
+
+  const applyLanguage = (explicitLang, fromBroadcast) => {
+    if (isApplying) return;
+    const lang = explicitLang === 'dv' || explicitLang === 'en' ? explicitLang : getLanguage();
+    isApplying = true;
+    try {
+      document.documentElement.lang = lang === 'dv' ? 'dv' : 'en';
+      // Keep layout direction unchanged as requested
+      applyToSubtree(document.body, lang);
+      if (!fromBroadcast && explicitLang && bc) {
+        try { bc.postMessage({ lang }); } catch (_) {}
+      }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  window.myBudgetApplyLanguage = applyLanguage;
+
+  const observer = new MutationObserver((mutations) => {
+    if (isApplying) return;
+    const lang = getLanguage();
+    if (lang !== 'dv') return;
+    isApplying = true;
+    try {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && m.target && m.target.parentElement && !shouldSkipElement(m.target.parentElement)) {
+          applyToSubtree(m.target.parentElement, lang);
+          continue;
+        }
+        for (const added of m.addedNodes) {
+          if (added.nodeType === 1 && !shouldSkipElement(added)) {
+            applyToSubtree(added, lang);
+          } else if (added.nodeType === 3 && added.parentElement && !shouldSkipElement(added.parentElement)) {
+            applyToSubtree(added.parentElement, lang);
+          }
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  });
+
+  const init = () => {
+    applyLanguage();
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === SETTINGS_KEY || e.key === LEGACY_KEY) {
+      applyLanguage();
+    }
+  });
+  window.addEventListener('pageshow', () => applyLanguage());
+  window.addEventListener('focus', () => applyLanguage());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) applyLanguage();
+  });
+})();
+</script>
+  <script>
+    if (!window.__mbFocusinBound) {
+      window.__mbFocusinBound = true;
+      const syncDialogsToKeyboard = () => {
+        const vv = window.visualViewport;
+        const openDialogs = document.querySelectorAll('[role="dialog"]:not([hidden])');
+        openDialogs.forEach((dialog) => {
+          const panel = dialog.firstElementChild;
+          if (!vv) return;
+          const kbOpen = vv.height < window.innerHeight * 0.85;
+          if (kbOpen) {
+            dialog.style.top = `${vv.offsetTop}px`;
+            dialog.style.height = `${vv.height}px`;
+            dialog.style.bottom = 'auto';
+            dialog.style.setProperty('padding-bottom', '12px', 'important');
+            if (panel) {
+              panel.style.maxHeight = `${Math.max(180, vv.height - 24)}px`;
+              panel.style.overflowY = 'auto';
+            }
+          } else {
+            dialog.style.top = '';
+            dialog.style.height = '';
+            dialog.style.bottom = '';
+            dialog.style.removeProperty('padding-bottom');
+            if (panel) {
+              panel.style.maxHeight = '';
+            }
+          }
+        });
+      };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncDialogsToKeyboard);
+        window.visualViewport.addEventListener('scroll', syncDialogsToKeyboard);
+      }
+      document.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        syncDialogsToKeyboard();
+        const dialog = t.closest('[role="dialog"]');
+        const isFormField = t.matches('input, select, textarea');
+        if (((dialog && !dialog.hidden) || isFormField) && typeof t.scrollIntoView === 'function') {
+          setTimeout(() => {
+            syncDialogsToKeyboard();
+            try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+          }, 180);
+        }
+      });
+      document.addEventListener('focusout', () => {
+        setTimeout(syncDialogsToKeyboard, 120);
+      });
+    }
+  </script>
+
+
+</body></html>
