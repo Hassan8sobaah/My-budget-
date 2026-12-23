@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function householdMember(householdId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/households/$(householdId)/members/$(request.auth.uid));
+    }
+
+    match /households/{householdId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && existsAfter(/databases/$(database)/documents/households/$(householdId)/members/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/households/$(householdId)/members/$(request.auth.uid)).data.role == 'owner';
+      allow read: if householdMember(householdId);
+      allow update, delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if householdMember(householdId);
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['displayName', 'role', 'joinedAt'])
+          && request.resource.data.displayName is string
+          && request.resource.data.displayName.size() <= 80
+          && (
+            (request.auth.uid == memberUid
+              && request.resource.data.role == 'owner'
+              && getAfter(/databases/$(database)/documents/households/$(householdId)).data.ownerUid == request.auth.uid)
+            || (householdMember(householdId)
+              && get(/databases/$(database)/documents/households/$(householdId)).data.ownerUid == request.auth.uid
+              && request.resource.data.role == 'member')
+          );
+        allow update: if householdMember(householdId)
+          && (request.auth.uid == memberUid
+            || get(/databases/$(database)/documents/households/$(householdId)).data.ownerUid == request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+          && request.resource.data.displayName is string
+          && request.resource.data.displayName.size() <= 80
+          && request.resource.data.role == resource.data.role;
+        allow delete: if householdMember(householdId)
+          && (
+            request.auth.uid == memberUid && resource.data.role != 'owner'
+            || (request.auth.uid == get(/databases/$(database)/documents/households/$(householdId)).data.ownerUid
+              && memberUid != request.auth.uid)
+          );
+      }
+
+      match /transactions/{transactionId} {
+        allow read: if householdMember(householdId);
+        allow create: if householdMember(householdId)
+          && request.resource.data.keys().hasOnly([
+            'amountLaari', 'description', 'category', 'kind', 'timestamp',
+            'createdBy', 'updatedAt', 'revision'
+          ])
+          && request.resource.data.amountLaari is int
+          && request.resource.data.amountLaari > 0
+          && request.resource.data.description is string
+          && request.resource.data.description.size() <= 120
+          && request.resource.data.category is string
+          && request.resource.data.category.size() <= 60
+          && request.resource.data.kind in ['INCOME', 'EXPENSE', 'TRANSFER']
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.revision == 1
+          && request.resource.data.timestamp is timestamp
+          && request.resource.data.updatedAt is timestamp;
+        allow update: if householdMember(householdId)
+          && request.resource.data.keys().hasOnly([
+            'amountLaari', 'description', 'category', 'kind', 'timestamp',
+            'createdBy', 'updatedAt', 'revision', 'updatedBy'
+          ])
+          && request.resource.data.amountLaari is int
+          && request.resource.data.amountLaari > 0
+          && request.resource.data.description is string
+          && request.resource.data.description.size() <= 120
+          && request.resource.data.category is string
+          && request.resource.data.category.size() <= 60
+          && request.resource.data.kind in ['INCOME', 'EXPENSE', 'TRANSFER']
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.revision == resource.data.revision + 1
+          && request.resource.data.timestamp is timestamp
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if false;
+      }
+
+      match /shoppingItems/{itemId} {
+        allow read: if householdMember(householdId);
+        allow create: if householdMember(householdId)
+          && request.resource.data.keys().hasOnly(['name', 'quantityMilli', 'unit', 'purchased', 'updatedBy'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 120
+          && request.resource.data.quantityMilli is int
+          && request.resource.data.quantityMilli > 0
+          && request.resource.data.unit is string
+          && request.resource.data.unit.size() <= 24
+          && request.resource.data.updatedBy == request.auth.uid;
+        allow update: if householdMember(householdId)
+          && request.resource.data.keys().hasOnly(['name', 'quantityMilli', 'unit', 'purchased', 'updatedBy'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 120
+          && request.resource.data.quantityMilli is int
+          && request.resource.data.quantityMilli > 0
+          && request.resource.data.unit is string
+          && request.resource.data.unit.size() <= 24
+          && request.resource.data.purchased is bool
+          && request.resource.data.updatedBy == request.auth.uid;
+        allow delete: if false;
+      }
+    }
+  }
+}

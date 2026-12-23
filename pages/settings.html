@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="460607d3d698648b===
+  <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -157,54 +157,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
       .modal-panel-responsive {
-      max-height: 85vh;
+      max-height: calc(100dvh - 12px);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
     .modal-body-responsive {
-      max-height: 55vh;
-      overflow-y: auto;
-    }
-">
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-      .modal-panel-responsive {
-      max-height: 751px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    .modal-body-responsive {
-      max-height: 486px;
+      max-height: calc(70dvh - 12px);
       overflow-y: auto;
     }
 </style>
 </head>
 <body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end dark:from-dark-background dark:via-dark-background dark:to-dark-gradient-end text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
 
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto relative flex flex-col">
 
     <!-- Status Bar -->
     <div class="sticky top-0 z-20 bg-light-surface/80 dark:bg-dark-surface/85 backdrop-blur-md border-b border-light-divider dark:border-dark-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -350,7 +315,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <ul class="divide-y divide-light-divider dark:divide-dark-divider">
           <li class="py-gutter-md first:pt-0">
-            <a href="../budget-settings/BudgetSettings.html" class="flex items-center justify-between gap-gutter-md group">
+            <a href="budget_settings.html" class="flex items-center justify-between gap-gutter-md group">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">calendar_month</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -363,7 +328,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md">
-            <a href="../budget-settings/BudgetSettings.html#category-limits" class="flex items-center justify-between gap-gutter-md group">
+            <a href="budget_settings.html#category-limits" class="flex items-center justify-between gap-gutter-md group">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">category</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -427,7 +392,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <ul class="divide-y divide-light-divider dark:divide-dark-divider">
           <li class="py-gutter-md first:pt-0">
-            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="bank_savings.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">credit_card</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -440,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md">
-            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="bank_savings.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-mint-container dark:text-dark-on-mint-container mt-0.5 shrink-0" aria-hidden="true">flag</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -471,7 +436,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md last:pb-0">
-            <a href="../bank-savings/BankSavings.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="bank_savings.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">receipt_long</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -522,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md">
-            <a href="../utilities/Utilities.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="bills_rent.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-sky-container dark:text-dark-on-sky-container mt-0.5 shrink-0" aria-hidden="true">autorenew</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -581,7 +546,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md">
-            <a href="../family-budget/FamilyBudget.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="family_budget.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-pink-container dark:text-dark-on-pink-container mt-0.5 shrink-0" aria-hidden="true">group</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -607,7 +572,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li class="py-gutter-md">
-            <a href="../family-budget/FamilyBudget.html" class="flex items-center justify-between gap-gutter-md">
+            <a href="family_budget.html" class="flex items-center justify-between gap-gutter-md">
               <div class="flex items-start gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-title-lg text-light-on-lavender-container dark:text-dark-on-lavender-container mt-0.5 shrink-0" aria-hidden="true">tune</span>
                 <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -911,33 +876,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
       <div class="h-[68px] rounded-t-2xl bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-lg border-t border-light-divider dark:border-dark-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
         <!-- 1. Home -->
-        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="home_dashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
         </a>
 
         <!-- 2. Shopping -->
-        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="shopping_list.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
         </a>
 
         <!-- 3. Center Add Spend FAB -->
         <div class="flex flex-col items-center justify-center">
-          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-surface dark:border-dark-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="home_dashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-surface dark:border-dark-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
           </a>
         </div>
 
         <!-- 4. Prices -->
-        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
         </a>
 
         <!-- 5. Setting (Active) -->
         <a href="Settings.html" aria-current="page" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary dark:text-dark-primary transition-transform duration-icon-select ease-icon-select">
-          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">settings</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
         </a>
       </div>
@@ -1706,6 +1671,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       };
 
+      const mergeRestoredValue = (key, incoming) => {
+        let existingRaw = null;
+        try { existingRaw = localStorage.getItem(key); } catch (_) { return incoming; }
+        if (existingRaw === null) return incoming;
+        let existing;
+        try { existing = JSON.parse(existingRaw); } catch (_) { return incoming; }
+
+        if (Array.isArray(incoming) && Array.isArray(existing)) {
+          const signature = (item) => {
+            if (!item || typeof item !== 'object') return 'v:' + JSON.stringify(item);
+            if (item.id) return 'id:' + String(item.id);
+            return 'sig:' + JSON.stringify(item);
+          };
+          const seen = new Set(existing.map(signature));
+          const merged = existing.slice();
+          incoming.forEach((item) => {
+            const sig = signature(item);
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              merged.push(item);
+            }
+          });
+          return merged;
+        }
+
+        if (incoming && typeof incoming === 'object' && !Array.isArray(incoming) &&
+            existing && typeof existing === 'object' && !Array.isArray(existing)) {
+          return {
+            ...incoming,
+            ...existing,
+            history: (incoming.history && existing.history)
+              ? { ...incoming.history, ...existing.history }
+              : (existing.history || incoming.history)
+          };
+        }
+        return existing;
+      };
+
       const restoreBackupPackage = (input) => {
         const check = validateBackupPackage(input);
         if (!check.ok) return check;
@@ -1713,17 +1716,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try {
           const keysObj = check.pkg.keys;
           const incomingKeys = Object.keys(keysObj).filter((k) => k.startsWith('mybudget_') && k !== BACKUP_SNAPSHOT_KEY);
-          // Clear existing mybudget_* keys (except snapshot) so removed/stale keys don't linger
-          Object.keys(snap).forEach((k) => {
-            if (!incomingKeys.includes(k)) {
-              localStorage.removeItem(k);
-            }
-          });
           incomingKeys.forEach((k) => {
             let val = keysObj[k];
             if (k === 'mybudget_transactions_v1' || k === 'mybudget_archived_transactions_v1') {
               val = dedupeTransactionsList(val).list;
             }
+            val = mergeRestoredValue(k, val);
             const serialized = typeof val === 'string' ? val : JSON.stringify(val);
             localStorage.setItem(k, serialized);
           });

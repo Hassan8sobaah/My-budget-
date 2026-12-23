@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/drawable-nodpi_ic_launcher_foreground.png.flat",
+        "source": "com.mybudget.app-main-84:/drawable-nodpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/drawable-nodpi_ic_launcher_foreground_safe.png.flat",
+        "source": "com.mybudget.app-main-84:/drawable-nodpi/ic_launcher_foreground_safe.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/xml_backup_rules.xml.flat",
+        "source": "com.mybudget.app-main-84:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.mybudget.app-debug-82:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.mybudget.app-main-84:/mipmap-xxxhdpi/ic_launcher.png"
+    }
+]

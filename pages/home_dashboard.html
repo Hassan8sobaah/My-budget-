@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="c942de87746b23ab===
+  <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -156,47 +156,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         transition-duration: 0.01ms !important;
       }
     }
-      .modal-panel-responsive {
-      max-height: 85vh;
+    .modal-panel-responsive {
+      max-height: calc(100dvh - 12px);
+      max-height: calc(100vh - 12px);
       overflow-y: auto;
       overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
-">
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    @supports (height: 100dvh) {
+      .modal-panel-responsive { max-height: calc(100dvh - 12px); }
     }
-    [hidden] { display: none !important; }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-      .modal-panel-responsive {
-      max-height: 751px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-</style>
+  </style>
 </head>
 <body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
 
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto relative flex flex-col">
 
     <!-- Extra Top Bar -->
     <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
@@ -211,12 +186,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Header (Under Top Bar) -->
     <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
       <div class="flex flex-col">
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tracking-tight">My Budget</h1>
+        <h1 id="app-brand-name" data-i18n-fixed="true" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tracking-tight">MY BUDGET</h1>
         <p id="header-month-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">December 2026</p>
       </div>
 
       <!-- COMPONENT: chip-action -->
-      <a id="budget-chip-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="../budget-settings/BudgetSettings.html" aria-label="Open budget settings" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-mint-container text-light-on-mint-container border border-light-divider font-label text-label-sm inline-flex items-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+      <a id="budget-chip-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" href="budget_settings.html" aria-label="Open budget settings" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-mint-container text-light-on-mint-container border border-light-divider font-label text-label-sm inline-flex items-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
         <span data-design-text-token="label-sm" id="budget-chip-label" class="tabular-nums">Budget: 0.00 MVR</span>
       </a>
     </header>
@@ -236,13 +211,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>FAMILY</span>
           </button>
         </div>
-        <a id="mode-status-link" href="../family-budget/FamilyBudget.html" class="px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0">
+        <a id="mode-status-link" href="family_budget.html" class="px-gutter-sm py-1 rounded-full bg-light-mint-container text-light-on-mint-container font-label text-label-sm shrink-0">
           <span id="mode-status-pill-text" data-design-text-token="label-sm">PERSONAL BUDGET</span>
         </a>
       </section>
 
       <!-- One-Tap Shopping List Shortcut -->
-      <a id="home-final-list-shortcut" href="../shopping-list/ShoppingList.html?view=final" class="w-full min-h-[44px] rounded-full bg-light-surface/85 backdrop-blur-md border border-light-primary/20 px-gutter-md py-gutter-xs shadow-sm flex items-center justify-between gap-gutter-sm transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      <a id="home-final-list-shortcut" href="shopping_list.html?view=final" class="w-full min-h-[44px] rounded-full bg-light-surface/85 backdrop-blur-md border border-light-primary/20 px-gutter-md py-gutter-xs shadow-sm flex items-center justify-between gap-gutter-sm transition-transform duration-button-press ease-button-press active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
         <span class="inline-flex items-center gap-gutter-xs text-light-primary min-w-0">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Shopping List</span>
@@ -309,9 +284,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Compact Pill Tabs -->
           <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Trend view">
-            <button type="button" data-dash-tab="month" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">This Month</button>
-            <button type="button" data-dash-tab="7days" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">7 Days</button>
-            <button type="button" data-dash-tab="forecast" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">Forecast</button>
+            <button type="button" role="tab" aria-selected="true" data-dash-tab="month" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">This Month</button>
+            <button type="button" role="tab" aria-selected="false" data-dash-tab="7days" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">7 Days</button>
+            <button type="button" role="tab" aria-selected="false" data-dash-tab="forecast" class="dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm">Forecast</button>
           </div>
 
           <!-- Responsive SVG Trend Chart -->
@@ -399,7 +374,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Spend</span>
           </button>
 
-          <a id="qa-scan-bill" href="../scan-receipt/ScanReceipt.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+          <a id="qa-scan-bill" href="scan_receipt.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">document_scanner</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Scan Bill</span>
           </a>
@@ -410,44 +385,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- Row 2: Price Search (Sky blue), Shopping List (Lavender), Budget (Mint) -->
-          <a id="qa-price-search" href="../prices/Prices.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+          <a id="qa-price-search" href="prices.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">manage_search</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Price Search</span>
           </a>
 
-          <a id="qa-shopping-list" href="../shopping-list/ShoppingList.html?view=final" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+          <a id="qa-shopping-list" href="shopping_list.html?view=final" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping List</span>
           </a>
 
-          <a id="qa-budget-btn" href="../budget-settings/BudgetSettings.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
+          <a id="qa-budget-btn" href="budget_settings.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Budget</span>
           </a>
 
           <!-- Row 3: Report (Sky blue), Utilities (Lavender), Plan to Do (Mint) -->
-          <a id="qa-report" href="../report/Report.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+          <a id="qa-report" href="report.html" class="min-h-[76px] rounded-lg bg-light-sky-container text-light-on-sky-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Report</span>
           </a>
 
-          <a id="qa-utilities" href="../utilities/Utilities.html" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+          <a id="qa-utilities" href="bills_rent.html" class="min-h-[76px] rounded-lg bg-light-lavender-container text-light-on-lavender-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Bills &amp; Rent</span>
           </a>
 
-          <a id="qa-plan-to-do" href="../planned-maintenance/PlannedMaintenance.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
+          <a id="qa-plan-to-do" href="plan_to_do.html" class="min-h-[76px] rounded-lg bg-light-mint-container text-light-on-mint-container p-gutter-md flex flex-col items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-mint-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">handyman</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Plan to Do</span>
           </a>
 
           <!-- Row 4: Bank & Savings (Sky blue) + Family Budget (Lavender) -->
           <div class="col-span-3 grid grid-cols-2 gap-gutter-sm">
-            <a id="qa-bank-savings" href="../bank-savings/BankSavings.html" class="min-h-[56px] rounded-lg bg-light-sky-container text-light-on-sky-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
+            <a id="qa-bank-savings" href="bank_savings.html" class="min-h-[56px] rounded-lg bg-light-sky-container text-light-on-sky-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-sky-container">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm">Bank &amp; Savings</span>
             </a>
-            <a id="qa-family-budget" href="../family-budget/FamilyBudget.html" class="min-h-[56px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
+            <a id="qa-family-budget" href="family_budget.html" class="min-h-[56px] rounded-lg bg-light-lavender-container text-light-on-lavender-container px-gutter-sm py-gutter-sm flex items-center justify-center gap-gutter-xs shadow-sm transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-lavender-container">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">family_restroom</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm">Family Budget</span>
             </a>
@@ -547,12 +522,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
         <!-- 1. Home (Selected) -->
         <a href="#home" aria-current="page" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-primary transition-transform duration-icon-select ease-icon-select">
-          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
         </a>
 
         <!-- 2. Shopping -->
-        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="shopping_list.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
         </a>
@@ -565,13 +540,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- 4. Prices -->
-        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
         </a>
 
         <!-- 5. Setting -->
-        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
         </a>
@@ -651,20 +626,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
-            <a href="../scan-receipt/ScanReceipt.html" class="min-h-[48px] w-full rounded-lg bg-light-sky-container text-light-on-sky-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
+            <a href="scan_receipt.html" class="min-h-[48px] w-full rounded-lg bg-light-sky-container text-light-on-sky-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-button-press ease-button-press active:scale-95">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
               <span data-design-text-token="label-lg">Scan Receipt</span>
             </a>
             <div class="grid grid-cols-3 gap-gutter-xs" aria-label="Scan receipt mode">
-              <a href="../scan-receipt/ScanReceipt.html?mode=single" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+              <a href="scan_receipt.html?mode=single" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
                 <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">photo_camera</span>
                 <span>Single</span>
               </a>
-              <a href="../scan-receipt/ScanReceipt.html?mode=multi" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+              <a href="scan_receipt.html?mode=multi" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
                 <span class="material-symbols-outlined text-body-md text-light-on-sky-container" aria-hidden="true">burst_mode</span>
                 <span>Multi-Photo</span>
               </a>
-              <a href="../scan-receipt/ScanReceipt.html?mode=panorama" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
+              <a href="scan_receipt.html?mode=panorama" class="min-h-8 rounded-full bg-light-background border border-light-divider text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 transition-transform duration-button-press ease-button-press active:scale-95">
                 <span class="material-symbols-outlined text-body-md text-light-on-lavender-container" aria-hidden="true">panorama_vertical</span>
                 <span>Panorama</span>
               </a>
@@ -758,10 +733,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </ul>
 
         <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
-          <a href="../budget-settings/BudgetSettings.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center">
+          <a href="budget_settings.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center">
             <span data-design-text-token="label-lg">SMS Settings</span>
           </a>
-          <a href="../utilities/Utilities.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center">
+          <a href="bills_rent.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center">
             <span data-design-text-token="label-lg">Open Bills &amp; Rent</span>
           </a>
         </div>
@@ -794,11 +769,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-2 gap-gutter-sm">
-          <a href="../utilities/Utilities.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center gap-1">
+          <a href="bills_rent.html" class="min-h-[48px] rounded-lg bg-light-background border border-light-divider text-light-on-surface font-label text-label-lg flex items-center justify-center gap-1">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">receipt_long</span>
             <span data-design-text-token="label-lg">Bills &amp; Rent</span>
           </a>
-          <a href="../planned-maintenance/PlannedMaintenance.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1">
+          <a href="plan_to_do.html" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">handyman</span>
             <span data-design-text-token="label-lg">Plan to Do</span>
           </a>
@@ -887,6 +862,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <ul id="tx-details-items-list" class="divide-y divide-light-divider"></ul>
           <p id="tx-details-items-empty" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant py-gutter-sm" hidden>No itemized breakdown recorded for this spend.</p>
         </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="edit-tx-details-btn" type="button" class="min-h-[48px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+            <span>Edit</span>
+          </button>
+          <button id="delete-tx-details-btn" type="button" class="min-h-[48px] rounded-lg bg-light-pink-container text-light-on-pink-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Transaction Sheet -->
+    <div id="edit-tx-modal" class="overflow-y-auto fixed inset-0 z-50 bg-light-on-background/30 backdrop-blur-sm flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="edit-tx-title" hidden>
+      <div class="modal-panel-responsive modal-animate w-full max-w-[390px] overflow-y-auto overscroll-contain rounded-t-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="edit-tx-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Edit Transaction</h2>
+          <button id="close-edit-tx-btn" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-light-background text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="edit-tx-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Description</span>
+            <input id="edit-tx-shop-input" type="text" required maxlength="80" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Amount (MVR)</span>
+            <input id="edit-tx-amount-input" type="number" step="0.01" min="0.01" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-headline text-headline-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+            <select id="edit-tx-category-input" aria-label="Category" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"></select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date</span>
+            <input id="edit-tx-date-input" type="date" required class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">
+          </label>
+          <p id="edit-tx-form-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error" hidden></p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="cancel-edit-tx-btn" type="button" class="min-h-[48px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-lg">Cancel</button>
+            <button id="save-edit-tx-btn" type="submit" class="min-h-[48px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Transaction Confirmation -->
+    <div id="delete-tx-modal" class="overflow-y-auto fixed inset-0 z-[60] bg-light-on-background/30 backdrop-blur-sm flex items-end sm:items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="delete-tx-title" hidden>
+      <div class="modal-panel-responsive modal-animate w-full max-w-[390px] rounded-2xl bg-light-surface border border-light-divider p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-pink-container text-light-on-pink-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="delete-tx-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Delete Transaction?</h2>
+            <p id="delete-tx-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+          </div>
+        </div>
+        <p id="delete-tx-form-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error" hidden></p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="cancel-delete-tx-btn" type="button" class="min-h-[48px] rounded-lg bg-light-mint-container text-light-on-mint-container font-label text-label-lg">Cancel</button>
+          <button id="confirm-delete-tx-btn" type="button" class="min-h-[48px] rounded-lg bg-light-error text-light-on-error font-label text-label-lg disabled:opacity-60">Delete</button>
+        </div>
       </div>
     </div>
 
@@ -937,6 +977,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return { passed, left };
       };
 
+      const corruptStorageKeys = new Set();
       const safeParseJson = (key, fallback) => {
         try {
           const raw = localStorage.getItem(key);
@@ -944,11 +985,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const parsed = JSON.parse(raw);
           return parsed !== null && parsed !== undefined ? parsed : fallback;
         } catch (e) {
+          corruptStorageKeys.add(key);
           return fallback;
         }
       };
 
       const safeSetJson = (key, value) => {
+        if (corruptStorageKeys.has(key)) return false;
         try {
           localStorage.setItem(key, JSON.stringify(value));
           return true;
@@ -997,10 +1040,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         list.forEach((tx) => {
           if (!tx || typeof tx !== 'object') return;
           const id = tx.id ? String(tx.id) : '';
-          if (id) {
-            if (seen.has(id)) return;
-            seen.add(id);
-          }
+          const signature = id
+            ? `id:${id}`
+            : `sig:${tx.timestamp || ''}|${tx.amountLaari || 0}|${tx.shop || tx.description || ''}|${tx.category || tx.cat || ''}`;
+          if (seen.has(signature)) return;
+          seen.add(signature);
           out.push(tx);
         });
         return out;
@@ -1059,12 +1103,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         const saved = safeParseJson(TX_KEY, null);
         if (Array.isArray(saved) && saved.length > 0) {
-          const LEGACY_TX_IDS = new Set(['seed-1', 'seed-2', 'seed-3', 'seed-4', 'seed-5', 'seed-6', 'seed-7', 'seed-8']);
-          const cleaned = saved.filter((t) => t && !LEGACY_TX_IDS.has(t.id));
-          if (cleaned.length !== saved.length) {
-            safeSetJson(TX_KEY, cleaned);
-          }
-          return dedupeTransactions(cleaned);
+          return dedupeTransactions(saved.filter((t) => t && typeof t === 'object'));
         }
         return [];
       };
@@ -1514,6 +1553,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           activeDashTab = btn.dataset.dashTab;
           document.querySelectorAll('.dash-tab-btn').forEach((b) => {
             const isSel = b === btn;
+            b.setAttribute('aria-selected', String(isSel));
             b.className = isSel
               ? 'dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
               : 'dash-tab-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface/85 border border-light-divider text-light-on-surface font-label text-label-sm';
@@ -1554,6 +1594,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 category: t.cat || t.category || 'Other',
                 amountLaari: Number(t.amountLaari) || 0,
                 date: t.date || 'Today',
+                timestamp: t.timestamp || '',
+                month: t.month || t.monthKey || '',
+                monthKey: t.monthKey || t.month || '',
                 billLinked: Boolean(t.billLinked),
                 items: Array.isArray(t.items) ? t.items : [],
               }));
@@ -1592,13 +1635,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tx-meta"></span>
               ${previewText ? '<span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-full bg-light-mint-container/70 text-light-on-mint-container font-label text-label-sm truncate max-w-full tx-items-badge"></span>' : ''}
             </div>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">-${formatMvr(tx.amountLaari || 0)} MVR</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">-${formatMvr(tx.amountLaari || 0)} MVR</span>
+              <button type="button" class="tx-delete-action w-9 h-9 rounded-full bg-light-pink-container text-light-on-pink-container flex items-center justify-center" aria-label="Delete transaction">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
           `;
           li.querySelector('.tx-src').textContent = src;
           li.querySelector('.tx-shop').textContent = tx.shop || 'Spend';
           li.querySelector('.tx-meta').textContent = `${tx.date || 'Today'} · ${tx.category || 'Other'}`;
           if (previewText) {
             li.querySelector('.tx-items-badge').textContent = previewText;
+          }
+          const deleteAction = li.querySelector('.tx-delete-action');
+          if (deleteAction) {
+            deleteAction.setAttribute('aria-label', `Delete ${tx.shop || 'transaction'}, MVR ${formatMvr(tx.amountLaari || 0)}`);
+            deleteAction.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectedTransaction = tx;
+              document.getElementById('delete-tx-description').textContent =
+                `${tx.shop || 'Transaction'} — MVR ${formatMvr(tx.amountLaari || 0)}`;
+              document.getElementById('delete-tx-form-error').hidden = true;
+              openDashModal(deleteTxModal, '#cancel-delete-tx-btn');
+            });
+            deleteAction.addEventListener('keydown', (e) => e.stopPropagation());
           }
           li.addEventListener('click', () => openTxDetails(tx));
           li.addEventListener('keydown', (e) => {
@@ -1793,12 +1854,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const carryoverModal = document.getElementById('carryover-details-modal');
       const addCategoryModal = document.getElementById('add-category-modal');
       const txDetailsModal = document.getElementById('tx-details-modal');
-      const allDashModals = [spendModal, budgetModal, smsModal, carryoverModal, addCategoryModal, txDetailsModal].filter(Boolean);
+      const editTxModal = document.getElementById('edit-tx-modal');
+      const deleteTxModal = document.getElementById('delete-tx-modal');
+      const allDashModals = [spendModal, budgetModal, smsModal, carryoverModal, addCategoryModal, txDetailsModal, editTxModal, deleteTxModal].filter(Boolean);
       let lastTriggerEl = null;
+      let spendDraftId = '';
+      let budgetDraftId = '';
 
       const closeAllDashModals = (fromPopstate = false) => {
         const hadOpen = allDashModals.some((m) => !m.hidden);
         allDashModals.forEach((m) => { m.hidden = true; });
+        if (!allDashModals.some((m) => !m.hidden)) {
+          document.body.style.removeProperty('overflow');
+        }
         if (hadOpen && !fromPopstate && window.history.state && window.history.state.dashModalOpen) {
           try { window.history.back(); } catch (e) {}
         }
@@ -1813,6 +1881,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         lastTriggerEl = document.activeElement;
         allDashModals.forEach((m) => { if (m !== modalEl) m.hidden = true; });
         modalEl.hidden = false;
+        if (modalEl === spendModal && !spendDraftId) {
+          spendDraftId = `spend-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        }
+        if (modalEl === budgetModal && !budgetDraftId) {
+          budgetDraftId = `budget-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        }
+        document.body.style.overflow = 'hidden';
         try {
           if (!window.history.state || !window.history.state.dashModalOpen) {
             window.history.pushState({ dashModalOpen: true }, '');
@@ -1824,8 +1899,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       };
 
+      let selectedTransaction = null;
+      let deletingTransaction = false;
+
       const openTxDetails = (tx) => {
         if (!txDetailsModal) return;
+        selectedTransaction = tx;
         const src = String(tx.source || 'CASH').toUpperCase();
         const srcEl = document.getElementById('tx-details-source');
         srcEl.textContent = src;
@@ -1873,6 +1952,290 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
 
       document.getElementById('close-tx-details-btn').addEventListener('click', () => closeAllDashModals());
+
+      const toInputDate = (tx) => {
+        if (!tx) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(tx.date || '')) return tx.date;
+        if (tx.timestamp) {
+          const d = new Date(tx.timestamp);
+          if (!Number.isNaN(d.getTime())) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          }
+        }
+        const parsed = parseTxDate(tx);
+        if (!Number.isNaN(parsed)) {
+          const d = new Date(parsed);
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        return getCurrentMonthKey() + '-01';
+      };
+
+      const populateEditCategories = (selectedCategory) => {
+        const sel = document.getElementById('edit-tx-category-input');
+        if (!sel) return;
+        sel.innerHTML = '';
+        getCategories().forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat.name;
+          opt.textContent = cat.name;
+          sel.appendChild(opt);
+        });
+        if (selectedCategory) sel.value = selectedCategory;
+      };
+
+      document.getElementById('edit-tx-details-btn').addEventListener('click', () => {
+        if (!selectedTransaction) return;
+        populateEditCategories(selectedTransaction.category || selectedTransaction.cat || 'Other');
+        document.getElementById('edit-tx-shop-input').value = selectedTransaction.shop || '';
+        document.getElementById('edit-tx-amount-input').value = ((Number(selectedTransaction.amountLaari) || 0) / 100).toFixed(2);
+        document.getElementById('edit-tx-date-input').value = toInputDate(selectedTransaction);
+        document.getElementById('edit-tx-form-error').hidden = true;
+        openDashModal(editTxModal, '#edit-tx-shop-input');
+      });
+
+      document.getElementById('close-edit-tx-btn').addEventListener('click', () => closeAllDashModals());
+      document.getElementById('cancel-edit-tx-btn').addEventListener('click', () => closeAllDashModals());
+
+      const updateLinkedAccountTransaction = (tx, nextAmountLaari, deleted) => {
+        if (!tx) return true;
+        const accountId = tx.accountId || '';
+        const accountTransactionId = tx.accountTransactionId || tx.id || '';
+        if (!accountId) return true;
+        const accounts = safeParseJson(ACCOUNTS_KEY, []);
+        if (!Array.isArray(accounts)) return false;
+        let changed = false;
+        const nextAccounts = accounts.map((account) => {
+          if (!account || account.id !== accountId) return account;
+          const transactions = Array.isArray(account.transactions) ? [...account.transactions] : [];
+          const txIndex = transactions.findIndex((item) => item && (
+            item.id === accountTransactionId ||
+            item.linkedTransactionId === tx.id ||
+            item.relatedTransactionId === tx.id
+          ));
+          if (txIndex < 0) return account;
+          transactions[txIndex] = deleted
+            ? { ...transactions[txIndex], reversed: true, reversedAt: new Date().toISOString(), deltaLaari: 0 }
+            : { ...transactions[txIndex], deltaLaari: -Math.max(0, Number(nextAmountLaari) || 0) };
+          changed = true;
+          return { ...account, transactions };
+        });
+        return changed ? safeSetJson(ACCOUNTS_KEY, nextAccounts) : true;
+      };
+
+      document.getElementById('edit-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!selectedTransaction) return;
+        const err = document.getElementById('edit-tx-form-error');
+        const shop = document.getElementById('edit-tx-shop-input').value.trim();
+        const amountLaari = parseStrictMvrToLaari(document.getElementById('edit-tx-amount-input').value);
+        const category = document.getElementById('edit-tx-category-input').value;
+        const dateVal = document.getElementById('edit-tx-date-input').value;
+        if (!shop || !Number.isFinite(amountLaari) || amountLaari <= 0 || !category || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+          err.textContent = 'Enter a valid description, amount, category and date.';
+          err.hidden = false;
+          return;
+        }
+        const oldAmountLaari = Number(selectedTransaction.amountLaari) || 0;
+        const [year, month, day] = dateVal.split('-').map(Number);
+        const dateObj = new Date(year, month - 1, day, 12, 0, 0);
+        const monthKey = `${year}-${String(month).padStart(2, '0')}`;
+        const dateLabel = dateObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        let saved = false;
+
+        if (activeMode === 'family' && familyState) {
+          const prevFam = JSON.parse(JSON.stringify(familyState));
+          const txList = Array.isArray(familyState.sharedTransactions) ? [...familyState.sharedTransactions] : [];
+          const idx = txList.findIndex((tx) => tx && tx.id === selectedTransaction.id);
+          if (idx >= 0) {
+            const original = txList[idx];
+            const editHistory = Array.isArray(original.editHistory) ? [...original.editHistory] : [];
+            editHistory.unshift({
+              amountLaari: oldAmountLaari,
+              shop: original.shop || original.description || '',
+              category: original.category || original.cat || 'Other',
+              date: original.date || '',
+              timestamp: original.timestamp || '',
+              editedAt: new Date().toISOString()
+            });
+            txList[idx] = {
+              ...original,
+              shop,
+              cat: category,
+              category,
+              amountLaari,
+              date: dateLabel,
+              timestamp: dateObj.toISOString(),
+              month: monthKey,
+              monthKey,
+              editHistory: editHistory.slice(0, 20)
+            };
+            familyState.sharedTransactions = txList;
+            const monthTxTotal = dedupeTransactions(txList)
+              .filter(isActiveTx)
+              .filter((tx) => getTxMonthKey(tx) === getCurrentMonthKey())
+              .reduce((sum, tx) => sum + (Number(tx.amountLaari) || 0), 0);
+            familyState.sharedSpentLaari = monthTxTotal;
+            saved = safeSetJson(FAMILY_KEY, familyState);
+            if (!saved) familyState = prevFam;
+          }
+        } else {
+          const existing = safeParseJson(TX_KEY, []);
+          const txList = Array.isArray(existing) ? [...existing] : [];
+          const idx = txList.findIndex((tx) => tx && tx.id === selectedTransaction.id);
+          if (idx >= 0) {
+            const original = txList[idx];
+            const editHistory = Array.isArray(original.editHistory) ? [...original.editHistory] : [];
+            editHistory.unshift({
+              amountLaari: oldAmountLaari,
+              shop: original.shop || original.description || '',
+              category: original.category || original.category || 'Other',
+              date: original.date || '',
+              timestamp: original.timestamp || '',
+              editedAt: new Date().toISOString()
+            });
+            txList[idx] = {
+              ...original,
+              shop,
+              category,
+              amountLaari,
+              date: dateLabel,
+              timestamp: dateObj.toISOString(),
+              month: monthKey,
+              monthKey,
+              editHistory: editHistory.slice(0, 20)
+            };
+
+            const oldTx = safeParseJson(TX_KEY, null);
+            const mb = safeParseJson('mybudget_monthly_budget_v1', null);
+            const mbCopy = mb && typeof mb === 'object' ? { ...mb } : null;
+            const txSaved = safeSetJson(TX_KEY, txList);
+            if (txSaved) {
+              if (mbCopy) {
+                const currentMonthKey = getCurrentMonthKey();
+                const monthSpent = dedupeTransactions(txList)
+                  .filter(isActiveTx)
+                  .filter((tx) => getTxMonthKey(tx) === currentMonthKey)
+                  .reduce((sum, tx) => sum + (Number(tx.amountLaari) || 0), 0);
+                mbCopy.month = mbCopy.month || mbCopy.monthKey || currentMonthKey;
+                mbCopy.monthKey = mbCopy.month || mbCopy.monthKey || currentMonthKey;
+                mbCopy.spentLaari = monthSpent;
+                saved = safeSetJson('mybudget_monthly_budget_v1', mbCopy);
+                if (!saved) {
+                  safeSetJson(TX_KEY, Array.isArray(oldTx) ? oldTx : []);
+                  if (mb) safeSetJson('mybudget_monthly_budget_v1', mb);
+                }
+              } else {
+                saved = true;
+              }
+            }
+          }
+        }
+
+        if (!saved) {
+          err.textContent = 'Could not save transaction changes. Storage may be full or unavailable.';
+          err.hidden = false;
+          return;
+        }
+        updateLinkedAccountTransaction(selectedTransaction, amountLaari, false);
+        loadPendedCarryover();
+        refreshSummary();
+        renderRecentTransactions();
+        renderCategoryList();
+        closeAllDashModals();
+        showToast('Transaction updated');
+      });
+
+      document.getElementById('delete-tx-details-btn').addEventListener('click', () => {
+        if (!selectedTransaction) return;
+        document.getElementById('delete-tx-description').textContent =
+          `${selectedTransaction.shop || 'Transaction'} — MVR ${formatMvr(selectedTransaction.amountLaari || 0)}`;
+        document.getElementById('delete-tx-form-error').hidden = true;
+        openDashModal(deleteTxModal, '#cancel-delete-tx-btn');
+      });
+      document.getElementById('cancel-delete-tx-btn').addEventListener('click', () => closeAllDashModals());
+
+      document.getElementById('confirm-delete-tx-btn').addEventListener('click', () => {
+        if (!selectedTransaction || deletingTransaction) return;
+        deletingTransaction = true;
+        const btn = document.getElementById('confirm-delete-tx-btn');
+        const err = document.getElementById('delete-tx-form-error');
+        btn.disabled = true;
+        const archivedCopy = {
+          ...selectedTransaction,
+          deletedAt: new Date().toISOString(),
+          deletedByUser: true
+        };
+        let saved = false;
+
+        if (activeMode === 'family' && familyState) {
+          const prevFam = JSON.parse(JSON.stringify(familyState));
+          const txList = Array.isArray(familyState.sharedTransactions) ? [...familyState.sharedTransactions] : [];
+          const next = txList.filter((tx) => tx && tx.id !== selectedTransaction.id);
+          if (next.length !== txList.length) {
+            familyState.sharedTransactions = next;
+            const monthTxTotal = dedupeTransactions(next)
+              .filter(isActiveTx)
+              .filter((tx) => getTxMonthKey(tx) === getCurrentMonthKey())
+              .reduce((sum, tx) => sum + (Number(tx.amountLaari) || 0), 0);
+            familyState.sharedSpentLaari = monthTxTotal;
+            const archive = safeParseJson('mybudget_archived_transactions_v1', []);
+            const archiveList = Array.isArray(archive) ? [...archive] : [];
+            if (!archiveList.some((tx) => tx && tx.id === selectedTransaction.id)) archiveList.unshift(archivedCopy);
+            const famSaved = safeSetJson(FAMILY_KEY, familyState);
+            saved = famSaved ? safeSetJson('mybudget_archived_transactions_v1', archiveList) : false;
+            if (!saved) {
+              if (famSaved) safeSetJson(FAMILY_KEY, prevFam);
+              familyState = prevFam;
+            }
+          }
+        } else {
+          const existing = safeParseJson(TX_KEY, []);
+          const txList = Array.isArray(existing) ? [...existing] : [];
+          const next = txList.filter((tx) => tx && tx.id !== selectedTransaction.id);
+          if (next.length !== txList.length) {
+            const mb = safeParseJson('mybudget_monthly_budget_v1', null);
+            const mbCopy = mb && typeof mb === 'object' ? { ...mb } : null;
+            const archive = safeParseJson('mybudget_archived_transactions_v1', []);
+            const archiveList = Array.isArray(archive) ? [...archive] : [];
+            if (!archiveList.some((tx) => tx && tx.id === selectedTransaction.id)) archiveList.unshift(archivedCopy);
+            const txSaved = safeSetJson(TX_KEY, next);
+            const archiveSaved = txSaved ? safeSetJson('mybudget_archived_transactions_v1', archiveList) : false;
+            if (archiveSaved && mbCopy) {
+              const currentMonthKey = getCurrentMonthKey();
+              mbCopy.month = mbCopy.month || mbCopy.monthKey || currentMonthKey;
+              mbCopy.monthKey = mbCopy.month || mbCopy.monthKey || currentMonthKey;
+              mbCopy.spentLaari = dedupeTransactions(next)
+                .filter(isActiveTx)
+                .filter((tx) => getTxMonthKey(tx) === currentMonthKey)
+                .reduce((sum, tx) => sum + (Number(tx.amountLaari) || 0), 0);
+              saved = safeSetJson('mybudget_monthly_budget_v1', mbCopy);
+            } else if (archiveSaved) {
+              saved = true;
+            }
+            if (!saved) {
+              safeSetJson(TX_KEY, txList);
+              if (mb) safeSetJson('mybudget_monthly_budget_v1', mb);
+              safeSetJson('mybudget_archived_transactions_v1', archive);
+            }
+          }
+        }
+
+        deletingTransaction = false;
+        btn.disabled = false;
+        if (!saved) {
+          err.textContent = 'Could not delete transaction. Storage may be unavailable.';
+          err.hidden = false;
+          return;
+        }
+        updateLinkedAccountTransaction(selectedTransaction, 0, true);
+        selectedTransaction = null;
+        loadPendedCarryover();
+        refreshSummary();
+        renderRecentTransactions();
+        renderCategoryList();
+        closeAllDashModals();
+        showToast('Transaction deleted');
+      });
 
       let selectedCatIcon = 'category';
       let selectedCatTone = 'mint';
@@ -1992,7 +2355,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         let hasPriced = false;
         draftSpendItems.forEach((it) => {
           const qty = Math.max(0, parseFloat(it.qty) || 0);
-          const up = Math.max(0, parseFloat(it.unitPrice) || 0);
+          const upLaari = parseStrictMvrToLaari(it.unitPrice);
+          const up = Number.isFinite(upLaari) ? upLaari / 100 : 0;
           if (qty > 0 && up > 0) {
             hasPriced = true;
             sumLaari += Math.round(qty * up * 100);
@@ -2098,6 +2462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const resetSpendModalDraft = () => {
         draftSpendItems = [];
         renderSpendItemsBuilder();
+        spendDraftId = '';
       };
 
       const ACCOUNTS_KEY = 'mybudget_accounts_v2';
@@ -2217,8 +2582,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('close-spend-btn').addEventListener('click', () => { resetSpendModalDraft(); closeAllDashModals(); });
       document.getElementById('cancel-spend-btn').addEventListener('click', () => { resetSpendModalDraft(); closeAllDashModals(); });
 
-      document.getElementById('close-budget-btn').addEventListener('click', () => closeAllDashModals());
-      document.getElementById('cancel-budget-btn').addEventListener('click', () => closeAllDashModals());
+      document.getElementById('close-budget-btn').addEventListener('click', () => { budgetDraftId = ''; closeAllDashModals(); });
+      document.getElementById('cancel-budget-btn').addEventListener('click', () => { budgetDraftId = ''; closeAllDashModals(); });
 
       document.getElementById('qa-paid-sms').addEventListener('click', () => { openDashModal(smsModal, '#close-sms-btn'); });
       document.getElementById('close-sms-btn').addEventListener('click', () => closeAllDashModals());
@@ -2230,8 +2595,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && allDashModals.some((m) => !m.hidden)) {
+        const openModal = allDashModals.find((m) => !m.hidden);
+        if (!openModal) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
           closeAllDashModals();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const panel = openModal.querySelector('.modal-panel-responsive');
+          const focusable = panel
+            ? Array.from(panel.querySelectorAll('button:not([disabled]):not([hidden]), a[href], input:not([disabled]):not([hidden]), select:not([disabled]):not([hidden]), textarea:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'))
+                .filter((el) => el.offsetParent !== null)
+            : [];
+          if (focusable.length === 0) {
+            e.preventDefault();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
 
@@ -2296,7 +2685,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           .filter((it) => String(it.name || '').trim().length > 0)
           .map((it) => {
             const qty = Math.max(0.01, parseFloat(it.qty) || 1);
-            const unitPriceLaari = Math.max(0, Math.round((parseFloat(it.unitPrice) || 0) * 100));
+            const parsedUnitPriceLaari = parseStrictMvrToLaari(it.unitPrice);
+            const unitPriceLaari = Number.isFinite(parsedUnitPriceLaari) ? Math.max(0, parsedUnitPriceLaari) : 0;
             return {
               name: String(it.name).trim(),
               qty,
@@ -2318,9 +2708,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const currentMonthKey = getCurrentMonthKey();
         const formattedDate = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
         const isoTs = now.toISOString();
-        const uniqueSuffix = Math.random().toString(36).slice(2, 6);
+        const uniqueSuffix = spendDraftId || `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
         let savedOk = false;
+        let alreadySavedSpend = false;
         if (activeMode === 'family' && familyState) {
           let devId = '';
           try { devId = localStorage.getItem(DEVICE_KEY) || ''; } catch (err) {}
@@ -2328,8 +2719,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const who = me ? me.label : 'Member';
           const prevSharedSpent = familyState.sharedSpentLaari;
           const prevSharedTxs = Array.isArray(familyState.sharedTransactions) ? [...familyState.sharedTransactions] : [];
+          if (prevSharedTxs.some((tx) => tx && (tx.id === uniqueSuffix || tx.id === `ftx-${uniqueSuffix}` || tx.draftId === uniqueSuffix))) {
+            savedOk = true;
+            alreadySavedSpend = true;
+          } else {
           const nextFamilyTx = {
-            id: `ftx-${Date.now()}-${uniqueSuffix}`,
+            id: `ftx-${uniqueSuffix}`,
+            draftId: uniqueSuffix,
             who,
             source: 'CASH',
             cat,
@@ -2347,6 +2743,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!savedOk) {
             familyState.sharedSpentLaari = prevSharedSpent;
             familyState.sharedTransactions = prevSharedTxs;
+          }
           }
         } else {
           const existingMb = safeParseJson('mybudget_monthly_budget_v1', null);
@@ -2379,19 +2776,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           const existingTx = safeParseJson(TX_KEY, null);
           const txList = Array.isArray(existingTx) ? [...existingTx] : [];
-          txList.unshift({
-            id: `tx-${Date.now()}-${uniqueSuffix}`,
-            source: 'CASH',
-            shop,
-            category: cat,
-            amountLaari: addLaari,
-            month: currentMonthKey,
-            monthKey: currentMonthKey,
-            date: formattedDate,
-            timestamp: isoTs,
-            billLinked: false,
-            items: cleanItems,
-          });
+          const duplicateTx = txList.some((tx) => tx && (tx.id === uniqueSuffix || tx.id === `tx-${uniqueSuffix}` || tx.draftId === uniqueSuffix));
+          if (duplicateTx) alreadySavedSpend = true;
+          if (!duplicateTx) {
+            txList.unshift({
+              id: `tx-${uniqueSuffix}`,
+              draftId: uniqueSuffix,
+              source: 'CASH',
+              shop,
+              category: cat,
+              amountLaari: addLaari,
+              month: currentMonthKey,
+              monthKey: currentMonthKey,
+              date: formattedDate,
+              timestamp: isoTs,
+              billLinked: false,
+              items: cleanItems,
+            });
+          } else {
+            mb.spentLaari = prevSpentLaari;
+          }
 
           const txSaved = safeSetJson(TX_KEY, txList);
           const mbSaved = txSaved ? safeSetJson('mybudget_monthly_budget_v1', mb) : false;
@@ -2415,7 +2819,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
 
-        spentLaari = nextSpentLaari;
+        spentLaari = alreadySavedSpend ? prevSpentLaari : nextSpentLaari;
         renderRecentTransactions();
         renderCategoryList();
         refreshSummary();
@@ -2495,17 +2899,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               const now = new Date();
               const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
               acc.transactions = Array.isArray(acc.transactions) ? acc.transactions : [];
-              acc.transactions.unshift({
-                id: `tx-fund-${Date.now()}`,
-                month: monthVal,
-                monthKey: monthVal,
-                timestamp: ts,
-                type: 'budget_fund',
-                subType: isFam ? 'Family Budget' : 'Monthly Budget',
-                description: `${monthVal} ${isFam ? 'Family' : 'Monthly'} Budget`,
-                deltaLaari: -fundDeltaLaari,
-              });
-              accountsUpdated = true;
+              if (!acc.transactions.some((tx) => tx && (tx.id === `tx-fund-${budgetDraftId}` || tx.draftId === budgetDraftId))) {
+                acc.transactions.unshift({
+                  id: `tx-fund-${budgetDraftId || Date.now()}`,
+                  draftId: budgetDraftId,
+                  month: monthVal,
+                  monthKey: monthVal,
+                  timestamp: ts,
+                  type: 'budget_fund',
+                  subType: isFam ? 'Family Budget' : 'Monthly Budget',
+                  description: `${monthVal} ${isFam ? 'Family' : 'Monthly'} Budget`,
+                  deltaLaari: -fundDeltaLaari,
+                });
+                accountsUpdated = true;
+              }
             }
           }
         }
@@ -2594,7 +3001,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!mbSaved || !settingsSaved) {
             if (mbSaved && !settingsSaved) {
               if (existingMb) safeSetJson('mybudget_monthly_budget_v1', existingMb);
-              else { try { localStorage.removeItem('mybudget_monthly_budget_v1'); } catch (err) {} }
             }
             if (accountsUpdated && prevAccountsRaw) safeSetJson(ACCOUNTS_KEY, prevAccountsRaw);
             budgetLaari = prevBudgetLaari;
@@ -2609,6 +3015,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         budgetLaari = nextBudgetLaari;
         refreshSummary();
+        budgetDraftId = '';
         closeAllDashModals();
         showToast(selectedAccName ? `Budget updated from ${selectedAccName}` : 'Budget updated');
         setTimeout(resetSaveBudgetBtn, 350);
@@ -2621,12 +3028,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.classList.toggle('justify-end', isOn);
         btn.classList.toggle('bg-light-divider', !isOn);
         btn.classList.toggle('justify-start', !isOn);
-        try {
-          const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null') || {};
-          settings.alerts = settings.alerts || {};
-          settings.alerts[settingKey] = isOn;
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-        } catch (e) {}
+        const settings = safeParseJson(SETTINGS_KEY, {});
+        const nextSettings = settings && typeof settings === 'object' ? { ...settings } : {};
+        nextSettings.alerts = nextSettings.alerts && typeof nextSettings.alerts === 'object' ? { ...nextSettings.alerts } : {};
+        nextSettings.alerts[settingKey] = isOn;
+        if (!safeSetJson(SETTINGS_KEY, nextSettings)) {
+          btn.setAttribute('aria-checked', String(!isOn));
+          btn.classList.toggle('bg-light-primary', !isOn);
+          btn.classList.toggle('justify-end', !isOn);
+          btn.classList.toggle('bg-light-divider', isOn);
+          btn.classList.toggle('justify-start', isOn);
+          showToast('Could not save SMS setting. Storage may be unavailable.');
+          return;
+        }
         showToast(`${label} ${isOn ? 'enabled' : 'paused'}`);
       };
 
@@ -3241,6 +3655,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   const shouldSkipElement = (el) => {
     if (!el || el.nodeType !== 1) return false;
     const tag = el.tagName;
+    if (el.closest && el.closest('[data-i18n-fixed="true"]')) return true;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') return true;
     if (el.classList && (
       el.classList.contains('material-symbols-outlined') ||

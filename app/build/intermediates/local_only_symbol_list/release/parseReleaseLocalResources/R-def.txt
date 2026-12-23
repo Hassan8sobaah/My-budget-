@@ -1,0 +1,12 @@
+R_DEF: Internal format may change without notice
+local
+color ink
+color lavender
+color mint
+color pink
+color sky
+drawable ic_launcher_foreground
+mipmap ic_launcher
+string app_name
+style Theme.MyBudget
+xml backup_rules

@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="c942de87746b23ab===
+  <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -157,38 +157,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
       .modal-panel-responsive {
-      max-height: 85vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-">
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-      .modal-panel-responsive {
-      max-height: 751px;
+      max-height: calc(100dvh - 12px);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -196,7 +165,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
 
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto relative flex flex-col">
 
     <!-- Extra Top Bar -->
     <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
@@ -269,32 +238,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
       <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
         <!-- 1. Home -->
-        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="home_dashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
         </a>
 
         <!-- 2. Shopping -->
-        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="shopping_list.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
         </a>
 
         <!-- 3. Center Add Spend FAB -->
         <div class="flex flex-col items-center justify-center">
-          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="home_dashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
           </a>
         </div>
 
         <!-- 4. Prices -->
-        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
         </a>
 
         <!-- 5. Setting -->
-        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
         </a>
@@ -383,25 +352,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         const saved = JSON.parse(localStorage.getItem('mybudget_planned_items_v1') || 'null');
         if (Array.isArray(saved)) {
-          const LEGACY_PLAN_IDS = new Set(['plan-1', 'plan-2', 'plan-3', 'plan-4', 'pm-1', 'pm-2', 'pm-3', 'pm-4']);
-          const LEGACY_PLAN_NAMES = new Set(['Bathroom Tap Repair', 'Living Room Paint (4L)', 'AC Servicing', 'Kitchen Sink Pipe']);
-          const cleaned = saved.filter((p) => p && !LEGACY_PLAN_IDS.has(p.id) && !LEGACY_PLAN_NAMES.has(p.name));
+          const cleaned = saved.filter((p) => p && typeof p === 'object');
           plans = cleaned.map((p) => ({
             ...p,
             dueDate: p.dueDate || '',
             recurring: p.recurring || 'none',
             status: p.status === 'completed' ? 'completed' : 'planned',
           }));
-          if (cleaned.length !== saved.length) {
-            const activePlans = plans.filter((p) => p.status !== 'completed');
-            const nextMonthItems = activePlans.filter((p) => p.inNextMonth);
-            const nextMonthTotal = nextMonthItems.reduce((sum, p) => sum + (Number(p.price) || 0), 0);
-            localStorage.setItem('mybudget_planned_items_v1', JSON.stringify(plans));
-            localStorage.setItem('mybudget_planned_next_month_v1', JSON.stringify({
-              totalMvr: nextMonthTotal,
-              count: nextMonthItems.length,
-            }));
-          }
         }
       } catch (e) {}
 
@@ -627,7 +584,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         e.preventDefault();
         if (isSavingPlan) return;
         const name = document.getElementById('plan-name-input').value.trim();
-        const price = parseFloat(document.getElementById('plan-price-input').value);
+        const priceText = document.getElementById('plan-price-input').value.trim();
+        if (!/^\d+(?:\.\d{1,2})?$/.test(priceText)) return;
+        const priceParts = priceText.split('.');
+        const priceLaari = Number(priceParts[0]) * 100 + Number((priceParts[1] || '').padEnd(2, '0') || 0);
+        const price = priceLaari / 100;
         const category = document.getElementById('plan-category-input').value;
         const dueDate = document.getElementById('plan-due-input').value || '';
         const recurring = document.getElementById('plan-recurring-input').value || 'none';
@@ -640,10 +601,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const target = plans.find((p) => p.id === editingId);
             if (target) {
               target.name = name;
-              target.price = price;
               target.category = category;
               target.dueDate = dueDate;
               target.recurring = recurring;
+              target.priceLaari = priceLaari;
+              target.price = price;
               target.inNextMonth = modalNextMonth;
             }
             showToast(`${name} updated`);
@@ -653,6 +615,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               name,
               category,
               price,
+              priceLaari,
               dueDate,
               recurring,
               status: 'planned',

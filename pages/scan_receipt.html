@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="c942de87746b23ab===
+  <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -157,38 +157,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
       .modal-panel-responsive {
-      max-height: 85vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-">
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate {
-      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-      .modal-panel-responsive {
-      max-height: 751px;
+      max-height: calc(100dvh - 12px);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -196,7 +165,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-gradient-to-br from-light-gradient-start via-light-gradient-mid to-light-gradient-end text-light-on-background font-body antialiased selection:bg-light-mint-container selection:text-light-on-mint-container">
 
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto relative flex flex-col">
 
     <!-- Extra Top Bar -->
     <div class="sticky top-0 z-20 bg-light-surface/80 backdrop-blur-md border-b border-light-divider px-page-margin py-gutter-sm flex items-center justify-between text-light-on-surface-variant">
@@ -337,14 +306,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">GST %</span>
-              <input id="receipt-gst-rate-input" type="number" step="0.1" min="0" value="8" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-sm font-title text-title-md text-light-on-lavender-container tabular-nums focus:border-light-primary focus:ring-light-primary">
+              <input id="receipt-gst-rate-input" type="number" step="0.1" min="0" value="" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-sm font-title text-title-md text-light-on-lavender-container tabular-nums focus:border-light-primary focus:ring-light-primary">
             </label>
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm">
             <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date</span>
-              <input id="receipt-date-input" type="date" value="2026-12-18" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date &amp; time</span>
+              <input id="receipt-date-input" type="datetime-local" step="60" value="" class="w-full rounded-lg border border-light-divider bg-light-background px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
             </label>
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
@@ -441,32 +410,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-30">
       <div class="h-[68px] rounded-t-2xl bg-light-surface/95 backdrop-blur-lg border-t border-light-divider shadow-lg px-gutter-sm grid grid-cols-5 items-center relative">
         <!-- 1. Home -->
-        <a href="../home-dashboard/HomeDashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="home_dashboard.html" aria-label="Home" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
         </a>
 
         <!-- 2. Shopping -->
-        <a href="../shopping-list/ShoppingList.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="shopping_list.html" aria-label="Shopping" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
         </a>
 
         <!-- 3. Center + FAB (Add Spend) -->
         <div class="flex flex-col items-center justify-center">
-          <a href="../home-dashboard/HomeDashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="home_dashboard.html?add=1" aria-label="Add spend" class="w-[56px] h-[56px] -mt-7 rounded-full bg-light-primary text-light-on-primary border-4 border-light-surface shadow-md flex items-center justify-center transition-transform duration-button-press ease-button-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
           </a>
         </div>
 
         <!-- 4. Prices -->
-        <a href="../prices/Prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="prices.html" aria-label="Prices" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sell</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Prices</span>
         </a>
 
         <!-- 5. Setting -->
-        <a href="../settings/Settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
+        <a href="settings.html" aria-label="Setting" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-transform duration-icon-select ease-icon-select">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Setting</span>
         </a>
@@ -553,9 +522,166 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const verifySection = document.getElementById('verify-bill-section');
       const reviewForm = document.getElementById('receipt-review-form');
       const savedMsg = document.getElementById('receipt-saved-msg');
+      const scanErrorBanner = document.getElementById('scan-error-banner');
       const shopInput = document.getElementById('receipt-shop-input');
       const dateInput = document.getElementById('receipt-date-input');
       const categoryInput = document.getElementById('receipt-category-input');
+      let ocrTaxNeedsReview = true;
+      let taxManuallyReviewed = false;
+      let lastNativeOcrText = '';
+      const pendingNativeRequests = new Map();
+      const nativeReceiptBridge = window.MyBudgetBridge;
+      const isAndroidAppAssets = window.location.origin === 'https://appassets.androidplatform.net';
+
+      function currentLocalDateTimeValue() {
+        const now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      }
+
+      if (!dateInput.value) dateInput.value = currentLocalDateTimeValue();
+
+      if (nativeReceiptBridge && typeof nativeReceiptBridge.postMessage === 'function') {
+        nativeReceiptBridge.onmessage = function (event) {
+          let response;
+          try {
+            response = JSON.parse(String(event.data || ''));
+          } catch (_) {
+            return;
+          }
+          const pending = response && pendingNativeRequests.get(response.requestId);
+          if (!pending) return;
+          window.clearTimeout(pending.timeoutId);
+          pendingNativeRequests.delete(response.requestId);
+          if (response.type === 'error') {
+            pending.reject(new Error(response.message || 'The requested on-device operation failed.'));
+          } else {
+            pending.resolve(response);
+          }
+        };
+        nativeReceiptBridge.postMessage(JSON.stringify({ type: 'hello' }));
+      }
+
+      function requestNativeReceiptOperation(type, fields) {
+        if (!nativeReceiptBridge || typeof nativeReceiptBridge.postMessage !== 'function') {
+          return Promise.reject(new Error('On-device receipt services are unavailable. Enter the receipt details manually.'));
+        }
+        const requestId = 'receipt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        const message = JSON.stringify({ type, requestId, ...fields });
+        if (message.length > 4 * 1024 * 1024) {
+          return Promise.reject(new Error('Receipt data is too large to process on this device.'));
+        }
+        return new Promise(function (resolve, reject) {
+          const timeoutId = window.setTimeout(function () {
+            pendingNativeRequests.delete(requestId);
+            reject(new Error('The on-device operation timed out. Try again or enter the details manually.'));
+          }, 90000);
+          pendingNativeRequests.set(requestId, { resolve, reject, timeoutId });
+          try {
+            nativeReceiptBridge.postMessage(message);
+          } catch (error) {
+            window.clearTimeout(timeoutId);
+            pendingNativeRequests.delete(requestId);
+            reject(new Error('The receipt could not be sent to on-device processing.'));
+          }
+        });
+      }
+
+      function prepareReceiptImageForOcr(dataUrl) {
+        return new Promise(function (resolve, reject) {
+          const image = new Image();
+          image.onload = function () {
+            const maxEdge = 1800;
+            const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const context = canvas.getContext('2d');
+            if (!context) {
+              reject(new Error('The receipt image could not be prepared for scanning.'));
+              return;
+            }
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            const prepared = canvas.toDataURL('image/jpeg', 0.82);
+            if (prepared.length > 3500000) {
+              reject(new Error('This image is too large to scan. Choose a smaller image.'));
+              return;
+            }
+            resolve(prepared);
+          };
+          image.onerror = function () {
+            reject(new Error('The selected receipt image could not be opened.'));
+          };
+          image.src = dataUrl;
+        });
+      }
+
+      function formatLaari(value) {
+        const amount = Number(value);
+        return Number.isSafeInteger(amount) ? (amount / 100).toFixed(2) : '';
+      }
+
+      function applyNativeReceiptResult(result) {
+        lastNativeOcrText = String(result.recognizedText || '');
+        window.lastReceiptOcrText = lastNativeOcrText;
+        if (result.merchant) shopInput.value = String(result.merchant).slice(0, 120);
+        if (result.dateTime) dateInput.value = String(result.dateTime);
+        if (result.taxRatePercent != null && Number.isFinite(Number(result.taxRatePercent))) {
+          gstRateInput.value = String(result.taxRatePercent);
+        } else {
+          gstRateInput.value = '';
+        }
+        gstAmountInput.value = result.taxLaari == null ? '' : formatLaari(result.taxLaari);
+        ocrTaxNeedsReview = result.taxUncertain === true;
+        taxManuallyReviewed = false;
+        billItems = Array.isArray(result.items) ? result.items.map(function (item) {
+          const quantityMilli = Number(item.quantityMilli);
+          const quantity = Number.isSafeInteger(quantityMilli) && quantityMilli > 0 ? quantityMilli / 1000 : 1;
+          const lineTotalLaari = Number(item.lineTotalLaari);
+          const unitPriceLaari = item.unitPriceLaari == null ? null : Number(item.unitPriceLaari);
+          const unitPrice = Number.isSafeInteger(unitPriceLaari)
+            ? unitPriceLaari / 100
+            : Number.isSafeInteger(lineTotalLaari) ? (lineTotalLaari / 100) / quantity : 0;
+          return {
+            id: nextItemId++,
+            name: String(item.name || '').slice(0, 120),
+            qty: quantity,
+            unit: 'piece',
+            packageSize: '',
+            price: unitPrice,
+            hasGst: item.taxable === true
+          };
+        }) : [];
+
+        renderItems();
+        recalculateTotals(true);
+        if (result.totalLaari != null) {
+          const printedTotal = formatLaari(result.totalLaari);
+          if (printedTotal) totalInput.value = printedTotal;
+        }
+
+        const warningLabels = {
+          'merchant-not-found': 'Shop name was not confidently identified.',
+          'date-time-not-found': 'Receipt date and time were not confidently identified.',
+          'time-not-found': 'Receipt time was not identified; check the date and time.',
+          'tax-needs-review': 'GST amount or rate is uncertain. Review it before saving.',
+          'items-not-found': 'Item lines were not confidently identified; enter them manually.',
+          'item-prices-need-review': 'Some unit prices are uncertain; review quantities and prices.',
+          'printed-total-not-found': 'The printed final total was not identified.',
+          'totals-do-not-match': 'The calculated subtotal and tax do not match the printed total.'
+        };
+        const warnings = Array.isArray(result.warnings)
+          ? result.warnings.map(function (warning) { return warningLabels[warning] || ''; }).filter(Boolean)
+          : [];
+        if (result.totalsMatch === false && result.calculatedTotalLaari != null && result.totalLaari != null) {
+          warnings.push('Calculated MVR ' + formatLaari(result.calculatedTotalLaari) + ' · Printed MVR ' + formatLaari(result.totalLaari) + '.');
+        }
+        scanErrorBanner.textContent = warnings.length
+          ? warnings.join(' ')
+          : 'Receipt text was read on this device. Review all fields before saving.';
+        scanErrorBanner.hidden = false;
+        verifySection.hidden = false;
+      }
+
       const syncReceiptCategories = () => {
         if (!categoryInput) return;
         const defaults = ['Food', 'Transport', 'Bills', 'Health', 'Shopping', 'Other'];
@@ -625,6 +751,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let nextItemId = 1;
       let billItems = [];
       let pendingPayload = null;
+      let isCheckingReceipt = false;
 
       function getModeContext() {
         try {
@@ -1197,30 +1324,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         captureBtnLabel.textContent = 'Scanning...';
         laserLine.classList.add('opacity-100', 'scale-y-150');
 
-        window.setTimeout(function () {
-          isScanning = false;
-          updateModeUI();
-          laserLine.classList.remove('scale-y-150');
-          if (pages.length > 0) {
-            scannedPages = pages;
-            activeCopyPage = 0;
-            renderBillCopyPages();
+        window.setTimeout(async function () {
+          try {
+            if (pages.length > 0) {
+              scannedPages = pages;
+              activeCopyPage = 0;
+              renderBillCopyPages();
+            }
+            if (billItems.length === 0) {
+              billItems.push({
+                id: nextItemId++,
+                name: '',
+                qty: 1,
+                unit: 'piece',
+                packageSize: '',
+                price: 0.00,
+                hasGst: false
+              });
+            }
+            verifySection.hidden = false;
+            renderItems();
+            recalculateTotals(false);
+
+            if (nativeReceiptBridge && pages.length > 0) {
+              scanErrorBanner.hidden = true;
+              const recognizedPages = [];
+              for (const page of pages) {
+                const imageData = await prepareReceiptImageForOcr(page);
+                const ocrResult = await requestNativeReceiptOperation('receipt-ocr', { imageData });
+                if (ocrResult.recognizedText) recognizedPages.push(String(ocrResult.recognizedText));
+              }
+              const recognizedText = recognizedPages.join('\n').slice(0, 100000);
+              if (!recognizedText.trim()) {
+                throw new Error('No readable receipt text was found. Try a clearer image or enter the details manually.');
+              }
+              const parsed = await requestNativeReceiptOperation('receipt-parse', { recognizedText });
+              applyNativeReceiptResult(parsed);
+            } else if (pages.length > 0) {
+              scanErrorBanner.textContent = 'On-device OCR is unavailable here. Enter and review the receipt details manually.';
+              scanErrorBanner.hidden = false;
+            }
+          } catch (error) {
+            scanErrorBanner.textContent = error instanceof Error
+              ? error.message
+              : 'Receipt scanning failed. Try another image or enter the details manually.';
+            scanErrorBanner.hidden = false;
+          } finally {
+            isScanning = false;
+            updateModeUI();
+            laserLine.classList.remove('scale-y-150');
           }
-          if (billItems.length === 0) {
-            billItems.push({
-              id: nextItemId++,
-              name: '',
-              qty: 1,
-              unit: 'piece',
-              packageSize: '',
-              price: 0.00,
-              hasGst: false
-            });
-          }
-          verifySection.hidden = false;
-          renderItems();
-          recalculateTotals(false);
-        }, 700);
+        }, 250);
       }
 
       modeBtns.forEach((btn) => {
@@ -1263,12 +1417,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       gstRateInput.addEventListener('input', function () {
+        taxManuallyReviewed = true;
         renderItems();
         recalculateTotals(false);
         savedMsg.hidden = true;
       });
 
       gstAmountInput.addEventListener('input', function () {
+        taxManuallyReviewed = true;
         recalculateTotals(true);
         savedMsg.hidden = true;
       });
@@ -1282,6 +1438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       captureBtn.addEventListener('click', async function () {
         if (!activeStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           await startBackCamera();
+          if (!activeStream) return;
         }
 
         if (captureMode === 'multi') {
@@ -1355,15 +1512,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return [shop.toLowerCase(), dateVal, String(amountLaari), String(itemCount)].join('|');
       }
 
-      function executeSaveReceipt(payload) {
-        const { shop, dateVal, category, totalNum, amountLaari, gstRate, fingerprint, markMatched, addUnmatched } = payload;
-        const ctx = getModeContext();
-        const now = new Date();
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const dateStr = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
-        const txId = 'tx_bill_' + Date.now();
-
-        const normalizedItems = billItems
+      function normalizeReceiptItems(gstRate) {
+        return billItems
           .filter((it) => String(it.name || '').trim())
           .map((it) => {
             const qty = Number.isFinite(it.qty) && it.qty > 0 ? it.qty : 1;
@@ -1380,6 +1530,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               matchedShoppingId: it.matchedShoppingId || null
             };
           });
+      }
+
+      function executeSaveReceipt(payload, roomSaved) {
+        const { shop, dateVal, category, totalNum, amountLaari, gstRate, fingerprint, markMatched, addUnmatched } = payload;
+        const ctx = getModeContext();
+        const now = new Date();
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const dateStr = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+        const txId = 'tx_bill_' + Date.now();
+        const normalizedItems = normalizeReceiptItems(gstRate);
 
         const txRecord = {
           id: txId,
@@ -1397,9 +1557,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // 1. Write 1 transaction + update Monthly Budget (Personal vs Family isolated)
         if (ctx.isFamily) {
           const fam = ctx.family;
-          fam.sharedTransactions = Array.isArray(fam.sharedTransactions) ? fam.sharedTransactions : [];
-          fam.sharedTransactions.unshift(txRecord);
-          fam.sharedSpentLaari = (Number(fam.sharedSpentLaari) || 0) + amountLaari;
+          if (!roomSaved) {
+            fam.sharedTransactions = Array.isArray(fam.sharedTransactions) ? fam.sharedTransactions : [];
+            fam.sharedTransactions.unshift(txRecord);
+            fam.sharedSpentLaari = (Number(fam.sharedSpentLaari) || 0) + amountLaari;
+          }
 
           // Update shared shopping list
           fam.sharedShoppingList = Array.isArray(fam.sharedShoppingList) ? fam.sharedShoppingList : [];
@@ -1437,23 +1599,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
           localStorage.setItem(FAMILY_KEY, JSON.stringify(fam));
         } else {
-          let txList = [];
-          try {
-            const parsedTx = JSON.parse(localStorage.getItem(TX_KEY) || '[]');
-            if (Array.isArray(parsedTx)) txList = parsedTx;
-          } catch (_) {}
-          txList.unshift(txRecord);
-          localStorage.setItem(TX_KEY, JSON.stringify(txList));
+          if (!roomSaved) {
+            let txList = [];
+            try {
+              const parsedTx = JSON.parse(localStorage.getItem(TX_KEY) || '[]');
+              if (Array.isArray(parsedTx)) txList = parsedTx;
+            } catch (_) {}
+            txList.unshift(txRecord);
+            localStorage.setItem(TX_KEY, JSON.stringify(txList));
 
-          try {
-            const parsedMb = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null');
-            const budgetObj = (parsedMb && typeof parsedMb === 'object' && parsedMb.month)
-              ? parsedMb
-              : { month: '2026-12', fundedLaari: 100000, spentLaari: 20000, returnedLaari: 0 };
-            const currentSpent = Number.isFinite(budgetObj.spentLaari) ? budgetObj.spentLaari : 20000;
-            budgetObj.spentLaari = currentSpent + amountLaari;
-            localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetObj));
-          } catch (_) {}
+            try {
+              const parsedMb = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null');
+              const budgetObj = (parsedMb && typeof parsedMb === 'object' && parsedMb.month)
+                ? parsedMb
+                : { month: '2026-12', fundedLaari: 100000, spentLaari: 20000, returnedLaari: 0 };
+              const currentSpent = Number.isFinite(budgetObj.spentLaari) ? budgetObj.spentLaari : 20000;
+              budgetObj.spentLaari = currentSpent + amountLaari;
+              localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetObj));
+            } catch (_) {}
+          }
 
           let shopList = getActiveShoppingList();
           if (markMatched) {
@@ -1492,7 +1656,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         // 2. Upsert normalizedItems into mybudget_prices_v1 with retained history
-        if (normalizedItems.length > 0) {
+        if (!roomSaved && normalizedItems.length > 0) {
           let pricesList = [];
           try {
             const parsedPrices = JSON.parse(localStorage.getItem(PRICES_KEY) || '[]');
@@ -1545,23 +1709,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         // 3. Record receipt fingerprint for duplicate prevention
-        try {
-          const hashes = JSON.parse(localStorage.getItem(RECEIPT_HASHES_KEY) || '[]');
-          const arr = Array.isArray(hashes) ? hashes : [];
-          if (!arr.includes(fingerprint)) {
-            arr.unshift(fingerprint);
-            localStorage.setItem(RECEIPT_HASHES_KEY, JSON.stringify(arr.slice(0, 50)));
-          }
-        } catch (_) {}
+        if (!roomSaved) {
+          try {
+            const hashes = JSON.parse(localStorage.getItem(RECEIPT_HASHES_KEY) || '[]');
+            const arr = Array.isArray(hashes) ? hashes : [];
+            if (!arr.includes(fingerprint)) {
+              arr.unshift(fingerprint);
+              localStorage.setItem(RECEIPT_HASHES_KEY, JSON.stringify(arr.slice(0, 50)));
+            }
+          } catch (_) {}
+        }
 
-        savedMsg.textContent = `Saved ${shop} (${totalNum.toFixed(2)} MVR) · ${normalizedItems.length} item(s) synced`;
+        savedMsg.textContent = roomSaved
+          ? `Receipt saved on this device (${totalNum.toFixed(2)} MVR) · ${normalizedItems.length} item(s) recorded`
+          : `Saved ${shop} (${totalNum.toFixed(2)} MVR) · ${normalizedItems.length} item(s) synced`;
         savedMsg.hidden = false;
       }
 
-      reviewForm.addEventListener('submit', function (e) {
+      reviewForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (isCheckingReceipt) return;
         const shop = String(shopInput.value || '').trim() || 'Scanned Shop';
-        const dateVal = dateInput.value || new Date().toISOString().slice(0, 10);
+        const dateVal = dateInput.value || currentLocalDateTimeValue();
+        if (!dateInput.value) dateInput.value = dateVal;
         const category = categoryInput.value || 'Food';
         const totalNum = parseFloat(totalInput.value);
         if (!Number.isFinite(totalNum) || totalNum <= 0) {
@@ -1571,32 +1741,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         const amountLaari = Math.round(totalNum * 100);
-        const fingerprint = computeFingerprint(shop, dateVal, amountLaari, billItems.length);
+        if (!Number.isSafeInteger(amountLaari) || amountLaari <= 0) {
+          savedMsg.textContent = 'Enter a receipt total within the supported MVR range.';
+          savedMsg.hidden = false;
+          return;
+        }
+        const fingerprint = computeFingerprint(shop, dateVal.slice(0, 10), amountLaari, billItems.filter((it) => String(it.name || '').trim()).length);
+        const modeContext = getModeContext();
         let isDuplicate = false;
+        const saveButton = reviewForm.querySelector('button[type="submit"]');
+        isCheckingReceipt = true;
+        if (saveButton) saveButton.disabled = true;
+        savedMsg.hidden = true;
         try {
-          const hashes = JSON.parse(localStorage.getItem(RECEIPT_HASHES_KEY) || '[]');
-          isDuplicate = Array.isArray(hashes) && hashes.includes(fingerprint);
-        } catch (_) {}
+          if (isAndroidAppAssets && !nativeReceiptBridge) {
+            throw new Error('Local receipt storage is unavailable. The receipt was not saved; try again after the app bridge is restored.');
+          }
+          const normalizedItems = normalizeReceiptItems(getGstRate());
+          if (nativeReceiptBridge) {
+            const duplicateResult = await requestNativeReceiptOperation('receipt-check-duplicate', {
+              shop,
+              dateTime: dateVal,
+              totalLaari: amountLaari,
+              itemCount: normalizedItems.length,
+              mode: modeContext.isFamily ? 'FAMILY' : 'PERSONAL',
+              familyId: modeContext.isFamily ? modeContext.family.familyId : null
+            });
+            isDuplicate = duplicateResult.duplicate === true;
+          } else {
+            try {
+              const hashes = JSON.parse(localStorage.getItem(RECEIPT_HASHES_KEY) || '[]');
+              isDuplicate = Array.isArray(hashes) && hashes.includes(fingerprint);
+            } catch (_) {}
+          }
 
-        const matchedCount = billItems.filter((it) => it.matchedShoppingId).length;
-        pendingPayload = {
-          shop,
-          dateVal,
-          category,
-          totalNum,
-          amountLaari,
-          gstRate: getGstRate(),
-          fingerprint,
-          markMatched: syncMarkMatchedChk.checked,
-          addUnmatched: syncAddUnmatchedChk.checked
-        };
+          const matchedCount = billItems.filter((it) => it.matchedShoppingId).length;
+          const gstAmount = parseFloat(gstAmountInput.value);
+          pendingPayload = {
+            shop,
+            dateVal,
+            category,
+            totalNum,
+            amountLaari,
+            gstRate: getGstRate(),
+            gstLaari: Number.isFinite(gstAmount) && gstAmount >= 0 ? Math.round(gstAmount * 100) : null,
+            roomItems: normalizedItems.map((item) => ({
+              name: item.name,
+              quantityMilli: Math.round(item.qty * 1000),
+              unitPriceLaari: item.unitPriceLaari,
+              totalLaari: item.totalLaari,
+              unit: item.unit,
+              packageSize: item.packageSize || null
+            })),
+            roomMode: modeContext.isFamily ? 'FAMILY' : 'PERSONAL',
+            familyId: modeContext.isFamily ? modeContext.family.familyId : null,
+            uncertainTax: ocrTaxNeedsReview && !(taxManuallyReviewed && gstRateInput.value.trim() && gstAmountInput.value.trim()),
+            nativeRoom: Boolean(nativeReceiptBridge),
+            fingerprint,
+            markMatched: syncMarkMatchedChk.checked,
+            addUnmatched: syncAddUnmatchedChk.checked
+          };
 
-        dupWarningEl.hidden = !isDuplicate;
-        confirmShopVal.textContent = shop;
-        confirmMetaVal.textContent = `${category} · ${dateVal}`;
-        confirmSyncVal.textContent = `${matchedCount} matched${syncAddUnmatchedChk.checked ? ' + unmatched' : ''}`;
-        confirmTotalVal.textContent = `${totalNum.toFixed(2)} MVR`;
-        openConfirmModal();
+          dupWarningEl.hidden = !isDuplicate;
+          confirmShopVal.textContent = shop;
+          confirmMetaVal.textContent = `${category} · ${dateVal}`;
+          confirmSyncVal.textContent = `${matchedCount} matched${syncAddUnmatchedChk.checked ? ' + unmatched' : ''}`;
+          confirmTotalVal.textContent = `${totalNum.toFixed(2)} MVR`;
+          openConfirmModal();
+        } catch (error) {
+          savedMsg.textContent = error instanceof Error ? error.message : 'Receipt details could not be checked.';
+          savedMsg.hidden = false;
+        } finally {
+          isCheckingReceipt = false;
+          if (saveButton) saveButton.disabled = false;
+        }
       });
 
       let lastConfirmTriggerEl = null;
@@ -1641,15 +1859,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.addEventListener('popstate', () => {
         if (!confirmModal.hidden) closeConfirmModal(true);
       });
-      executeConfirmBtn.addEventListener('click', () => {
+      executeConfirmBtn.addEventListener('click', async () => {
         if (!pendingPayload || isSavingReceipt) return;
         isSavingReceipt = true;
         executeConfirmBtn.disabled = true;
         executeConfirmBtn.textContent = 'Saving...';
+        let roomSaved = false;
         try {
-          executeSaveReceipt(pendingPayload);
+          if (pendingPayload.nativeRoom) {
+            await requestNativeReceiptOperation('receipt-save', {
+              shop: pendingPayload.shop,
+              dateTime: pendingPayload.dateVal,
+              category: pendingPayload.category,
+              totalLaari: pendingPayload.amountLaari,
+              taxLaari: pendingPayload.gstLaari,
+              uncertainTax: pendingPayload.uncertainTax,
+              mode: pendingPayload.roomMode,
+              familyId: pendingPayload.familyId,
+              items: pendingPayload.roomItems
+            });
+            roomSaved = true;
+          }
+          executeSaveReceipt(pendingPayload, roomSaved);
           pendingPayload = null;
           closeConfirmModal(false);
+        } catch (error) {
+          savedMsg.textContent = roomSaved
+            ? 'Receipt was saved on this device, but related shopping-list updates failed. Review the shopping list separately.'
+            : error instanceof Error ? error.message : 'Receipt could not be saved. Review the fields and try again.';
+          savedMsg.hidden = false;
+          if (roomSaved) {
+            pendingPayload = null;
+            closeConfirmModal(false);
+          }
         } finally {
           isSavingReceipt = false;
           executeConfirmBtn.disabled = false;
@@ -1682,7 +1924,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateModeUI();
       renderItems();
       recalculateTotals(false);
-      startBackCamera();
     })();
   </script>
   <script>(function () {

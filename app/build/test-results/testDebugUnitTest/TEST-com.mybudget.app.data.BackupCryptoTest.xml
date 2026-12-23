@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mybudget.app.data.BackupCryptoTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:36:41" hostname="021-0659" time="0.93">
+  <properties/>
+  <testcase name="encryptsAndRestoresBackupBytesWithPassphrase" classname="com.mybudget.app.data.BackupCryptoTest" time="0.599"/>
+  <testcase name="rejectsWrongPassphraseAndDamagedFiles" classname="com.mybudget.app.data.BackupCryptoTest" time="0.331"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

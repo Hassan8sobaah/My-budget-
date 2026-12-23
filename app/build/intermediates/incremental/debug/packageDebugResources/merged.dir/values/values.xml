@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#2E3B4E</color>
+    <color name="lavender">#EDE4FF</color>
+    <color name="mint">#DDF3E8</color>
+    <color name="pink">#FFE4EC</color>
+    <color name="sky">#DCEBFA</color>
+    <string name="app_name">ހަރަދު</string>
+    <style name="Theme.MyBudget" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#F6FAFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

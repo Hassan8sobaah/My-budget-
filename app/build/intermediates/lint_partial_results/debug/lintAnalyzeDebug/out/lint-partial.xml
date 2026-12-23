@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.7.3" type="partial_results">
+    <map id="NotificationPermission">
+        <entry
+            name="source"
+            boolean="true"/>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.intent.action.VIEW (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/mybudget/app/MainActivity.kt"
+                            line="147"
+                            column="43"
+                            startOffset="6425"
+                            endLine="147"
+                            endColumn="82"
+                            endOffset="6464"/>
+                        <location id="1"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/mybudget/app/MainActivity.kt"
+                            line="147"
+                            column="43"
+                            startOffset="6425"
+                            endLine="147"
+                            endColumn="82"
+                            endOffset="6464"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.mybudget.app.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.ink"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="7"
+            column="12"
+            startOffset="227"
+            endLine="7"
+            endColumn="22"
+            endOffset="237"/>
+        <location id="R.color.lavender"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="6"
+            column="12"
+            startOffset="183"
+            endLine="6"
+            endColumn="27"
+            endOffset="198"/>
+        <location id="R.color.mint"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="3"
+            column="12"
+            startOffset="64"
+            endLine="3"
+            endColumn="23"
+            endOffset="75"/>
+        <location id="R.color.pink"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="5"
+            column="12"
+            startOffset="143"
+            endLine="5"
+            endColumn="23"
+            endOffset="154"/>
+        <location id="R.color.sky"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="4"
+            column="12"
+            startOffset="104"
+            endLine="4"
+            endColumn="22"
+            endOffset="114"/>
+        <location id="R.xml.backup_rules"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/xml/backup_rules.xml"
+            line="2"
+            column="1"
+            startOffset="40"
+            endLine="4"
+            endColumn="23"
+            endOffset="139"/>
+        <entry
+            name="model"
+            string="color[mint(D),sky(D),pink(D),lavender(D),ink(D)],drawable[ic_launcher_foreground(U)],mipmap[ic_launcher(U)],string[app_name(U)],style[Theme_MyBudget(U)],xml[backup_rules(D)];6^5;;;"/>
+    </map>
+
+</incidents>

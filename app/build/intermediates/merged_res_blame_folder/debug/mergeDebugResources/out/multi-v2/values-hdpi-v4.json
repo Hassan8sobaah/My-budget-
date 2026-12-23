@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.mybudget.app-mergeDebugResources-80:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\du17631677\\.gradle\\caches\\8.9\\transforms\\c37458b013958e4f00cdf3ba20b7f878\\transformed\\appcompat-1.6.1\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

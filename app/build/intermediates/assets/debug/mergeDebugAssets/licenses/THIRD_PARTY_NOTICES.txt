@@ -1,0 +1,11 @@
+Offline web assets bundled by MY BUDGET
+
+Tailwind CSS Play CDN bundle
+Copyright (c) Tailwind Labs, Inc.
+Licensed under the MIT License. See tailwindcss-MIT.txt.
+
+Plus Jakarta Sans, Rubik, and Source Code Pro
+Licensed under the SIL Open Font License 1.1. See the corresponding OFL files.
+
+Material Symbols Outlined
+Licensed under the Apache License, Version 2.0. See Material-Symbols-Apache-2.0.txt.
