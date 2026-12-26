@@ -56,7 +56,7 @@ class DuplicateSmsReceiver : BroadcastReceiver() {
                     val paymentTime = message.timestampMillis.takeIf { it > 0 } ?: System.currentTimeMillis()
                     val timeWindow = window * 60_000L
                     val previous = database.transactionDao()
-                        .activeInWindow(TransactionKind.EXPENSE, (paymentTime - timeWindow).coerceAtLeast(0), paymentTime + timeWindow)
+                        .activeInWindow(TransactionKind.EXPENSE, "PERSONAL", (paymentTime - timeWindow).coerceAtLeast(0), paymentTime + timeWindow)
                         .firstNotNullOfOrNull { transaction ->
                             val reason = DuplicatePaymentDetector.matchReason(
                                 incoming = PaymentCandidate(

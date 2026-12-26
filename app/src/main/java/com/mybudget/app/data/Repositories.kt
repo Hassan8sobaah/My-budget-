@@ -214,7 +214,9 @@ class FinancialRepository(
                         linkedTransactionId = id,
                         deltaLaari = accountDelta(kind, amountLaari),
                         description = description.trim(),
-                        timestamp = now
+                        timestamp = now,
+                        entryType = if (kind == TransactionKind.INCOME) "income" else "expense",
+                        month = transaction.monthKey
                     )
                 )
             }
@@ -240,7 +242,14 @@ class FinancialRepository(
                     oldEntry.copy(
                         deltaLaari = accountDelta(existing.kind, amountLaari),
                         description = description.trim(),
-                        timestamp = timestamp
+                        timestamp = timestamp,
+                        entryType = when (existing.kind) {
+                            TransactionKind.INCOME -> "income"
+                            TransactionKind.BUDGET_FUNDING -> "budget_fund"
+                            TransactionKind.BUDGET_RETURN -> "budget_return"
+                            else -> "expense"
+                        },
+                        month = monthKey(timestamp)
                     )
                 )
             }
@@ -305,8 +314,20 @@ class FinancialRepository(
                     kind = TransactionKind.TRANSFER
                 )
             )
-            accounts.insertEntry(AccountEntryEntity(UUID.randomUUID().toString(), sourceAccountId, id, -amountLaari, memo, now))
-            accounts.insertEntry(AccountEntryEntity(UUID.randomUUID().toString(), destinationAccountId, id, amountLaari, memo, now))
+            accounts.insertEntry(AccountEntryEntity(
+                UUID.randomUUID().toString(), sourceAccountId, id, -amountLaari, memo, now,
+                entryType = "TRANSFER_OUT",
+                month = monthKey(now),
+                transferId = id,
+                counterAccountId = destinationAccountId
+            ))
+            accounts.insertEntry(AccountEntryEntity(
+                UUID.randomUUID().toString(), destinationAccountId, id, amountLaari, memo, now,
+                entryType = "TRANSFER_IN",
+                month = monthKey(now),
+                transferId = id,
+                counterAccountId = sourceAccountId
+            ))
             true
         }
     }
@@ -331,7 +352,11 @@ class FinancialRepository(
                     kind = TransactionKind.BUDGET_FUNDING
                 )
             )
-            accounts.insertEntry(AccountEntryEntity(UUID.randomUUID().toString(), accountId, id, -amountLaari, "Budget funding", now))
+            accounts.insertEntry(AccountEntryEntity(
+                UUID.randomUUID().toString(), accountId, id, -amountLaari, "Budget funding", now,
+                entryType = "budget_fund",
+                month = key
+            ))
             budgets.upsert(existing.copy(fundedLaari = Math.addExact(existing.fundedLaari, amountLaari)))
             true
         }
@@ -358,7 +383,11 @@ class FinancialRepository(
                     kind = TransactionKind.BUDGET_RETURN
                 )
             )
-            accounts.insertEntry(AccountEntryEntity(UUID.randomUUID().toString(), accountId, id, amountLaari, "Unspent budget returned", now))
+            accounts.insertEntry(AccountEntryEntity(
+                UUID.randomUUID().toString(), accountId, id, amountLaari, "Unspent budget returned", now,
+                entryType = "budget_return",
+                month = key
+            ))
             budgets.upsert(existing.copy(returnedLaari = Math.addExact(existing.returnedLaari, amountLaari)))
             true
         }
@@ -379,8 +408,9 @@ class FinancialRepository(
         val balanceBeforeTransfer = currentBalance - outgoing.deltaLaari
         if (balanceBeforeTransfer < newAmount) return false
 
-        accounts.updateEntry(outgoing.copy(deltaLaari = -newAmount, description = description.trim(), timestamp = timestamp))
-        accounts.updateEntry(incoming.copy(deltaLaari = newAmount, description = description.trim(), timestamp = timestamp))
+        val key = monthKey(timestamp)
+        accounts.updateEntry(outgoing.copy(deltaLaari = -newAmount, description = description.trim(), timestamp = timestamp, month = key))
+        accounts.updateEntry(incoming.copy(deltaLaari = newAmount, description = description.trim(), timestamp = timestamp, month = key))
         return true
     }
 

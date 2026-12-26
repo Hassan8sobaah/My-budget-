@@ -38,7 +38,8 @@ class LocalBackupManager(private val database: AppDatabase) {
         val plaintext = BackupCrypto.decrypt(encrypted, passphrase)
         val parsed = JSONObject(String(plaintext, StandardCharsets.UTF_8))
         require(parsed.optInt("formatVersion") == FORMAT_VERSION) { "Unsupported backup format." }
-        require(parsed.optInt("databaseVersion") == AppDatabase.SCHEMA_VERSION) {
+        val sourceDatabaseVersion = parsed.optInt("databaseVersion")
+        require(sourceDatabaseVersion == 5 || sourceDatabaseVersion == 6) {
             "This backup was made by an incompatible database version."
         }
         val tables = parsed.optJSONObject("tables") ?: throw IllegalArgumentException("Backup data is missing.")
@@ -49,8 +50,36 @@ class LocalBackupManager(private val database: AppDatabase) {
             require(tables.length() == TABLES.size && tables.keys().asSequence().toSet() == TABLES.toSet()) {
                 "Backup does not contain the expected database tables."
             }
+            TABLES.forEach { table ->
+                val liveColumns = schema.getValue(table)
+                val expectedColumns = V6_COLUMNS.getValue(table)
+                require(liveColumns.size == expectedColumns.size) {
+                    "The current database does not match the expected v6 schema."
+                }
+                expectedColumns.forEachIndexed { index, expected ->
+                    val live = liveColumns[index]
+                    require(
+                        live.name == expected.name &&
+                            live.type == expected.type &&
+                            live.notNull == expected.notNull &&
+                            live.primaryKey == expected.primaryKey
+                    ) { "The current database does not match the expected v6 schema." }
+                }
+            }
             val validated = TABLES.associateWith { table ->
-                validateTable(table, tables.getJSONArray(table), schema.getValue(table))
+                val sourceRows = tables.getJSONArray(table)
+                val sourceColumns = if (sourceDatabaseVersion == 5) {
+                    V5_COLUMNS.getValue(table)
+                } else {
+                    V6_COLUMNS.getValue(table)
+                }
+                val sourceValidated = validateTable(table, sourceRows, sourceColumns)
+                if (sourceDatabaseVersion == 5) {
+                    val compatibleRows = addVersion6Defaults(table, sourceRows)
+                    validateTable(table, compatibleRows, V6_COLUMNS.getValue(table))
+                } else {
+                    sourceValidated
+                }
             }
             TABLES.asReversed().forEach { table -> sqlite.execSQL("DELETE FROM \"$table\"") }
             TABLES.forEach { table ->
@@ -111,6 +140,33 @@ class LocalBackupManager(private val database: AppDatabase) {
                 }
             }
         }
+    }
+
+    private fun addVersion6Defaults(table: String, rows: JSONArray): JSONArray {
+            val result = JSONArray()
+            for (index in 0 until rows.length()) {
+                val row = JSONObject(rows.getJSONObject(index).toString())
+                when (table) {
+                    "accounts" -> {
+                        row.put("bankName", JSONObject.NULL)
+                        row.put("accountNumber", JSONObject.NULL)
+                        row.put("actualBankCheckLaari", JSONObject.NULL)
+                        row.put("archivedAt", JSONObject.NULL)
+                    }
+                    "account_entries" -> {
+                        row.put("entryType", JSONObject.NULL)
+                        row.put("subType", JSONObject.NULL)
+                        row.put("month", JSONObject.NULL)
+                        row.put("date", JSONObject.NULL)
+                        row.put("transferId", JSONObject.NULL)
+                        row.put("counterAccountId", JSONObject.NULL)
+                        row.put("counterAccountArchived", 0)
+                        row.put("counterAccountName", JSONObject.NULL)
+                    }
+                }
+                result.put(row)
+            }
+            return result
     }
 
     private fun validateTable(table: String, array: JSONArray, columns: List<Column>): List<Map<String, Any?>> {
@@ -250,6 +306,173 @@ class LocalBackupManager(private val database: AppDatabase) {
         private const val FORMAT_VERSION = 1
         private const val MAX_BACKUP_BYTES = 50 * 1024 * 1024
         private const val MAX_ROWS_PER_TABLE = 100_000
+        private val V5_COLUMNS = mapOf(
+            "transactions" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("amountLaari", "INTEGER", true, false),
+                Column("description", "TEXT", true, false),
+                Column("category", "TEXT", true, false),
+                Column("timestamp", "INTEGER", true, false),
+                Column("monthKey", "TEXT", true, false),
+                Column("mode", "TEXT", true, false),
+                Column("familyId", "TEXT", false, false),
+                Column("accountId", "TEXT", false, false),
+                Column("accountTransactionId", "TEXT", false, false),
+                Column("source", "TEXT", true, false),
+                Column("status", "TEXT", true, false),
+                Column("deletedAt", "INTEGER", false, false),
+                Column("kind", "TEXT", true, false),
+                Column("referenceHash", "TEXT", false, false)
+            ),
+            "accounts" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("name", "TEXT", true, false),
+                Column("type", "TEXT", true, false),
+                Column("openingBalanceLaari", "INTEGER", true, false),
+                Column("status", "TEXT", true, false)
+            ),
+            "account_entries" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("accountId", "TEXT", true, false),
+                Column("linkedTransactionId", "TEXT", false, false),
+                Column("deltaLaari", "INTEGER", true, false),
+                Column("description", "TEXT", true, false),
+                Column("timestamp", "INTEGER", true, false),
+                Column("status", "TEXT", true, false)
+            ),
+            "budgets" to listOf(
+                Column("monthKey", "TEXT", true, true),
+                Column("mode", "TEXT", true, true),
+                Column("familyId", "TEXT", false, false),
+                Column("budgetLimitLaari", "INTEGER", true, false),
+                Column("spentLaari", "INTEGER", true, false),
+                Column("fundedLaari", "INTEGER", true, false),
+                Column("returnedLaari", "INTEGER", true, false)
+            ),
+            "savings_goals" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("name", "TEXT", true, false),
+                Column("targetLaari", "INTEGER", true, false),
+                Column("savedLaari", "INTEGER", true, false),
+                Column("accountId", "TEXT", false, false),
+                Column("status", "TEXT", true, false)
+            ),
+            "shopping_items" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("name", "TEXT", true, false),
+                Column("quantity", "REAL", true, false),
+                Column("unit", "TEXT", true, false),
+                Column("unitPriceLaari", "INTEGER", true, false),
+                Column("category", "TEXT", true, false),
+                Column("purchased", "INTEGER", true, false),
+                Column("mode", "TEXT", true, false),
+                Column("familyId", "TEXT", false, false)
+            ),
+            "price_records" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("productName", "TEXT", true, false),
+                Column("shopName", "TEXT", true, false),
+                Column("unit", "TEXT", true, false),
+                Column("packageSize", "TEXT", false, false),
+                Column("priceLaari", "INTEGER", true, false),
+                Column("timestamp", "INTEGER", true, false)
+            ),
+            "bills" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("name", "TEXT", true, false),
+                Column("amountLaari", "INTEGER", true, false),
+                Column("dueDate", "INTEGER", true, false),
+                Column("recurrence", "TEXT", true, false),
+                Column("paid", "INTEGER", true, false),
+                Column("category", "TEXT", true, false),
+                Column("status", "TEXT", true, false)
+            ),
+            "plans" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("name", "TEXT", true, false),
+                Column("dueDate", "INTEGER", false, false),
+                Column("priority", "TEXT", true, false),
+                Column("reminderEnabled", "INTEGER", true, false),
+                Column("completed", "INTEGER", true, false)
+            ),
+            "receipt_records" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("shopName", "TEXT", false, false),
+                Column("receiptDate", "INTEGER", false, false),
+                Column("totalLaari", "INTEGER", false, false),
+                Column("gstLaari", "INTEGER", false, false),
+                Column("uncertainTax", "INTEGER", true, false),
+                Column("rawText", "TEXT", true, false),
+                Column("confirmedByUser", "INTEGER", true, false),
+                Column("timestamp", "INTEGER", true, false),
+                Column("mode", "TEXT", true, false),
+                Column("familyId", "TEXT", false, false)
+            ),
+            "duplicate_payment_alerts" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("firstTransactionId", "TEXT", true, false),
+                Column("secondTransactionId", "TEXT", true, false),
+                Column("amountLaari", "INTEGER", true, false),
+                Column("merchantName", "TEXT", false, false),
+                Column("windowMinutes", "INTEGER", true, false),
+                Column("status", "TEXT", true, false),
+                Column("timestamp", "INTEGER", true, false)
+            ),
+            "categories" to listOf(
+                Column("mode", "TEXT", true, true),
+                Column("name", "TEXT", true, true),
+                Column("monthlyLimitLaari", "INTEGER", true, false),
+                Column("color", "TEXT", true, false)
+            ),
+            "bill_payments" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("billId", "TEXT", true, false),
+                Column("amountLaari", "INTEGER", true, false),
+                Column("paidAt", "INTEGER", true, false),
+                Column("method", "TEXT", true, false),
+                Column("note", "TEXT", false, false)
+            ),
+            "receipt_items" to listOf(
+                Column("id", "TEXT", true, true),
+                Column("receiptId", "TEXT", true, false),
+                Column("description", "TEXT", true, false),
+                Column("quantityMilli", "INTEGER", true, false),
+                Column("unitPriceLaari", "INTEGER", false, false),
+                Column("totalLaari", "INTEGER", false, false),
+                Column("userConfirmed", "INTEGER", true, false)
+            )
+        )
+
+        private val V6_COLUMNS = mapOf(
+            "transactions" to V5_COLUMNS.getValue("transactions"),
+            "accounts" to V5_COLUMNS.getValue("accounts") + listOf(
+                Column("bankName", "TEXT", false, false),
+                Column("accountNumber", "TEXT", false, false),
+                Column("actualBankCheckLaari", "INTEGER", false, false),
+                Column("archivedAt", "INTEGER", false, false)
+            ),
+            "account_entries" to V5_COLUMNS.getValue("account_entries") + listOf(
+                Column("entryType", "TEXT", false, false),
+                Column("subType", "TEXT", false, false),
+                Column("month", "TEXT", false, false),
+                Column("date", "TEXT", false, false),
+                Column("transferId", "TEXT", false, false),
+                Column("counterAccountId", "TEXT", false, false),
+                Column("counterAccountArchived", "INTEGER", true, false),
+                Column("counterAccountName", "TEXT", false, false)
+            ),
+            "budgets" to V5_COLUMNS.getValue("budgets"),
+            "savings_goals" to V5_COLUMNS.getValue("savings_goals"),
+            "shopping_items" to V5_COLUMNS.getValue("shopping_items"),
+            "price_records" to V5_COLUMNS.getValue("price_records"),
+            "bills" to V5_COLUMNS.getValue("bills"),
+            "plans" to V5_COLUMNS.getValue("plans"),
+            "receipt_records" to V5_COLUMNS.getValue("receipt_records"),
+            "duplicate_payment_alerts" to V5_COLUMNS.getValue("duplicate_payment_alerts"),
+            "categories" to V5_COLUMNS.getValue("categories"),
+            "bill_payments" to V5_COLUMNS.getValue("bill_payments"),
+            "receipt_items" to V5_COLUMNS.getValue("receipt_items")
+        )
         private val TABLES = listOf(
             "transactions",
             "accounts",

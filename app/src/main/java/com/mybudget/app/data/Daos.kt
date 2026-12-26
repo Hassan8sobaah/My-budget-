@@ -8,8 +8,8 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions WHERE status = 'active' AND mode = :mode ORDER BY timestamp DESC")
     fun activeByMode(mode: String): Flow<List<TransactionEntity>>
 
-    @Query("SELECT * FROM transactions WHERE status = 'active' AND kind = :kind ORDER BY timestamp DESC")
-    fun activeByKind(kind: String): Flow<List<TransactionEntity>>
+    @Query("SELECT * FROM transactions WHERE status = 'active' AND kind = :kind AND mode = :mode ORDER BY timestamp DESC")
+    fun activeByKind(kind: String, mode: String): Flow<List<TransactionEntity>>
 
     @Query("SELECT * FROM transactions WHERE status = 'active' AND mode = :mode ORDER BY timestamp DESC")
     fun observeActive(mode: String): Flow<List<TransactionEntity>>
@@ -17,8 +17,8 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions WHERE status='active' AND mode=:mode AND :familyId IS NOT NULL AND familyId=:familyId ORDER BY timestamp DESC")
     fun observeFamily(mode: String, familyId: String?): Flow<List<TransactionEntity>>
 
-    @Query("SELECT * FROM transactions WHERE status = 'active' AND kind = :kind AND timestamp BETWEEN :start AND :end ORDER BY timestamp DESC")
-    suspend fun activeInWindow(kind: String, start: Long, end: Long): List<TransactionEntity>
+    @Query("SELECT * FROM transactions WHERE status = 'active' AND kind = :kind AND mode = :mode AND timestamp BETWEEN :start AND :end ORDER BY timestamp DESC")
+    suspend fun activeInWindow(kind: String, mode: String, start: Long, end: Long): List<TransactionEntity>
 
     @Query("SELECT * FROM transactions WHERE id = :id LIMIT 1")
     suspend fun findById(id: String): TransactionEntity?
@@ -33,8 +33,8 @@ interface TransactionDao {
     @Query("UPDATE transactions SET status='deleted', deletedAt=:deletedAt WHERE id=:id")
     suspend fun archive(id: String, deletedAt: Long)
 
-    @Query("SELECT * FROM transactions ORDER BY timestamp DESC")
-    fun allHistory(): Flow<List<TransactionEntity>>
+    @Query("SELECT * FROM transactions WHERE mode = :mode ORDER BY timestamp DESC")
+    fun allHistory(mode: String): Flow<List<TransactionEntity>>
 
     @Query("SELECT COALESCE(SUM(amountLaari),0) FROM transactions WHERE status='active' AND mode=:mode AND monthKey=:monthKey AND kind=:kind")
     suspend fun sumMonth(mode: String, monthKey: String, kind: String): Long
@@ -56,6 +56,9 @@ interface AccountDao {
 
     @Query("SELECT * FROM accounts WHERE status='active'")
     fun activeAccounts(): Flow<List<AccountEntity>>
+
+    @Query("SELECT * FROM accounts WHERE status='archived' ORDER BY archivedAt DESC, name ASC")
+    fun archivedAccounts(): Flow<List<AccountEntity>>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertAccountOrThrow(account: AccountEntity)
@@ -81,6 +84,9 @@ interface AccountDao {
 
     @Query("SELECT * FROM account_entries WHERE accountId=:accountId AND status='active' ORDER BY timestamp DESC")
     fun entries(accountId: String): Flow<List<AccountEntryEntity>>
+
+    @Query("SELECT * FROM account_entries WHERE accountId=:accountId ORDER BY timestamp DESC")
+    fun entryHistory(accountId: String): Flow<List<AccountEntryEntity>>
 
     @Query("SELECT * FROM account_entries WHERE linkedTransactionId=:transactionId AND status='active'")
     suspend fun entriesForTransaction(transactionId: String): List<AccountEntryEntity>

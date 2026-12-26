@@ -22,7 +22,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         BillPaymentEntity::class,
         ReceiptItemEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -38,7 +38,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun receiptDao(): ReceiptDao
 
     companion object {
-        const val SCHEMA_VERSION = 5
+        const val SCHEMA_VERSION = 6
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -136,6 +136,99 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE receipt_records ADD COLUMN mode TEXT NOT NULL DEFAULT 'PERSONAL'")
                 db.execSQL("ALTER TABLE receipt_records ADD COLUMN familyId TEXT")
+            }
+        }
+
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE accounts ADD COLUMN bankName TEXT")
+                db.execSQL("ALTER TABLE accounts ADD COLUMN accountNumber TEXT")
+                db.execSQL("ALTER TABLE accounts ADD COLUMN actualBankCheckLaari INTEGER")
+                db.execSQL("ALTER TABLE accounts ADD COLUMN archivedAt INTEGER")
+
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN entryType TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN subType TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN month TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN date TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN transferId TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN counterAccountId TEXT")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN counterAccountArchived INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE account_entries ADD COLUMN counterAccountName TEXT")
+
+                db.execSQL("""
+                    UPDATE account_entries
+                    SET entryType = (
+                        SELECT CASE t.kind
+                            WHEN 'INCOME' THEN 'income'
+                            WHEN 'BUDGET_FUNDING' THEN 'budget_fund'
+                            WHEN 'BUDGET_RETURN' THEN 'budget_return'
+                            WHEN 'EXPENSE' THEN 'expense'
+                            WHEN 'TRANSFER' THEN
+                                CASE WHEN account_entries.deltaLaari < 0 THEN 'TRANSFER_OUT'
+                                     WHEN account_entries.deltaLaari > 0 THEN 'TRANSFER_IN'
+                                     ELSE NULL END
+                            ELSE NULL
+                        END
+                        FROM transactions t
+                        WHERE t.id = account_entries.linkedTransactionId
+                    )
+                    WHERE linkedTransactionId IS NOT NULL
+                      AND EXISTS (
+                          SELECT 1 FROM transactions t
+                          WHERE t.id = account_entries.linkedTransactionId
+                            AND t.kind IN ('INCOME', 'BUDGET_FUNDING', 'BUDGET_RETURN', 'EXPENSE', 'TRANSFER')
+                      )
+                """.trimIndent())
+
+                db.execSQL("""
+                    UPDATE account_entries
+                    SET transferId = linkedTransactionId
+                    WHERE linkedTransactionId IS NOT NULL
+                      AND EXISTS (
+                          SELECT 1 FROM transactions t
+                          WHERE t.id = account_entries.linkedTransactionId AND t.kind = 'TRANSFER'
+                      )
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                      ) = 2
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                            AND peer.deltaLaari < 0
+                      ) = 1
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                            AND peer.deltaLaari > 0
+                      ) = 1
+                """.trimIndent())
+
+                db.execSQL("""
+                    UPDATE account_entries
+                    SET counterAccountId = (
+                        SELECT peer.accountId
+                        FROM account_entries peer
+                        WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                          AND peer.id <> account_entries.id
+                        LIMIT 1
+                    )
+                    WHERE transferId IS NOT NULL
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                      ) = 2
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                            AND peer.deltaLaari < 0
+                      ) = 1
+                      AND (
+                          SELECT COUNT(*) FROM account_entries peer
+                          WHERE peer.linkedTransactionId = account_entries.linkedTransactionId
+                            AND peer.deltaLaari > 0
+                      ) = 1
+                """.trimIndent())
             }
         }
     }

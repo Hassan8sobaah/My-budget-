@@ -38,7 +38,11 @@ data class AccountEntity(
     val name: String,
     val type: String,
     val openingBalanceLaari: Long,
-    val status: String = "active"
+    val status: String = "active",
+    val bankName: String? = null,
+    val accountNumber: String? = null,
+    val actualBankCheckLaari: Long? = null,
+    val archivedAt: Long? = null
 )
 
 @Entity(tableName = "account_entries")
@@ -49,7 +53,15 @@ data class AccountEntryEntity(
     val deltaLaari: Long,
     val description: String,
     val timestamp: Long,
-    val status: String = "active"
+    val status: String = "active",
+    val entryType: String? = null,
+    val subType: String? = null,
+    val month: String? = null,
+    val date: String? = null,
+    val transferId: String? = null,
+    val counterAccountId: String? = null,
+    @ColumnInfo(defaultValue = "0") val counterAccountArchived: Boolean = false,
+    val counterAccountName: String? = null
 )
 
 @Entity(tableName = "budgets", primaryKeys = ["monthKey", "mode"])
